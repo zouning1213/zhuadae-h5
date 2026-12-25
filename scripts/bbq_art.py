@@ -67,6 +67,31 @@ GRADIENTS: dict[str, tuple[str, str, str]] = {
     "gFishSmall": ("#FFE3A3", "#E5AB58", "#A46B33"),
     "gSweetPotato": ("#DB83BA", "#A53E78", "#642247"),
     "gToasted": ("#FFE1A2", "#DA9950", "#9A5C2D"),
+    "gWingHoney": ("#FFE18C", "#F3A437", "#AE5512"),
+    "gWingOrleans": ("#FFC16C", "#EC6829", "#A22610"),
+    "gWingSpicy": ("#FF985D", "#E34222", "#88150C"),
+    "gWingCrisp": ("#FFE0A0", "#E38A39", "#8D4218"),
+    "gChickenMeat": ("#FFF0C4", "#E9B268", "#B46B2B"),
+    "gGluten": ("#FFE7A6", "#E8AD54", "#AD6B2B"),
+    "gPotato": ("#FFF0A0", "#F4B947", "#C27924"),
+    "gBeanCurd": ("#FFF6D6", "#EBC78B", "#B17D43"),
+    "gRiceCake": ("#FFFFFF", "#FFF0C9", "#D3A16A"),
+    "gMushroomCap": ("#E3AA6D", "#99592D", "#532B12"),
+    "gSquid": ("#FFE0A0", "#E38937", "#9A4719"),
+    "gRibs": ("#FFB661", "#CA4A1D", "#731C0C"),
+    "gSweetSkin": ("#D49AB0", "#A15B79", "#5D3040"),
+    "gSweetFlesh": ("#FFE47B", "#FFB141", "#D97A22"),
+    "gOysterRough": ("#C9B6AF", "#836F75", "#493A45"),
+    "gMallow": ("#FFFFFF", "#FFF2CC", "#E0B782"),
+    "gDrumChar": ("#F2C178", "#C77A39", "#733817"),
+    "gLamb": ("#E7A066", "#AC5B2C", "#632B11"),
+    "gLambRed": ("#E27C52", "#A94521", "#641F0D"),
+    "gBeefCube": ("#B66A48", "#74341D", "#3A160C"),
+    "gPorkLean": ("#E9A070", "#B56433", "#6F3218"),
+    "gGizzard": ("#C25749", "#81271F", "#42110C"),
+    "gCartilage": ("#EFC37C", "#BB7536", "#6D3918"),
+    "gPepper": ("#B3E36A", "#77BD42", "#3C7824"),
+    "gOnion": ("#FFF4E7", "#E1BE9D", "#9F6E50"),
 }
 
 
@@ -249,6 +274,60 @@ def bowl(cx=256, cy=290, rx=176, ry=48, body="#EEE3D1", grad=None, rim="#FFFFFF"
 # ---------------------------------------------------------------------------
 # BBQ templates
 # ---------------------------------------------------------------------------
+def _v2_wing_piece2(grad: str, ink: str, variant: str) -> str:
+    """A single plump, bent whole wing (drumette + flat + pointed tip)."""
+    outline = (
+        "M -176 -22 C -176 -80 -137 -121 -84 -114 C -45 -110 -15 -80 -2 -52 "
+        "C 26 -91 78 -108 119 -88 C 153 -72 180 -44 199 -12 C 205 11 195 36 175 48 "
+        "C 158 67 135 68 116 47 C 92 25 57 5 18 6 C -15 41 -48 72 -88 82 "
+        "C -137 95 -164 65 -171 29 C -174 15 -176 0 -176 -22 Z"
+    )
+    s = ""
+    # exposed rounded joint bone at the drumette end
+    s += ell(-163, 17, 24, 30, "url(#gCream)", ink, 7)
+    s += ell(-170, 11, 10, 15, "#E2C198", None, 0, 'opacity=".64"')
+    s += highlight(-171, 1, 7, 6, 0, 0.46)
+    # one continuous silhouette: no separate blobs
+    s += path(outline, f"url(#{grad})", ink, 9)
+    # underside shadow & satin glaze on the two bulging lobes
+    s += path("M -157 40 C -139 76 -98 84 -58 73 C -20 63 6 32 20 12 C 47 15 85 34 116 51 C 138 64 158 62 177 40", "none", "#7D310B", 11, 'opacity=".26"')
+    s += highlight(-96, -61, 53, 24, -26, 0.37)
+    s += highlight(73, -66, 43, 17, -17, 0.34)
+    s += highlight(-101, 38, 38, 13, 21, 0.15)
+    s += path("M -151 -51 C -131 -91 -89 -99 -48 -81 C -24 -71 -8 -52 1 -35", "none", "#FFF2C9", 10, 'opacity=".45"')
+    s += path("M 35 -66 C 70 -87 112 -81 143 -52", "none", "#FFF2C9", 8, 'opacity=".42"')
+    s += path("M 152 -36 C 175 -20 189 0 187 17", "none", "#FFE1A2", 6, 'opacity=".36"')
+    # centre joint crease and radiating wing texture
+    s += path("M -7 -43 C -6 -23 -11 -7 -23 8 M 18 -1 Q 42 -15 68 -29 M 105 39 Q 138 49 169 34", "none", ink, 4.5, 'opacity=".31"')
+    s += path("M -124 -21 Q -93 -40 -62 -33 M -125 31 Q -96 49 -65 42", "none", ink, 4, 'opacity=".22"')
+    s += g(rect(-30, -4, 59, 8, 4, "#4A1B0B", None, 0, 'opacity=".44"'), -94, -19, -50)
+    s += g(rect(-23, -4, 46, 8, 4, "#4A1B0B", None, 0, 'opacity=".36"'), -109, 28, -42)
+    s += g(rect(-28, -4, 55, 8, 4, "#4A1B0B", None, 0, 'opacity=".41"'), 77, -25, -54)
+    s += g(rect(-22, -4, 43, 8, 4, "#4A1B0B", None, 0, 'opacity=".31"'), 133, 27, -37)
+    # grill-kissed, blistered chicken skin
+    for x, y, rx, ry, op, col in [(-127, -45, 9, 5, .2, "#FFE9B5"), (-77, -73, 8, 4, .22, "#FFE9B5"), (-62, 42, 9, 5, .23, "#9A4315"), (-133, 38, 7, 5, .22, "#FFF0C6"), (46, -45, 8, 5, .22, "#FFE9B5"), (104, -50, 8, 4, .23, "#FFE9B5"), (144, 13, 8, 5, .22, "#8D3912"), (27, 33, 7, 4, .20, "#9A4315"), (113, 27, 7, 4, .22, "#FFE6AB")]:
+        s += ell(x, y, rx, ry, col, None, 0, f'opacity="{op}" transform="rotate(-24 {x} {y})"')
+    # sticky glaze drips
+    s += path("M -141 56 Q -133 75 -117 68 Q -118 58 -128 53 Z", "url(#gGold)", "#8F4618", 3.5)
+    s += path("M 100 50 Q 110 67 124 61 Q 123 52 112 47 Z", "url(#gGold)", "#8F4618", 3)
+    # sesame / scallion / chilli by flavour
+    s += seeds([(-140, -8, 24), (-88, -38, -20), (-58, -6, 20), (-104, 49, 8), (26, -46, 20), (70, -55, -15), (120, -29, 24), (146, -2, -10), (64, 11, 15), (132, 46, 10)])
+    s += scallions([(-151, -49, 6, 20), (-55, 57, 6, -15), (39, -56, 5, 15), (149, 37, 5, 20)])
+    if variant == "honey":
+        s += _v2_glaze_drop(40, 35, 0.65, "gGold") + _v2_glaze_drop(-150, 61, 0.58, "gGold")
+        s += path("M -112 -82 Q -73 -103 -29 -88", "none", "#FFF9DB", 6, 'opacity=".48"')
+        s += specks([(-116, -9, 0), (-70, 16, 0), (-44, -52, 0), (60, -33, 0), (115, -8, 0), (155, 18, 0), (91, 44, 0)], "#B65E1B", 3.4, 2.4, 0.32)
+    elif variant == "orleans":
+        s += specks([(-134, -24, 0), (-92, 15, 0), (-53, -42, 0), (-109, 48, 0), (22, -28, 0), (73, -42, 0), (122, -17, 0), (133, 38, 0), (163, 14, 0)], "#962D12", 5, 3, 0.54)
+        s += specks([(-106, -57, 0), (-38, 38, 0), (-143, 28, 0), (46, 32, 0), (109, 49, 0), (158, -9, 0)], "#FFE2AE", 3.4, 2.4, 0.86)
+        s += chili(26, 34, 38, -16, "#DF3B1D", 0.78) + chili(138, -43, 35, 22, "#DF3B1D", 0.72)
+    else:
+        s += chili(-72, -40, 46, -30, "#D92D1A", 0.9) + chili(42, -18, 43, 18, "#E43A20", 0.85) + chili(135, 7, 42, -12, "#D92D1A", 0.86)
+        s += specks([(-126, -29, 0), (-88, -13, 0), (-122, 26, 0), (-58, 35, 0), (31, -32, 0), (62, -4, 0), (111, -28, 0), (151, 11, 0), (78, 25, 0)], "#FFD35B", 3.4, 2.3, 0.9)
+        s += _v2_glaze_drop(78, 31, 0.60, "gRed") + _v2_glaze_drop(-106, 58, 0.54, "gRed")
+    return s
+
+
 def wing(variant: str) -> str:
     """Two glazed chicken wings."""
     colors = {
@@ -2012,8 +2091,1224 @@ def wonton() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Dispatch & build
+# v2 refined BBQ illustrations – clearer silhouettes, larger food, no white
+# plate underneath most skewers. These rebind the template names above so the
+# dispatch table below instantiates the upgraded versions.
 # ---------------------------------------------------------------------------
+def _v2_shadow(rx=172, ry=24, cy=458, op=0.26):
+    return shadow(256, cy, rx, ry, op)
+
+
+def _v2_stick_handle(x1, y1, x2, y2, w=13):
+    """Bamboo skewer: darker under-edge, warm body, pale highlight."""
+    s = line(x1 + 3, y1 + 7, x2 + 3, y2 + 7, "#4C250F", w + 4, 'opacity=".24"')
+    s += line(x1, y1, x2, y2, "#6E401F", w + 4)
+    s += line(x1, y1, x2, y2, "#D9A25A", w)
+    s += line(x1 + 2, y1 - 4, x2 - 2, y2 - 4, "#FFE3AC", max(3, w * 0.3), 'opacity=".65"')
+    return s
+
+
+def _v2_glaze_drop(x, y, s=1.0, grad="gGold"):
+    d = path("M 0 -18 C 9 -5 15 4 11 13 C 6 24 -8 23 -12 12 C -15 3 -6 -5 0 -18 Z", f"url(#{grad})", "#7F4016", 3.5)
+    d += ell(-4, 8, 3.4, 5.2, "#FFF6CC", None, 0, 'opacity=".6"')
+    return g(d, x, y, 0, s)
+
+
+def _v2_wing_piece(grad: str, ink: str, variant: str) -> str:
+    s = ""
+    # rounded bone knuckle at the left end of the drumette
+    s += ell(-158, 10, 26, 32, "url(#gCream)", ink, 7)
+    s += ell(-166, 2, 11, 16, "#E6C69D", None, 0, 'opacity=".65"')
+    s += highlight(-168, -9, 8, 7, 0, 0.42)
+    # flat / wingette lobe pointing to the right
+    s += path("M -23 23 C 0 -30 56 -73 112 -63 C 160 -55 188 -14 183 30 C 179 67 148 86 113 74 C 69 59 21 54 -23 23 Z", f"url(#{grad})", ink, 8)
+    # crisp wing tip tucked behind the lobe end
+    s += path("M 143 58 C 177 83 204 111 223 143 C 193 132 159 114 127 89 Z", f"url(#{grad})", ink, 8)
+    s += path("M 157 73 C 176 94 190 111 201 125", "none", "#FFE8B7", 4.5, 'opacity=".5"')
+    s += highlight(73, -28, 45, 16, -29, 0.36)
+    s += path("M 0 5 C 33 -32 99 -46 143 -23", "none", "#FFF0C4", 8, 'opacity=".44"')
+    s += path("M 10 39 C 47 62 91 71 128 67", "none", "#FFD895", 6, 'opacity=".30"')
+    # plump drumette lobe on the left
+    s += path("M -171 7 C -179 -40 -143 -81 -92 -77 C -45 -74 -13 -42 -14 -1 C -15 45 -53 77 -101 73 C -146 70 -165 43 -171 7 Z", f"url(#{grad})", ink, 9)
+    s += path("M -151 -22 C -134 -52 -102 -64 -73 -58", "none", "#FFF2C7", 9, 'opacity=".46"')
+    s += highlight(-95, -40, 34, 13, -18, 0.36)
+    s += path("M -157 25 C -147 46 -122 59 -95 59", "none", "#FFDCA0", 6, 'opacity=".24"')
+    # centre joint crease & roasted skin folds
+    s += path("M -17 22 Q 12 22 37 6", "none", ink, 5, 'opacity=".38"')
+    s += path("M -137 10 Q -110 -2 -85 -4 M -76 48 Q -49 57 -27 45", "none", ink, 4, 'opacity=".27"')
+    s += path("M 41 -24 Q 77 -43 119 -31 M 70 43 Q 108 52 142 41", "none", ink, 4, 'opacity=".25"')
+    # scored marks & grill char
+    s += g(rect(-27, -4, 55, 8, 4, "#4A1B0B", None, 0, 'opacity=".48"'), -105, -1, -48)
+    s += g(rect(-21, -4, 43, 8, 4, "#4A1B0B", None, 0, 'opacity=".36"'), -73, 32, -44)
+    s += g(rect(-24, -4, 48, 8, 4, "#4A1B0B", None, 0, 'opacity=".44"'), 52, -4, -56)
+    s += g(rect(-19, -4, 39, 8, 4, "#4A1B0B", None, 0, 'opacity=".34"'), 115, 28, -42)
+    # crisp blisters along the skin
+    for x, y, rr in [(-126, -36, 7), (-86, -59, 5), (-52, 41, 6), (-119, 39, 5), (29, -27, 6), (101, -42, 5), (141, 5, 5), (76, 48, 5), (131, 56, 4)]:
+        s += ell(x, y, rr * 1.5, rr, "#FFF0BD" if (x + y) % 3 else "#8B3A13", None, 0, 'opacity=".20" transform="rotate(-25)"')
+    # glaze drips hugging the meat
+    s += path("M -131 58 Q -123 72 -111 65 Q -108 58 -119 55 Z", "url(#gGold)", "#8F4618", 3)
+    s += path("M 95 66 Q 103 79 117 72 Q 117 63 106 62 Z", "url(#gGold)", "#8F4618", 3)
+    # garnish
+    s += seeds([(-137, -13, 25), (-82, -33, -20), (-52, 6, 18), (-104, 52, 8), (24, -8, 20), (63, -43, -10), (106, -14, 25), (146, 13, -10), (63, 45, 15), (123, 46, 10)])
+    s += scallions([(-154, -40, 6, 20), (-64, 53, 6, -15), (10, -42, 6, 15), (96, 68, 5, 20)])
+    if variant == "honey":
+        s += _v2_glaze_drop(48, 71, 0.72, "gGold") + _v2_glaze_drop(-145, 66, 0.62, "gGold")
+        s += path("M -121 -56 Q -79 -83 -35 -60", "none", "#FFF8D6", 6, 'opacity=".42"')
+    elif variant == "orleans":
+        s += specks([(-127, -25, 0), (-78, 4, 0), (-47, -42, 0), (-111, 49, 0), (20, -19, 0), (72, -37, 0), (126, -8, 0), (94, 42, 0), (155, 36, 0)], "#962D12", 5, 3, 0.55)
+        s += specks([(-98, -54, 0), (-39, 37, 0), (-145, 21, 0), (48, 33, 0), (119, 53, 0), (163, 8, 0)], "#FFE2AE", 3.5, 2.5, 0.85)
+        s += chili(26, 62, 38, -16, "#DF3B1D", 0.78) + chili(148, -32, 35, 22, "#DF3B1D", 0.72)
+    else:
+        s += chili(-72, -39, 46, -30, "#D92D1A", 0.9) + chili(42, 12, 43, 18, "#E43A20", 0.85) + chili(128, 50, 42, -12, "#D92D1A", 0.86)
+        s += specks([(-130, -28, 0), (-85, -7, 0), (-118, 31, 0), (-52, 30, 0), (35, -30, 0), (68, 20, 0), (115, -26, 0), (143, 12, 0), (87, 57, 0)], "#FFD35B", 3.4, 2.3, 0.9)
+        s += _v2_glaze_drop(76, 60, 0.60, "gRed") + _v2_glaze_drop(-102, 60, 0.54, "gRed")
+    return s
+
+
+def wing(variant: str) -> str:
+    grad, ink = {
+        "honey": ("gWingHoney", "#69290D"),
+        "orleans": ("gWingOrleans", "#641B0E"),
+        "spicy": ("gWingSpicy", "#5E130A"),
+    }[variant]
+    out = _v2_shadow(174, 25)
+    # subtle fire-oil / honey pool beneath the wings
+    if variant == "honey":
+        out += ell(241, 416, 137, 26, "url(#gSauceGold)", None, 0, 'opacity=".42"')
+    elif variant == "spicy":
+        out += ell(249, 417, 139, 27, "url(#gSauceRed)", None, 0, 'opacity=".42"')
+    else:
+        out += ell(247, 416, 138, 26, "url(#gSauceOrange)", None, 0, 'opacity=".38"')
+    out += g(_v2_wing_piece2(grad, ink, variant), 351, 195, 21, 0.68)
+    out += g(_v2_wing_piece2(grad, ink, variant), 230, 271, -12, 0.99)
+    # a few flying garnish pieces for a hand-drawn sticker feel
+    out += sesame(116, 389, 15, 1.05) + sesame(403, 334, -15, 1.05) + sesame(124, 167, 25, 1.0)
+    if variant == "spicy":
+        out += chili(104, 365, 45, -28, "#DE351D", 0.92) + chili(406, 384, 43, 25, "#E13B20", 0.9)
+    elif variant == "orleans":
+        out += scallions([(105, 381, 8, 25), (401, 341, 8, 20), (391, 399, 7, -20)], "#80BE48")
+    else:
+        out += _v2_glaze_drop(393, 402, 0.62, "gGold") + scallions([(112, 174, 7, 20), (137, 390, 7, 20)])
+    return out
+
+
+def drumstick(variant: str) -> str:
+    grad, ink = ("gDrumChar", "#4B1D0D") if variant == "char" else ("gWingOrleans", "#671D0D")
+    out = _v2_shadow(176, 24)
+    # light glaze pool
+    out += ell(260, 417, 133, 24, "url(#gSauceGold)" if variant == "orleans" else "url(#gSauceDark)", None, 0, 'opacity=".34"')
+    local = ""
+    # long exposed leg bone with a classic double-knob end (drawn first, behind meat)
+    bone = "M -19 58 C 14 67 46 85 77 118 C 101 144 133 162 160 143 C 175 131 170 107 151 99 C 138 94 122 95 107 86 C 77 66 43 42 5 31 Z"
+    local += path(bone, "url(#gCream)", ink, 8)
+    local += circ(165, 143, 27, "url(#gCream)", ink, 8) + circ(158, 112, 20, "url(#gCream)", ink, 7)
+    local += path("M 108 96 Q 133 112 149 133 M 142 105 Q 151 113 158 124", "none", "#BC986B", 5, 'opacity=".56"')
+    local += highlight(153, 134, 10, 7, -25, 0.5)
+    # plump teardrop drumstick meat
+    meat = (
+        "M -134 -16 C -146 -86 -96 -151 -20 -157 C 48 -164 112 -125 136 -55 "
+        "C 157 5 146 69 102 112 C 59 154 -13 164 -75 134 C -121 111 -142 68 -138 21 "
+        "C -137 8 -136 -4 -134 -16 Z"
+    )
+    local += path(meat, f"url(#{grad})", ink, 9)
+    local += path("M -116 -24 C -119 -81 -69 -128 -11 -133", "none", "#FFF1C8", 11, 'opacity=".42"')
+    local += highlight(-53, -77, 56, 25, -26, 0.34)
+    local += highlight(-80, 51, 26, 48, 24, 0.15)
+    local += path("M -117 48 C -99 93 -45 125 15 125", "none", "#FFD596", 7, 'opacity=".3"')
+    # natural folds radiating around the meat
+    local += path("M -118 7 Q -67 -23 -17 -4 M 22 -117 Q 39 -73 23 -26 M 68 48 Q 106 29 139 12", "none", ink, 5, 'opacity=".32"')
+    local += path("M -73 95 Q -29 109 20 96 M -25 -112 Q 12 -123 52 -106", "none", "#FFE1A9", 5, 'opacity=".26"')
+    # roasted score marks / char lines on the meat
+    for x, y, ln, rt in [(-67, -70, 68, -60), (-23, -42, 61, -55), (39, -12, 58, -58), (-75, 24, 62, -48), (14, 48, 57, -45), (87, 21, 46, -42)]:
+        local += g(rect(-ln / 2, -4, ln, 8, 4, "#3D170A", None, 0, 'opacity=".46"'), x, y, rt)
+    local += specks([(-101, -23, 0), (-63, 11, 0), (-20, -87, 0), (27, -51, 0), (71, -71, 0), (97, 17, 0), (35, 76, 0), (-60, 92, 0), (-18, 110, 0)], "#391508" if variant == "char" else "#9C3316", 4.6, 3, 0.55)
+    local += seeds([(-112, -14, 20), (-68, -52, -15), (-14, -23, 15), (29, -88, 20), (68, -45, -15), (109, 4, 20), (65, 61, 0), (2, 77, 20), (-56, 46, 0), (-89, 86, -15)])
+    if variant == "orleans":
+        local += scallions([(-105, -55, 7, 20), (-35, 31, 7, -15), (58, -8, 6, 20), (96, 65, 6, 15)])
+        local += chili(38, 103, 42, 15, "#E74721", 0.84)
+        local += g(rect(-22, -39, 44, 78, 16, "none", "#FFF1D5", 4, 'opacity=".34"'), 38, 43, -32)
+    else:
+        local += specks([(-51, -27, 0), (17, -68, 0), (73, 28, 0), (-32, 69, 0), (-92, 49, 0)], "#FFCD6F", 3.8, 2.5, 0.88)
+        local += specks([(-84, -67, 0), (-22, 3, 0), (111, -25, 0), (32, 24, 0), (-45, 107, 0)], "#2C1308", 4, 2.6, 0.5)
+        local += scallions([(-106, -29, 6, 20), (-22, 90, 6, -15), (102, 57, 6, 20)])
+    out += g(local, 239, 271, -22, 1.05)
+    out += _v2_glaze_drop(124, 408, 0.52, "gGold") + sesame(116, 380, 20, 1.05) + sesame(399, 374, -20, 1.05)
+    return out
+
+
+def drumstick(variant: str) -> str:
+    """A proper roast chicken leg: plump meat lobe tapering into a clear long bone."""
+    grad, ink = ("gDrumChar", "#48200D") if variant == "char" else ("gWingOrleans", "#621B0C")
+    out = _v2_shadow(174, 24)
+    out += ell(261, 418, 127, 23, "url(#gSauceDark)" if variant == "char" else "url(#gSauceGold)", None, 0, 'opacity=".36"')
+    local = ""
+    # exposed leg bone with the classic two knuckles, drawn behind the meat
+    local += path("M 17 42 C 45 35 68 43 94 57 L 162 68 L 157 101 L 91 88 C 62 91 39 96 15 88 Z", "url(#gCream)", ink, 7)
+    local += circ(174, 70, 27, "url(#gCream)", ink, 7) + circ(173, 111, 23, "url(#gCream)", ink, 7)
+    local += path("M 112 67 Q 132 66 144 77 M 107 85 Q 129 91 144 100", "none", "#BD996D", 4.5, 'opacity=".58"')
+    local += highlight(170, 60, 11, 7, -16, 0.52) + highlight(168, 103, 8, 6, -15, 0.42)
+    # big teardrop-shaped roast meat
+    meat = (
+        "M -164 -38 C -165 -112 -98 -169 -14 -158 C 32 -152 68 -121 78 -77 "
+        "C 86 -42 79 -4 62 31 C 54 50 46 67 39 86 C 32 103 7 120 -24 124 "
+        "C -75 133 -140 105 -159 48 C -169 16 -168 -13 -164 -38 Z"
+    )
+    local += path(meat, f"url(#{grad})", ink, 9)
+    local += highlight(-77, -78, 57, 25, -24, 0.36)
+    local += path("M -147 -40 C -136 -94 -87 -131 -31 -138", "none", "#FFF2C9", 11, 'opacity=".46"')
+    local += path("M 68 -88 C 94 -64 104 -32 103 0", "none", "#FFE3A8", 8, 'opacity=".36"')
+    local += path("M -141 61 C -112 105 -54 124 4 117", "none", "#FFD493", 7, 'opacity=".3"')
+    # taut roasted skin folds and scored slashes
+    local += path("M -138 -8 Q -94 -37 -45 -22 M 26 -116 Q 49 -76 35 -33 M 66 32 Q 96 19 111 -9", "none", ink, 5, 'opacity=".3"')
+    local += path("M -87 96 Q -42 111 3 104 M -12 -111 Q 13 -121 38 -110", "none", "#FFE3AE", 5, 'opacity=".28"')
+    for x, y, ln, rt in [(-75, -60, 66, -62), (-25, -93, 54, -58), (48, -70, 56, -55), (-82, -4, 67, -58), (-25, -7, 60, -54), (34, 22, 54, -50), (-61, 62, 54, -45), (9, 70, 48, -40)]:
+        local += g(rect(-ln / 2, -4, ln, 8, 4, "#3C180A", None, 0, 'opacity=".42"'), x, y, rt)
+    local += specks([(-113, -35, 0), (-66, -21, 0), (-18, -75, 0), (28, -49, 0), (79, -79, 0), (96, -10, 0), (68, 27, 0), (35, 74, 0), (-17, 91, 0), (-75, 82, 0), (-126, 46, 0)], "#3B1709" if variant == "char" else "#9B3315", 4.6, 3, 0.55)
+    local += seeds([(-122, -17, 20), (-75, -51, -15), (-28, -15, 15), (22, -105, 20), (71, -48, -15), (100, 0, 20), (64, 57, 0), (6, 70, 20), (-51, 41, 0), (-98, 88, -15), (-12, 111, 20), (28, 20, 15)])
+    if variant == "orleans":
+        local += scallions([(-111, -59, 7, 20), (-34, 20, 7, -15), (58, -7, 6, 20), (88, 59, 6, 15), (-70, 99, 6, 20)], "#80BE48")
+        local += chili(34, 100, 42, 15, "#E74721", 0.86) + chili(-15, -120, 39, 24, "#E74721", 0.82)
+        local += path("M -21 -39 C -8 -4 -8 29 -27 57", "none", "#FFF4D1", 8, 'opacity=".29"')
+        local += _v2_glaze_drop(46, 112, 0.58, "gGold")
+    else:
+        local += specks([(-52, -77, 0), (-34, 31, 0), (18, -13, 0), (87, -54, 0), (72, 84, 0), (-13, 104, 0), (-99, 12, 0)], "#FFCD6F", 3.8, 2.5, 0.88)
+        local += specks([(-90, -21, 0), (3, -62, 0), (58, 12, 0), (24, 61, 0), (-76, 55, 0)], "#241008", 4, 2.6, 0.62)
+        local += scallions([(-141, -5, 6, 20), (-50, 101, 6, -15), (63, -41, 6, 20), (94, 30, 5, 15)], "#80BE48")
+        local += _v2_glaze_drop(32, 108, 0.54, "gGold")
+    out += g(local, 231, 264, 23, 1.03)
+    out += _v2_glaze_drop(125, 402, 0.5, "gGold") + sesame(115, 380, 20, 1.05) + sesame(403, 374, -20, 1.05)
+    if variant == "orleans":
+        out += chili(103, 365, 42, -25, "#DE351D", 0.88) + chili(401, 252, 38, 20, "#E23B20", 0.82)
+    return out
+
+
+def _v2_pepper_piece(red=False) -> str:
+    grad = "gRed" if red else "gPepper"
+    edge = "#6B2112" if red else "#364F1C"
+    s = path("M -27 -26 C -15 -36 18 -34 29 -19 C 39 -3 34 23 16 32 C -4 43 -32 34 -36 13 C -41 -4 -36 -19 -27 -26 Z", f"url(#{grad})", edge, 6)
+    s += highlight(-12, -14, 13, 8, -30, 0.46)
+    s += path("M 16 -24 Q 31 -3 20 24", "none", "#FFB69B" if red else "#E0F8A4", 5, 'opacity=".42"')
+    s += specks([(-20, 8, 0), (0, 20, 0), (12, -8, 0), (22, 12, 0)], "#50200F", 3.8, 3, 0.45)
+    return s
+
+
+def _v2_onion_piece() -> str:
+    s = path("M -24 -30 C -5 -39 19 -32 30 -13 C 42 4 34 25 17 35 C -4 45 -31 34 -38 14 C -44 -3 -36 -23 -24 -30 Z", "url(#gOnion)", "#735243", 5.5)
+    s += path("M -17 -15 Q 5 -15 22 -17 M -23 2 Q 1 12 27 2 M -16 18 Q 3 25 22 16", "none", "#B17D9A", 3.5, 'opacity=".62"')
+    s += highlight(-12, -17, 12, 7, -30, 0.48)
+    s += specks([(-18, 10, 0), (8, 19, 0), (17, -7, 0)], "#5D3B2B", 3.2, 2.5, 0.5)
+    return s
+
+
+def _v2_chunk_meat(grad="gLamb", accent="#E09560", dark="#5B2510") -> str:
+    s = path(
+        "M -37 20 C -45 5 -42 -20 -28 -31 C -10 -44 17 -40 32 -31 C 45 -21 47 1 39 19 "
+        "C 30 36 7 42 -14 38 C -26 36 -34 30 -37 20 Z",
+        f"url(#{grad})", INK, 7,
+    )
+    # juicy fat marbling & lightly charred sear patches
+    s += path("M -28 -13 Q -8 -24 12 -14 Q 26 -7 33 -13 M -30 12 Q -8 2 10 13 Q 24 21 32 15", "none", accent, 6, 'opacity=".44"')
+    s += path("M -29 -20 Q -5 -33 19 -27", "none", "#FFE7BF", 6, 'opacity=".28"')
+    s += ell(17, 18, 22, 12, dark, None, 0, 'opacity=".30" transform="rotate(-23 17 18)"')
+    s += highlight(-15, -20, 20, 8, -20, 0.31)
+    s += g(rect(-24, -3.5, 48, 7, 3.5, "#3B160A", None, 0, 'opacity=".52"'), -1, -4, -27)
+    s += g(rect(-19, -3.5, 38, 7, 3.5, "#3B160A", None, 0, 'opacity=".38"'), 12, 26, -23)
+    # cumin & sesame – the unmistakable grill smell
+    s += specks([(-24, -3, 0), (-11, 16, 0), (3, -15, 0), (14, 4, 0), (27, 22, 0), (-29, 20, 0), (23, -19, 0)], "#F0B757", 3.7, 2.5, 0.86)
+    s += specks([(-17, 27, 0), (6, 24, 0), (28, -5, 0), (-31, -9, 0), (3, -29, 0)], "#4A220F", 4.2, 3, 0.56)
+    s += sesame(-6, 6, 24, 0.95) + sesame(20, 27, -20, 0.95) + sesame(-20, -21, 5, 0.95)
+    return s
+
+
+def _v2_pork_slab(i: int) -> str:
+    cid = f"v2pork{i}"
+    base = "M -34 -40 C -17 -48 17 -48 33 -41 C 38 -19 35 22 31 41 C 14 48 -16 47 -32 41 C -37 20 -38 -20 -34 -40 Z"
+    defs_ = f'<clipPath id="{cid}"><path d="{base}"/></clipPath>'
+    s = path(base, "url(#gPorkLean)", INK, 7)
+    inner = rect(-42, -45, 84, 30, 4, "url(#gGoldDeep)")  # golden skin edge
+    inner += rect(-42, -18, 84, 18, 0, "#FFE3B5")
+    inner += rect(-42, 0, 84, 17, 0, "url(#gPorkLean)")
+    inner += rect(-42, 17, 84, 15, 0, "#FFE9C4")
+    inner += rect(-42, 32, 84, 18, 0, "url(#gPorkLean)")
+    # wavy boundaries & crisp fat highlights
+    wavies = path("M -45 -18 Q -24 -24 -4 -17 T 42 -18 M -45 0 Q -20 8 3 0 T 45 1 M -45 17 Q -20 11 4 18 T 45 17 M -45 32 Q -20 39 5 32 T 45 32", "none", "#8C4521", 4.5, 'opacity=".6"')
+    wavies += path("M -34 -11 Q -10 -16 10 -12 M -32 24 Q -9 29 13 24", "none", "#FFF3D6", 4, 'opacity=".6"')
+    s += defs_ + f'<g clip-path="url(#{cid})">{inner}{wavies}</g>'
+    s += path(base, "none", INK, 7)
+    s += highlight(-13, -7, 14, 24, 14, 0.24)
+    # char strips across the outside
+    s += g(rect(-23, -3.5, 46, 7, 3.5, "#4B1B0B", None, 0, 'opacity=".46"'), -4, -3, 80)
+    s += g(rect(-20, -3.5, 40, 7, 3.5, "#4B1B0B", None, 0, 'opacity=".4"'), 7, 27, 77)
+    # glaze + sesame + spring onion
+    s += path("M -24 -35 Q 0 -40 25 -34", "none", "#FFE5AB", 5, 'opacity=".68"')
+    s += path("M -2 -13 Q 8 7 -4 34", "none", "#FFE1A2", 5, 'opacity=".44"')
+    s += seeds([(-18, -28, 15), (-8, 13, -20), (17, 23, 20), (19, -22, 0), (-18, 28, 10)])
+    s += g(rect(-5, -13, 10, 26, 5, "#78B844", "#375F22", 2.5), 22, -12, 23) + g(rect(-4, -9, 8, 18, 4, "#C5E68C", None, 0, 'opacity=".7"'), 22, -12, 23)
+    return s
+
+
+def _v2_shiitake(i: int) -> str:
+    s = ""
+    # thick pale stem peeking under the cap
+    s += path("M -17 11 C -21 27 -19 41 -9 47 C 2 54 19 46 20 30 C 21 21 15 13 13 9 Z", "url(#gCream)", "#613717", 6)
+    s += path("M -4 23 Q -5 36 2 42", "none", "#FFF3CF", 4, 'opacity=".66"')
+    # dark, plump shiitake cap with curled warm rim
+    s += path("M -48 5 C -55 -28 -30 -53 0 -55 C 31 -55 56 -30 49 4 C 45 32 28 48 2 48 C -25 48 -45 32 -48 5 Z", "url(#gMushroomCap)", "#3F1D0B", 8)
+    s += path("M -42 -2 C -42 26 -26 39 0 39 C 26 40 41 26 42 -1", "none", "#F2C38C", 6, 'opacity=".44"')
+    s += highlight(-18, -29, 20, 9, -28, 0.34)
+    # iconic flower cut showing pale flesh in the centre
+    cut = "M 0 -35 L 8 -12 L 31 -13 L 14 2 L 23 26 L 0 13 L -23 26 L -14 2 L -31 -13 L -8 -12 Z"
+    s += path(cut, "url(#gCream)", "#6B3B1B", 5)
+    s += path("M 0 -27 L 0 4 M 0 -4 L 17 -7 M 0 -4 L -17 -8 M 0 -3 L 12 16 M 0 -3 L -12 17", "none", "#895428", 3.8, 'opacity=".6"')
+    s += path("M -2 -20 L 9 -10 L 19 -8", "none", "#FFF9DF", 4, 'opacity=".74"')
+    # char flecks, sauce gloss & garnish
+    s += specks([(-39, -6, 0), (-28, 24, 0), (31, -27, 0), (38, 14, 0), (-7, 38, 0), (20, 24, 0)], "#2D1308", 4.5, 3, 0.58)
+    s += specks([(-24, -24, 0), (30, 26, 0), (-33, 10, 0)], "#FFD49A", 8, 4, 0.24)
+    s += seeds([(-28, -30, 20), (26, -35, -15), (36, 6, 20), (-10, 26, 10), (24, 35, 20)])
+    s += g(rect(-4, -9, 8, 18, 4, "#6FB33D", "#355D1D", 2.3), -23, 23, -35) + g(rect(-4, -8, 8, 16, 4, "#A7DB6A", None, 0), 26, -15, 30)
+    return s
+
+
+def _v2_potato_slice(i: int) -> str:
+    s = path(
+        "M -48 -4 C -49 -26 -26 -40 -2 -37 C 21 -45 47 -25 47 -4 C 52 18 32 40 7 38 "
+        "C -16 48 -45 29 -48 5 Z",
+        "url(#gPotato)", "#633A16", 7,
+    )
+    s += path("M -46 -4 C -46 -25 -24 -38 -2 -35 C 20 -43 44 -24 45 -4 C 49 17 30 37 7 36 C -16 44 -43 27 -46 5 Z", "none", "#D9993B", 5)
+    s += path("M -38 -2 C -37 -22 -20 -33 -1 -30 C 20 -38 38 -21 37 -2 C 41 16 25 30 5 29 C -13 37 -36 22 -38 5 Z", "none", "#FFF0A2", 5, 'opacity=".7"')
+    s += highlight(-15, -17, 20, 8, -25, 0.4)
+    # blistered bubbles & grill stripes
+    for x, y, rx, ry in [(-23, 10, 8, 5), (8, -16, 11, 6), (23, 13, 7, 5), (-6, 22, 6, 4), (16, 1, 5, 3)]:
+        s += ell(x, y, rx, ry, "#FFF3B4" if x % 2 else "#D99539", None, 0, 'opacity=".55"')
+    s += g(rect(-30, -4, 60, 8, 4, "#4B200C", None, 0, 'opacity=".42"'), -2, -4, -40)
+    s += g(rect(-22, -4, 44, 8, 4, "#4B200C", None, 0, 'opacity=".32"'), 10, 22, -36)
+    # taco-style seasoning & herbs
+    s += specks([(-30, -12, 0), (-20, 25, 0), (3, -26, 0), (19, 12, 0), (32, -9, 0), (1, 7, 0), (-6, -11, 0)], "#D74B23", 4, 2.8, 0.85)
+    s += specks([(-8, 13, 0), (34, 15, 0), (-32, 3, 0), (17, -28, 0)], "#4C8F32", 4, 2.5, 0.8)
+    s += sesame(-12, -8, 20, 0.9) + sesame(25, 22, -15, 0.9)
+    return s
+
+
+def _v2_gluten_spiral() -> str:
+    d = "M -43 32 C -62 13 -52 -27 -21 -36 C 11 -47 44 -30 46 -3 C 48 24 21 41 -4 30 C -25 20 -29 -1 -12 -12 C 2 -22 18 -13 17 1"
+    s = path(d, "none", "#5C2E12", 32)
+    s += path(d, "none", "url(#gGluten)", 23)
+    s += path("M -43 32 C -62 13 -52 -27 -21 -36 C 11 -47 44 -30 46 -3 C 48 24 21 41 -4 30", "none", "#FFF0BF", 7, 'opacity=".48" transform="translate(-3 -4)"')
+    s += specks([(-24, -23, 0), (2, -27, 0), (26, -13, 0), (31, 12, 0), (13, 27, 0), (-21, 20, 0), (-37, 3, 0), (-3, -6, 0), (9, 7, 0)], "#C77328", 4.3, 3, 0.38)
+    s += specks([(-31, -15, 0), (13, -27, 0), (29, 0, 0), (6, 19, 0), (-23, 24, 0)], "#C94A22", 3.7, 2.5, 0.83)
+    s += g(rect(-17, -3, 33, 6, 3, "#52230E", None, 0, 'opacity=".35"'), 15, -16, -42) + g(rect(-13, -3, 27, 6, 3, "#52230E", None, 0, 'opacity=".35"'), -30, 11, -22)
+    s += seeds([(-36, -22, 20), (17, -33, -15), (35, 5, 15), (13, 24, 20), (-12, 8, 10)])
+    s += g(rect(-4, -8, 8, 16, 4, "#74B643", "#355B1F", 2.2), 27, 25, 30) + g(rect(-4, -7, 7, 14, 3.5, "#B8E284", None, 0), -32, -17, -25)
+    return s
+
+
+def _v2_ricecake_piece(toast=False) -> str:
+    grad = "gGold" if toast else "gRiceCake"
+    ink = "#8B4D1D" if toast else "#5D361F"
+    s = path("M -37 -34 C -16 -40 16 -40 36 -35 C 43 -19 41 17 36 34 C 15 41 -15 41 -35 35 C -42 17 -42 -18 -37 -34 Z", f"url(#{grad})", ink, 7)
+    if toast:
+        s += path("M -31 -26 C -13 -31 13 -31 29 -27 C 34 -13 33 15 29 27 C 12 32 -12 32 -28 27 C -34 14 -34 -14 -31 -26 Z", "#FFEFC1", None, 0, 'opacity=".62"')
+        s += ell(12, 10, 19, 13, "#FFE2A1", None, 0, 'opacity=".58" transform="rotate(-20 12 10)"')
+        s += ell(-14, -17, 15, 8, "#F8BD55", None, 0, 'opacity=".52" transform="rotate(-20 -14 -17)"')
+    else:
+        s += ell(-9, -11, 22, 13, "#FFF9E9", None, 0, 'opacity=".54" transform="rotate(-22 -9 -11)"')
+        s += ell(11, 16, 17, 10, "#F3C77F", None, 0, 'opacity=".49" transform="rotate(24 11 16)"')
+        s += ell(-13, 18, 9, 13, "#FFE9BC", None, 0, 'opacity=".45" transform="rotate(-20 -13 18)"')
+        s += path("M -29 -22 Q -10 -28 12 -25", "none", "#FFFDF4", 5, 'opacity=".64"')
+    # toasted blisters / crisp edges
+    for x, y, rx, ry, col, op in [(-24, -18, 8, 5, "#A85E27", .35), (20, -24, 10, 5, "#A85E27", .3), (15, 17, 10, 7, "#BB7130", .36), (-22, 19, 8, 6, "#B16B2D", .3), (5, 29, 9, 4, "#9B5423", .3)]:
+        s += ell(x, y, rx, ry, col, None, 0, f'opacity="{op}" transform="rotate(-16 {x} {y})"')
+    s += path("M -27 -32 Q 0 -38 29 -33 M -29 32 Q 1 37 29 32", "none", "#FFF3CC" if not toast else "#FFE3A4", 4.5, 'opacity=".5"')
+    if toast:
+        s += g(rect(-22, -3.5, 45, 7, 3.5, "#55240D", None, 0, 'opacity=".38"'), 3, -4, -37) + g(rect(-18, -3.5, 36, 7, 3.5, "#55240D", None, 0, 'opacity=".32"'), 8, 27, 42)
+        s += g(rect(-12, -5, 24, 9, 4, "#FFF4D2", "#A56B32", 2.5), -4, -8, -25)
+    else:
+        s += path("M -14 -20 Q 2 4 -10 32", "none", "#E4B46C", 5, 'opacity=".44"')
+        s += g(rect(-12, -3, 25, 6, 3, "#C5863F", None, 0, 'opacity=".34"'), 2, 24, -45)
+    s += g(rect(-3.5, -8, 7, 17, 3.5, "#7FBB4D", "#345D21", 2), 23, 11, 35) + g(rect(-3.5, -7, 7, 14, 3.5, "#BCE584", None, 0), -26, 0, -25)
+    s += sesame(-24, -25, 15, 0.85) + sesame(21, 23, -20, 0.85) + sesame(5, -3, 20, 0.85)
+    return s
+
+
+def _v2_tofu_piece() -> str:
+    s = path("M -39 -34 C -18 -40 16 -39 37 -35 C 42 -15 40 18 36 34 C 17 41 -18 40 -37 35 C -42 15 -43 -15 -39 -34 Z", "url(#gBeanCurd)", "#77461E", 7)
+    s += path("M -32 -27 C -14 -32 14 -32 30 -28 C 34 -13 33 13 30 28 C 14 34 -14 33 -30 28 C -35 13 -35 -13 -32 -27 Z", "none", "#B27E45", 4.5, 'opacity=".68"')
+    s += path("M -23 -30 L -13 32 M 2 -33 L 3 34 M 24 -31 L 16 31 M -33 -11 Q 0 -6 33 -10 M -35 11 Q 0 17 33 12", "none", "#B98750", 3.8, 'opacity=".43"')
+    s += highlight(-15, -17, 16, 10, -20, 0.38)
+    s += ell(16, 18, 18, 10, "#A86C2F", None, 0, 'opacity=".26" transform="rotate(22 16 18)"')
+    s += g(rect(-21, -3.5, 43, 7, 3.5, "#4C220C", None, 0, 'opacity=".42"'), -1, -5, -24)
+    s += g(rect(-18, -3.5, 37, 7, 3.5, "#4C220C", None, 0, 'opacity=".35"'), 4, 24, -22)
+    s += specks([(-23, 14, 0), (-7, -19, 0), (11, 11, 0), (27, -14, 0), (3, 27, 0)], "#CA4E25", 3.7, 2.4, 0.81)
+    s += specks([(-29, 3, 0), (13, -29, 0), (30, 23, 0)], "#5E9B36", 4, 2.6, 0.8)
+    s += sesame(-27, -23, 20, 0.85) + sesame(24, 1, -20, 0.85) + sesame(-3, 7, 15, 0.85)
+    return s
+
+
+def _v2_gizzard_piece() -> str:
+    s = path("M -42 16 C -48 -12 -28 -38 1 -38 C 28 -39 46 -15 45 14 C 45 34 26 46 2 38 C -18 44 -37 33 -42 16 Z", "url(#gGizzard)", "#42140D", 7)
+    s += path("M -32 10 C -30 -16 -12 -29 8 -27 C 24 -26 32 -10 32 10 C 31 26 17 31 1 27 C -12 36 -29 26 -32 10 Z", "url(#gGizzard)", None, 0, 'opacity=".64"')
+    s += path("M -28 -22 L 10 24 M -3 -31 L 33 13 M -37 5 L 33 -17 M -25 26 L 40 -5", "none", "#350F0B", 5, 'opacity=".60"')
+    s += path("M -23 -21 L 8 15 M -3 -24 L 24 6", "none", "#FFB59F", 3.3, 'opacity=".46"')
+    s += highlight(-21, -18, 17, 7, -25, 0.35)
+    s += path("M -28 23 Q -4 36 25 28", "none", "#FFD4A3", 6, 'opacity=".35"')
+    s += specks([(-17, 18, 0), (6, -17, 0), (23, 5, 0), (-29, -4, 0)], "#FFD36A", 3.4, 2.3, 0.82)
+    s += seeds([(-13, 9, 20), (17, 18, -20), (6, 31, 15)])
+    s += g(rect(-4, -8, 8, 16, 4, "#79B548", "#3D6728", 2.2), 30, 22, 25)
+    return s
+
+
+def _v2_cartilage_piece() -> str:
+    s = path(
+        "M -43 8 C -48 -12 -31 -30 -14 -27 C -7 -43 15 -44 21 -27 C 41 -30 52 -12 47 6 "
+        "C 52 25 34 41 15 35 C 3 48 -22 40 -24 26 C -39 29 -47 22 -43 8 Z",
+        "url(#gCartilage)", "#65320F", 7,
+    )
+    # pale crunchy cartilage centres with crisp glazed shell
+    s += path("M -28 -13 C -20 -25 -8 -27 1 -19 C 10 -33 29 -26 32 -12 C 39 2 27 21 13 20 C -2 30 -22 19 -25 8 C -34 4 -34 -6 -28 -13 Z", "url(#gChickenMeat)", "#7A3F1A", 4.5)
+    s += path("M -22 -8 C -15 -19 -3 -17 2 -8 M 10 -20 Q 22 -14 23 -2 M 2 7 Q 14 16 24 8", "none", "#FFF9E3", 5, 'opacity=".66"')
+    s += ell(-12, 12, 14, 7, "#B94E25", None, 0, 'opacity=".4" transform="rotate(-15 -12 12)"')
+    s += highlight(-17, -20, 12, 6, -25, 0.46)
+    s += g(rect(-19, -3.5, 39, 7, 3.5, "#4A1D0A", None, 0, 'opacity=".47"'), 2, -2, -35)
+    s += g(rect(-15, -3.5, 30, 7, 3.5, "#4A1D0A", None, 0, 'opacity=".38"'), 8, 28, -30)
+    s += specks([(-29, 2, 0), (-9, 20, 0), (8, -18, 0), (26, 5, 0), (35, -13, 0), (-5, -2, 0)], "#7E3F17", 3.9, 2.6, 0.5)
+    s += specks([(-31, 17, 0), (8, 15, 0), (31, 22, 0), (-9, -21, 0)], "#D64A21", 3.5, 2.4, 0.83)
+    s += sesame(-8, 5, 20, 0.9) + sesame(21, -2, -20, 0.9) + g(rect(-3.5, -7, 7, 14, 3.5, "#78B542", "#345B21", 2.2), 22, 24, 20)
+    return s
+
+
+def _v2_skewer_finish(inner: str, rot: float = -35, sc: float = 1.02, extra: str = "") -> str:
+    body = _v2_shadow(168, 22) + g(_v2_stick_handle(-236, 12, 236, -10, 14) + inner, 256, 271, rot, sc)
+    return body + extra
+
+
+def skewer(kind: str) -> str:
+    """Refined BBQ skewers, each with a recognisable ingredient silhouette."""
+    if kind == "lamb":
+        under = g(_v2_pepper_piece(), -119, -22, 12, 0.82) + g(_v2_onion_piece(), 42, -25, -16, 0.80) + g(_v2_pepper_piece(), 124, 18, -12, 0.75)
+        meat = "".join(
+            g(_v2_chunk_meat("gLamb", "#E8A36A", "#5A2510"), x, (i % 2) * 2, (-5 if i % 2 else 4), 0.9)
+            for i, x in enumerate([-157, -79, 0, 79, 157])
+        )
+        extra = scallions([(119, 391, 7, 20), (398, 196, 7, -20), (392, 381, 7, -15)], "#7FBE45") + chili(109, 182, 39, -24, "#E33B20", 0.82)
+        return _v2_skewer_finish(under + meat, -35, 1.03, extra)
+    if kind == "lamb_willow":
+        branch = line(-239, 13, 240, -12, "#552313", 29) + line(-239, 10, 238, -15, "#A95734", 20)
+        branch += line(-233, 0, 231, -25, "#DF9A67", 6, 'opacity=".57"')
+        branch += path("M -229 13 L -218 19 M -188 -19 L -179 -26 M 191 11 L 203 16 M 225 -24 L 236 -30", "none", "#6A2B18", 5, 'opacity=".6"')
+        chunks = "".join(
+            g(_v2_chunk_meat("gLambRed", "#FFBD87", "#6B1D0D"), x, yy, rt, 1.24)
+            for x, yy, rt in [(-141, 0, -6), (0, 2, 5), (141, -2, -4)]
+        )
+        # one golden fat cap between the big chunks
+        chunks += g(rect(-18, -13, 36, 26, 9, "#FFE4B4", "#703516", 5) + ell(-7, -4, 12, 6, "#FFF7D6", None, 0, 'opacity=".7"'), -71, 2, 15)
+        extra = sesame(112, 386, 20, 1.05) + sesame(402, 331, -20, 1.05) + chili(113, 168, 40, -20, "#D93920", 0.8)
+        return _v2_skewer_finish(branch + chunks, -34, 1.0, extra)
+    if kind == "beef":
+        under = g(_v2_pepper_piece(), -119, -26, -16, 0.86) + g(_v2_pepper_piece(red=True), 44, 24, 14, 0.8) + g(_v2_onion_piece(), 118, -22, 10, 0.78)
+        meat = ""
+        for i, x in enumerate([-158, -79, 0, 79, 158]):
+            chunk = _v2_chunk_meat("gBeefCube", "#B8896A", "#24100A")
+            chunk = g(chunk, 0, 0, 0, 0.9)
+            meat += g(chunk, x, (i % 2) * 2, (-6 if i % 2 else 5))
+        # coarse cracked pepper crust proudly visible
+        for x, y in [(-181, -8), (-165, 17), (-148, -20), (-111, 5), (-86, 23), (-70, -15), (-25, -12), (5, 23), (21, -9), (55, 22), (78, 2), (92, -19), (127, -8), (147, 16), (172, 4)]:
+            meat += specks([(x, y, 0)], "#1B0E0A", 5.2, 3.8, 0.9) + specks([(x + 4, y + 2, 0)], "#F1C6A0", 2.8, 1.8, 0.7)
+        extra = scallions([(110, 386, 7, 20), (399, 181, 7, -20), (403, 359, 7, 15)], "#7FBE45")
+        return _v2_skewer_finish(under + meat, -35, 1.03, extra)
+    if kind == "porkbelly":
+        meat = "".join(g(_v2_pork_slab(i), x, 0, (-4 if i % 2 else 3), 1.11) for i, x in enumerate([-155, -52, 52, 155]))
+        extra = garlic_bits([(114, 387), (399, 187), (396, 343)], 6, 10) + scallions([(114, 183, 7, 20), (395, 383, 7, 20)], "#7FBE45")
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    if kind == "gizzard":
+        under = g(_v2_pepper_piece(), -99, -18, 15, 0.73) + g(_v2_onion_piece(), 52, 18, -18, 0.72)
+        meat = "".join(g(_v2_gizzard_piece(), x, (i % 2) * 2, (-4 if i % 2 else 5), 1.06) for i, x in enumerate([-152, -51, 51, 151]))
+        extra = chili(112, 185, 41, -25, "#D9351D", 0.86) + scallions([(396, 365, 7, 20), (121, 385, 7, 20)], "#7FBE45")
+        return _v2_skewer_finish(under + meat, -35, 1.03, extra)
+    if kind == "cartilage":
+        under = g(_v2_onion_piece(), 0, 22, 10, 0.74)
+        meat = "".join(g(_v2_cartilage_piece(), x, (i % 2) * 1 - 1, (-3 if i % 2 else 4), 1.07) for i, x in enumerate([-151, -50, 50, 151]))
+        extra = sesame(108, 393, 20, 1.0) + sesame(402, 365, -20, 1.0) + scallions([(400, 202, 7, 20), (117, 177, 7, 25)], "#7FBE45")
+        return _v2_skewer_finish(under + meat, -35, 1.03, extra)
+    if kind == "gluten":
+        meat = "".join(g(_v2_gluten_spiral(), x, 0, (-3 if i % 2 else 3), 1.12) for i, x in enumerate([-139, 0, 139]))
+        extra = sesame(106, 389, 20, 1.0) + sesame(405, 186, -20, 1.0) + chili(114, 178, 38, -25, "#DE3B20", 0.8)
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    if kind == "potato":
+        meat = "".join(g(_v2_potato_slice(i), x, (i % 2) * 2, (-7 if i % 2 else 8), 1.08) for i, x in enumerate([-151, -50, 50, 151]))
+        extra = scallions([(110, 383, 7, 20), (400, 191, 7, -20), (398, 370, 7, 15)], "#7FBE45") + sesame(111, 182, 20, 1.0)
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    if kind == "mushroom":
+        under = g(_v2_pepper_piece(), -69, -21, 14, 0.76) + g(_v2_onion_piece(), 68, 20, -12, 0.76)
+        meat = "".join(g(_v2_shiitake(i), x, (i % 2) * 2, (-5 if i % 2 else 5), 1.1) for i, x in enumerate([-135, 0, 135]))
+        extra = sesame(108, 388, 20, 1.0) + scallions([(400, 183, 7, 20), (398, 374, 7, 15)], "#7FBE45")
+        return _v2_skewer_finish(under + meat, -36, 1.03, extra)
+    if kind == "ricecake":
+        meat = "".join(g(_v2_ricecake_piece(False), x, (i % 2) * 1.5, (-3 if i % 2 else 3), 1.09) for i, x in enumerate([-151, -50, 50, 151]))
+        extra = _v2_glaze_drop(113, 391, 0.55, "gGold") + sesame(402, 364, -20, 1.0) + scallions([(397, 189, 7, 20)], "#7FBE45")
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    if kind == "mantou":
+        meat = "".join(g(_v2_ricecake_piece(True), x, (i % 2) * 1.5, (-4 if i % 2 else 3), 1.09) for i, x in enumerate([-151, -50, 50, 151]))
+        extra = sesame(110, 387, 20, 1.0) + scallions([(400, 190, 7, 20), (401, 365, 7, 15)], "#7FBE45")
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    if kind == "tofu":
+        meat = "".join(g(_v2_tofu_piece(), x, (i % 2) * 1.5, (-3 if i % 2 else 4), 1.09) for i, x in enumerate([-151, -50, 50, 151]))
+        extra = chili(109, 385, 42, -24, "#DD371E", 0.86) + scallions([(402, 193, 7, 20), (402, 362, 7, 15)], "#7FBE45")
+        return _v2_skewer_finish(meat, -35, 1.03, extra)
+    raise KeyError(kind)
+
+
+def _v2_sausage(kind: str) -> str:
+    hotdog = kind == "hotdog"
+    grad = "gMeatRed" if hotdog else "gRed"
+    ink = "#651C0D" if hotdog else "#711B13"
+    s = _v2_stick_handle(-238, 6, 238, -6, 14)
+    # rounded meaty ends
+    body = "M -158 -41 C -155 -62 -125 -70 -88 -68 L 90 -68 C 128 -69 156 -59 158 -37 C 163 -13 163 13 158 38 C 155 59 126 69 89 68 L -88 68 C -126 69 -155 60 -159 38 C -164 12 -164 -13 -158 -41 Z"
+    s += path(body, f"url(#{grad})", ink, 8)
+    # top glaze ridge / underside core shadow
+    s += path("M -132 -43 C -67 -59 66 -59 132 -43", "none", "#FFD39E", 10, 'opacity=".52"')
+    s += path("M -134 41 C -60 56 59 56 133 41", "none", "#7C2213", 12, 'opacity=".38"')
+    s += ell(-52, -38, 41, 9, "#FFE9BF", None, 0, 'opacity=".6" transform="rotate(-3 -52 -38)"')
+    if hotdog:
+        # classic spiral scoring: juicy inner meat peeks through every cut
+        for i in range(7):
+            cx = -142 + i * 47
+            s += path(f"M {cx - 4} -67 C {cx - 28} -34 {cx - 9} 5 {cx + 18} 34 C {cx + 29} 50 {cx + 20} 63 {cx + 13} 67", "none", "#551A0F", 11, 'opacity=".67"')
+            s += path(f"M {cx + 2} -61 C {cx - 15} -32 {cx + 1} 4 {cx + 25} 31 C {cx + 32} 42 {cx + 31} 52 {cx + 25} 59", "none", "#FFD699", 5, 'opacity=".86"')
+        # ketchup & mustard squiggles
+        s += path("M -135 -4 Q -116 -30 -97 -7 T -58 -8 T -19 -5 T 20 -8 T 59 -5 T 98 -8 T 135 -5", "none", "#FFE36F", 9, 'opacity=".97"')
+        s += path("M -134 -2 Q -116 22 -99 1 T -62 4 T -22 1 T 18 4 T 58 1 T 98 4 T 135 2", "none", "#FFF6CF", 3, 'opacity=".5"')
+        s += path("M -128 26 Q -108 48 -90 27 T -49 25 T -8 29 T 33 25 T 74 29 T 115 25 T 140 28", "none", "#C9341D", 8, 'opacity=".93"')
+        s += path("M -126 24 Q -108 43 -92 27", "none", "#FFA055", 2.5, 'opacity=".7"')
+    else:
+        # pineapple cut / scored starch sausage with browned edges and cumin
+        for row, yy in enumerate([-34, 0, 33]):
+            for i in range(8):
+                cx = -130 + i * 38 + (18 if row % 2 else 0)
+                if cx > 141:
+                    continue
+                s += g(rect(-14, -19, 28, 38, 8, "#C93C2B", ink, 3.5), cx, yy, 0)
+                s += path("M -10 -12 Q 2 -17 10 -9", "none", "#FFD6A4", 4.5, 'opacity=".62"')
+                s += ell(2, 10, 7, 4, "#F0A253", None, 0, 'opacity=".4"')
+            s += path(f"M -153 {yy + 18} Q 0 {yy + 25} 155 {yy + 17}", "none", "#A32619", 4, 'opacity=".6"')
+        s += path("M -126 -49 Q -44 -60 37 -57", "none", "#FFF0C9", 6, 'opacity=".46"')
+        s += specks([(-105, -8, 0), (-65, -22, 0), (-28, 15, 0), (8, -36, 0), (45, 29, 0), (79, -12, 0), (112, 13, 0), (133, -23, 0)], "#FFD35D", 4, 2.7, 0.88)
+        s += specks([(-126, 22, 0), (-82, 32, 0), (-42, -30, 0), (-12, 6, 0), (32, -3, 0), (64, -32, 0), (94, 34, 0), (131, -3, 0)], "#5B1A0E", 3.8, 2.5, 0.6)
+        s += sesame(-79, 2, 20, 0.9) + sesame(29, 5, -20, 0.9) + sesame(104, -3, 15, 0.9)
+        s += g(rect(-5, -12, 10, 24, 4, "#71B441", "#355D20", 2.5), 68, 24, 65)
+    return s
+
+
+def sausage(variant: str) -> str:
+    out = _v2_shadow(172, 23)
+    if variant == "hotdog":
+        out += ell(252, 416, 132, 24, "url(#gSauceRed)", None, 0, 'opacity=".34"')
+        out += g(_v2_sausage("hotdog"), 256, 267, -22, 1.02)
+        out += scallions([(112, 384, 8, 20), (401, 354, 8, -20), (395, 189, 7, 15)], "#7FBE45")
+        out += seeds([(120, 185, 20), (402, 374, 15), (146, 374, -10)])
+    else:
+        out += ell(249, 417, 129, 24, "url(#gSauceGold)", None, 0, 'opacity=".36"')
+        out += g(_v2_sausage("starch"), 255, 267, -23, 1.03)
+        out += garlic_bits([(111, 381), (401, 373), (399, 180), (122, 170)], 6, 11)
+        out += scallions([(139, 384, 8, 20), (385, 332, 7, -20), (148, 181, 7, 15)], "#7FBE45")
+        out += _v2_glaze_drop(389, 399, 0.55, "gSauceRed") + chili(108, 273, 40, 70, "#D9361E", 0.88)
+        out += seeds([(117, 265, 20), (401, 325, 15), (158, 390, -10)])
+    return out
+
+
+def corn() -> str:
+    out = _v2_shadow(146, 22)
+    # short bamboo pick at the base
+    local = _v2_stick_handle(-4, 125, 4, 246, 16)
+    # curled husk leaves peeking from the bottom
+    leaf1 = path("M -20 108 Q -148 110 -163 204 Q -99 196 -65 154 Q -51 184 -87 221 Q -33 177 5 130 Z", "url(#gGreenDeep)", "#2D521A", 7)
+    leaf2 = path("M 21 117 Q 123 122 146 200 Q 99 195 74 162 Q 57 190 75 221 Q 22 175 -5 140 Z", "url(#gGreen)", "#315C1D", 7)
+    leaf1 += path("M -29 122 Q -105 143 -139 190 M -44 133 Q -53 169 -76 203 M 26 132 Q 94 151 127 187 M 42 133 Q 54 169 66 196", "none", "#D3EE8D", 4.5, 'opacity=".55"')
+    local += leaf1 + leaf2
+    # cob body, slightly tapered
+    local += path("M -78 -170 C -82 -196 -45 -210 0 -209 C 45 -210 82 -196 78 -170 L 92 97 C 95 135 49 157 0 158 C -49 157 -95 135 -92 97 Z", "url(#gGoldDeep)", "#754116", 9)
+    local += path("M -69 -166 C -72 -187 -40 -199 0 -198 C 40 -199 72 -187 69 -166 L 81 94 C 83 124 44 144 0 145 C -44 144 -83 124 -81 94 Z", "url(#gGold)", "#A26420", 4)
+    # kernels with individual round-shaded highlights
+    clip = '<clipPath id="v2cornclip"><path d="M -68 -166 C -71 -187 -40 -199 0 -198 C 40 -199 71 -187 68 -166 L 81 94 C 83 124 44 144 0 145 C -44 144 -83 124 -81 94 Z"/></clipPath>'
+    kernels = ""
+    palette = ["#FFF5AE", "#FFE777", "#FFDC5E", "#FFD052", "#FFE98B", "#F9C64F"]
+    for r, y in enumerate(range(-181, 142, 20)):
+        xs = [-63, -38, -13, 13, 38, 63] if r % 2 == 0 else [-57, -32, -4, 21, 47, 67]
+        for c, x in enumerate(xs):
+            if r % 2 and c == 5:
+                continue
+            if r % 2 == 0 and c == 5:
+                x = 58
+            col = palette[(r * 2 + c * 3) % len(palette)]
+            kern = ell(x, y, 11.5, 13.5, col, "#B47524", 2.2)
+            kern += ell(x - 3.2, y - 4, 4.4, 5.5, "#FFFBDC", None, 0, 'opacity=".68"')
+            kern += path(f"M {x - 8} {y + 7} Q {x} {y + 12} {x + 8} {y + 7}", "none", "#CE8B2C", 2.5, 'opacity=".46"')
+            kernels += kern
+    # grill char patches & butter sheen within silhouette
+    char = ell(-35, -94, 38, 19, "#8D4D17", None, 0, 'opacity=".28" transform="rotate(-27 -35 -94)"')
+    char += ell(31, -51, 26, 13, "#7D4013", None, 0, 'opacity=".24" transform="rotate(24 31 -51)"')
+    char += ell(-15, 67, 35, 16, "#884612", None, 0, 'opacity=".25" transform="rotate(-24 -15 67)"')
+    char += ell(33, 116, 29, 12, "#884612", None, 0, 'opacity=".24" transform="rotate(20 33 116)"')
+    local += f"<defs>{clip}</defs><g clip-path=\"url(#v2cornclip)\">{kernels}{char}</g>"
+    # glistening butter line & charred edge
+    local += path("M -64 -162 C -69 -188 -38 -200 0 -200 C 38 -200 69 -188 64 -162", "none", "#FFFADA", 9, 'opacity=".7"')
+    local += path("M -67 -123 Q -14 -144 67 -120", "none", "#FFF4BF", 8, 'opacity=".67"')
+    local += ell(-29, -111, 12, 30, "#FFFFFF", None, 0, 'opacity=".27" transform="rotate(-16 -29 -111)"')
+    # melted butter drizzle and seasoning
+    local += path("M 18 -168 Q 34 -140 25 -117 Q 19 -98 26 -81", "none", "#FFF1A6", 7, 'opacity=".86"')
+    local += ell(26, -79, 7, 10, "#FFF1A6", "#CC8A2D", 2.5)
+    local += specks([(-48, -157, 0), (39, -137, 0), (-55, -77, 0), (58, -25, 0), (-41, 17, 0), (18, 39, 0), (48, 73, 0), (-53, 99, 0), (3, 119, 0)], "#D64D22", 4.2, 2.8, 0.85)
+    local += specks([(-49, -59, 0), (48, -96, 0), (8, -10, 0), (-61, 53, 0), (20, 81, 0), (-31, 130, 0), (64, 20, 0)], "#6A3712", 4, 2.6, 0.6)
+    local += scallions([(-42, -186, 7, 25), (37, -179, 6, -20), (-67, 14, 6, 40), (61, -64, 6, -25), (51, 102, 6, 30)], "#79B942")
+    out += g(local, 256, 259, -18, 1.03)
+    out += _v2_glaze_drop(113, 398, 0.52, "gGold") + sesame(116, 381, 20, 1.0) + sesame(399, 355, -20, 1.0)
+    return out
+
+
+def eggplant() -> str:
+    out = _v2_shadow(167, 23)
+    # a glistening banana leaf as a natural serving bed
+    leaf = path("M -192 -8 C -155 -104 -44 -151 22 -130 C 84 -158 173 -103 202 -8 C 212 33 190 87 133 111 C 68 145 -55 145 -120 113 C -169 91 -200 47 -192 -8 Z", "url(#gGreenDeep)", "#27461A", 8)
+    leaf += path("M 0 -126 C -7 -52 -8 57 4 130 M -2 -22 Q -77 -57 -151 -24 M -2 31 Q -78 52 -142 82 M 6 -4 Q 81 -50 148 -32 M 7 44 Q 93 41 158 76", "none", "#9FCE66", 5, 'opacity=".52"')
+    leaf += path("M -169 -22 C -130 -95 -37 -134 20 -115", "none", "#D7EC9A", 6, 'opacity=".4"')
+    out += g(leaf, 256, 311, 14, 1.0)
+    out += ell(256, 307, 152, 83, "url(#gSauceGold)", None, 0, 'opacity=".26"')
+    out += g(_eggplant_half(0.91), 319, 225, 16)
+    out += g(_eggplant_half(1.11), 229, 278, -8)
+    out += garlic_bits([(103, 356), (385, 361), (395, 300), (173, 404), (337, 402), (297, 165), (385, 219)], 7, 13)
+    out += scallions([(131, 393, 9, 20), (370, 420, 8, -20), (415, 337, 8, 20), (253, 178, 8, 15), (172, 215, 7, -15), (322, 140, 8, 20)], "#7DBE47")
+    out += chili(356, 241, 50, 18, "#E74721", 0.92) + chili(207, 400, 44, -18, "#E74721", 0.88)
+    out += sesame(120, 319, 20, 1.05) + sesame(393, 282, -15, 1.05) + sesame(314, 410, 20, 1.05) + sesame(242, 156, 10, 1.0)
+    out += path("M 118 406 Q 245 456 392 409", "none", "#FFE6AC", 5, 'opacity=".24"')
+    return out
+
+
+def chives() -> str:
+    out = _v2_shadow(174, 23)
+    # oily glaze pool & a soft fan of tied green chive ribbons
+    out += ell(252, 311, 152, 49, "url(#gOil)", None, 0, 'opacity=".23" transform="rotate(-9 252 311)"')
+    blades = ""
+    rng = random.Random(34)
+    for i in range(13):
+        u = (i - 6) / 6.0
+        y0 = -9 + u * 55 + rng.uniform(-3, 3)
+        y1 = -5 + u * 65 + rng.uniform(-5, 5)
+        start_x = -216 + abs(u) * 14 + rng.uniform(-6, 6)
+        end_x = 208 - abs(u) * 22 + rng.uniform(-8, 8)
+        mid = 42 + u * 20 + rng.uniform(-8, 8)
+        w = 14 + rng.uniform(-2.5, 3.0)
+        fill = "url(#gGreenDeep)" if i in (0, 4, 8, 12) else ("url(#gGreen)" if i % 2 else "#9DD654")
+        d = (
+            f"M {start_x:.0f} {y0:.0f} Q {mid - 90:.0f} {y0 + 26:.0f} {mid:.0f} {y0 + 10:.0f} "
+            f"T {end_x:.0f} {y1:.0f} Q {mid + 86:.0f} {y1 + 14:.0f} {mid - 3:.0f} {y0 + 10 + w:.0f} "
+            f"Q {mid - 89:.0f} {y0 + 24 + w:.0f} {start_x:.0f} {y0 + w:.0f} Z"
+        )
+        blade = path(d, fill, "#2C521B", 5.2)
+        blade += path(f"M {start_x + 18:.0f} {y0 + 5:.0f} Q {mid - 64:.0f} {y0 + 18:.0f} {mid:.0f} {y0 + 8:.0f} T {end_x - 28:.0f} {y1 - 3:.0f}", "none", "#DDF48C" if i % 2 else "#F3FFAE", 4.3, 'opacity=".54"')
+        # charred, blistered leaf tips
+        for cx, side in ((start_x + 18, -1), (end_x - 20, 1)):
+            blade += g(ell(0, 0, 9, 22, "#2B1A0C", None, 0, 'opacity=".36"'), cx, y0 + w * .5 + u * 10, -20 + i * 3 + side * 12)
+            blade += g(ell(0, 0, 4.5, 16, "#A86A22", None, 0, 'opacity=".45"'), cx + side * 9, y0 + w * .5 + 3, -20 + i * 3)
+        blade += ell(start_x + 47, y0 + 8, 28, 4, "#F8FFD0", None, 0, 'opacity=".4" transform="rotate(-11)"')
+        blades += blade
+    out += g(blades, 256, 275, -8, 1.02)
+    # tie band wrapped around the middle
+    band = rect(-84, -8, 168, 22, 11, "url(#gGreenDeep)", "#2C511B", 5)
+    band += ell(-67, -19, 24, 15, "none", "#3D6D24", 16) + ell(-67, -19, 24, 15, "none", "#A3D567", 8)
+    band += ell(-67, -22, 25, 16, "none", "#3D6D24", 14) + ell(-67, -22, 25, 16, "none", "#B1DF76", 7)
+    band += path("M -61 2 Q 0 13 61 1", "none", "#E4F6A8", 4, 'opacity=".55"')
+    out += g(band, 252, 322, -7)
+    # minced garlic, sesame, chilli flakes and spring onion
+    out += garlic_bits([(143, 344), (186, 321), (279, 286), (338, 338), (311, 399), (206, 385), (369, 382), (133, 283), (262, 241)], 5.5, 11)
+    out += sesame(182, 272, 20, 1.0) + sesame(329, 272, -20, 1.0) + sesame(283, 356, 20, 1.0) + sesame(213, 339, 0, 1.0) + sesame(360, 316, 25, 1.0)
+    out += chili(347, 273, 47, 22, "#E74721", 0.88) + chili(158, 343, 40, -16, "#E74721", 0.86)
+    out += seeds([(126, 311, 20), (203, 264, 0), (355, 409, 20), (295, 239, 0), (394, 342, 20)])
+    return out
+
+
+def _v2_lotus_slice(r: int, idx: int) -> str:
+    s = path(
+        f"M {-r} 1 C {-r} {-r * .48:.0f} {-r * .54:.0f} {-r * .96:.0f} 0 {-r} "
+        f"C {r * .54:.0f} {-r * .96:.0f} {r} {-r * .48:.0f} {r} 1 C {r} {r * .48:.0f} {r * .52:.0f} {r * .96:.0f} 0 {r} "
+        f"C {-r * .52:.0f} {r * .96:.0f} {-r} {r * .48:.0f} {-r} 1 Z",
+        "url(#gPotato)", "#6B3F1B", 7,
+    )
+    # skin rim + roasted inner ring
+    s += path(f"M {-r + 8} 1 C {-r + 8} {-r * .44:.0f} {-r * .49:.0f} {-r * .86:.0f} 0 {-r + 10} C {r * .49:.0f} {-r * .86:.0f} {r - 8} {-r * .44:.0f} {r - 8} 1 C {r - 8} {r * .45:.0f} {r * .47:.0f} {r * .86:.0f} 0 {r - 10} C {-r * .47:.0f} {r * .86:.0f} {-r + 8} {r * .45:.0f} {-r + 8} 1 Z", "url(#gCream)", None, 0, 'opacity=".58"')
+    s += ell(0, 0, r * .88, r * .82, "none", "#C58A40", 5, 'opacity=".7"')
+    s += highlight(-r * .27, -r * .3, r * .23, r * .13, -26, 0.4)
+    # seven lotus-root holes, shaded for depth
+    hr = r * .15
+    pts = [(0, 0)]
+    for k in range(6):
+        a = math.radians(k * 60 + 30 + idx * 7)
+        pts.append((math.cos(a) * r * .55, math.sin(a) * r * .52))
+    for hx, hy in pts:
+        s += ell(round(hx, 1), round(hy, 1), hr, hr * .95, "#9D6931", "#7B4B20", 3.5)
+        s += ell(round(hx - hr * .19, 1), round(hy - hr * .24, 1), hr * .58, hr * .5, "#C28B4A", None, 0, 'opacity=".8"')
+        s += ell(round(hx - hr * .33, 1), round(hy - hr * .35, 1), hr * .22, hr * .17, "#FFE1A1", None, 0, 'opacity=".7"')
+    # grilled marks, crisp bubbles, chili & scallion
+    for k in range(2):
+        yy = -r * .67 + k * r * .55
+        s += g(rect(-r * .55, -4, r * 1.1, 8, 4, "#5A2A10", None, 0, 'opacity=".4"'), 0, yy, 15 + idx * 4)
+    for k in range(12):
+        a = math.radians(k * 31 + idx * 47)
+        rr = r * (0.34 + (k % 5) * 0.11)
+        s += ell(round(math.cos(a) * rr, 1), round(math.sin(a) * rr * .9, 1), 3.2 + (k % 3), 2.2, "#FFE7A2" if k % 3 else "#9D5B24", None, 0, 'opacity=".52"')
+    s += specks([(-r * .62, r * .22, 0), (-r * .32, -r * .48, 0), (r * .1, r * .61, 0), (r * .62, -r * .24, 0), (r * .17, -r * .11, 0)], "#CF421F", 4.4, 3, 0.85)
+    s += g(rect(-5, -13, 10, 26, 4, "#76B642", "#345A20", 2.4), -r * .38, r * .15, 55) + g(rect(-4.5, -11, 9, 22, 4, "#AFDF77", None, 0), r * .37, -r * .27, -28)
+    s += sesame(-r * .13, -r * .45, 20, 0.9) + sesame(r * .27, r * .33, -20, 0.9)
+    return s
+
+
+def lotus() -> str:
+    out = _v2_shadow(171, 23)
+    local = _v2_stick_handle(-238, 5, 238, -5, 14)
+    for i, (x, y, rot, sc) in enumerate([(-151, -3, -8, 1.08), (-51, 3, 5, 1.15), (52, -1, -4, 1.17), (152, 5, 6, 1.06)]):
+        local += g(_v2_lotus_slice(74 if i in (1, 2) else 68, i), x, y, rot, sc)
+    out += g(local, 256, 273, -34, 1.03)
+    out += garlic_bits([(111, 386), (401, 191), (396, 365)], 6, 10)
+    out += scallions([(122, 384, 7, 20), (399, 361, 7, -20)], "#7FBE45")
+    out += chili(104, 203, 41, 17, "#E33A20", 0.86)
+    return out
+# --- v2 toast, sweet potato and marshmallow --------------------------------
+def _v2_toast_slice() -> str:
+    top = (
+        "M -155 -75 C -158 -118 -120 -151 -71 -150 C -32 -150 -5 -133 12 -110 "
+        "C 32 -134 63 -149 99 -145 C 143 -140 165 -108 158 -72 L 148 104 "
+        "Q 146 146 103 150 L -98 150 Q -142 149 -150 105 Z"
+    )
+    s = path(top, "url(#gGoldDeep)", "#612C0D", 9)
+    inner = (
+        "M -134 -70 C -136 -102 -107 -127 -69 -126 C -33 -126 -10 -111 5 -84 "
+        "C 22 -113 57 -126 91 -122 C 126 -118 139 -96 134 -67 L 126 96 "
+        "Q 123 126 91 127 L -87 127 Q -121 126 -127 95 Z"
+    )
+    s += path(inner, "url(#gCream)", "#C68D4B", 5)
+    s += path("M -120 -72 C -121 -97 -99 -114 -68 -114 C -36 -114 -14 -99 0 -73 C 20 -108 56 -115 87 -112 C 113 -109 124 -94 123 -70", "none", "#FFF3D0", 7, 'opacity=".57"')
+    # bread pores & toasted blush
+    for x, y, rx, ry in [(-82, -46, 9, 6), (-47, 14, 8, 5), (28, -44, 10, 6), (76, 52, 9, 5), (-82, 70, 8, 5), (92, -67, 7, 4), (-28, -86, 6, 4), (38, 94, 8, 5), (-107, 29, 6, 4), (110, 21, 6, 4), (4, 32, 5, 4)]:
+        s += ell(x, y, rx, ry, "#D5A05F", None, 0, 'opacity=".5" transform="rotate(-22)"')
+        s += ell(x - 2, y - 2, rx * .35, ry * .35, "#FFF9E4", None, 0, 'opacity=".63"')
+    for x, y, rx, ry, op in [(-96, -70, 34, 26, .24), (67, -78, 39, 23, .24), (-98, 92, 26, 20, .26), (67, 105, 44, 19, .25), (0, -22, 26, 35, .16), (120, 4, 12, 43, .18)]:
+        s += ell(x, y, rx, ry, "#C17B33", None, 0, f'opacity="{op}" transform="rotate(-20 {x} {y})"')
+    # grill stripes across the surface
+    for x, ln in [(-73, 118), (-10, 142), (64, 126)]:
+        s += g(rect(-ln / 2, -4, ln, 8, 4, "#7D461D", None, 0, 'opacity=".36"'), x, -78 - (x % 7), -63)
+        s += g(rect(-ln / 2, -2, ln, 4, 2, "#FFF2C4", None, 0, 'opacity=".31"'), x + 2, -74, -63)
+    return s
+
+
+def toast() -> str:
+    out = _v2_shadow(169, 24)
+    back = g(_v2_toast_slice(), 333, 209, 17, 0.72)
+    out += back
+    front = _v2_toast_slice()
+    # melting salted butter pat + honey drips on the front slice
+    front += g(rect(-37, -28, 74, 60, 13, "url(#gGold)", "#985619", 5) + highlight(-13, -15, 18, 7, -18, 0.55) + rect(-28, 4, 56, 9, 4, "#D89131", None, 0, 'opacity=".36"'), 1, -13, -9)
+    front += path("M -35 18 C -39 45 -54 65 -63 44 C -67 31 -57 21 -47 19 Z", "url(#gSauceGold)", "#9C5A1C", 4)
+    front += path("M 33 20 C 46 48 54 70 67 43 C 72 30 62 20 50 19 Z", "url(#gSauceGold)", "#9C5A1C", 4)
+    front += ell(-51, 35, 6, 9, "#FFFBDE", None, 0, 'opacity=".56"') + ell(58, 40, 5, 8, "#FFFBDE", None, 0, 'opacity=".54"')
+    front += seeds([(-99, -41, 20), (-25, 87, -15), (66, -85, 15), (107, 19, 0), (22, -52, -20), (-69, 106, 15), (93, 96, 10)])
+    front += scallions([(-105, 45, 7, 20), (58, -17, 7, -15), (81, -71, 6, 15), (-11, 106, 6, 20)], "#7EB947")
+    out += g(front, 225, 271, -8, 0.92)
+    out += _v2_glaze_drop(135, 394, 0.62, "gGold") + _v2_glaze_drop(394, 359, 0.54, "gGold") + sesame(392, 179, 20, 1.0) + sesame(122, 187, -15, 1.0)
+    return out
+
+
+def sweetpotato() -> str:
+    out = _v2_shadow(168, 24)
+    # fragrant steam behind the split skin
+    out += steam(176, 226, 0.66, "#FFFFFF", 0.56) + steam(326, 212, 0.57, "#FFFFFF", 0.42) + steam(275, 177, 0.42, "#FFFFFF", 0.31)
+    local = ""
+    # roasted purple-red skin with organic teardrop ends
+    local += path(
+        "M -194 -26 C -185 -109 -103 -166 6 -164 C 111 -163 190 -102 201 -18 "
+        "C 211 67 147 137 42 151 C -65 163 -164 123 -192 48 C -202 25 -201 2 -194 -26 Z",
+        "url(#gSweetSkin)", "#3F1628", 9,
+    )
+    local += path("M -177 -30 C -164 -100 -91 -148 5 -146 C 99 -145 171 -94 184 -20 C 190 57 133 120 39 133 C -55 144 -143 110 -172 43", "none", "#F2B4D9", 7, 'opacity=".32"')
+    local += highlight(-108, -91, 57, 18, -32, 0.2)
+    local += path("M -166 6 Q -153 83 -93 111 M 154 -39 Q 178 27 144 88", "none", "#7D2B59", 5, 'opacity=".44"')
+    # split open, jammy golden flesh with a toasted edge
+    local += path(
+        "M -158 -37 C -146 -94 -84 -127 -2 -121 C 83 -118 145 -70 151 -12 C 163 45 111 91 28 105 "
+        "C -48 118 -124 82 -152 32 C -162 12 -164 -14 -158 -37 Z",
+        "url(#gSweetFlesh)", "#844014", 8,
+    )
+    local += path("M -135 -37 C -123 -78 -70 -103 -5 -98 C 60 -94 115 -59 126 -12 C 137 33 95 69 24 82 C -36 93 -99 67 -128 26 C -138 9 -140 -14 -135 -37 Z", "url(#gEgg)", "#B36319", 5)
+    local += path("M -122 -38 C -106 -67 -59 -88 -3 -84 C 52 -81 98 -53 111 -14", "none", "#FFF8C5", 11, 'opacity=".54"')
+    local += highlight(-59, -53, 47, 18, -23, 0.42)
+    local += path("M -109 27 Q -39 62 37 51 Q 93 41 118 -5", "none", "#D06D20", 6, 'opacity=".44"')
+    # glossy sugar blisters, caramelized edges and fiber lines
+    for x, y, rx, ry in [(-73, -61, 9, 6), (-11, -34, 7, 5), (73, -27, 8, 5), (61, 39, 8, 5), (-36, 45, 10, 5), (12, 19, 6, 4), (-89, 10, 6, 4), (107, 15, 5, 4), (9, 76, 8, 4), (-106, 39, 6, 3)]:
+        local += ell(x, y, rx, ry, "#FFF7B9", None, 0, 'opacity=".7" transform="rotate(-24)"')
+        local += ell(x + 2, y + 2, rx * .8, ry * .55, "#B86A1C", None, 0, 'opacity=".3"')
+    local += path("M -91 -84 C -68 -102 -45 -107 -24 -105 M 21 62 Q 63 57 88 37 M -89 23 Q -84 48 -62 62", "none", "#8F4A18", 4.5, 'opacity=".44"')
+    # butter pat melting into the flesh
+    local += g(rect(-27, -38, 56, 46, 12, "url(#gGold)", "#98591B", 4) + highlight(-8, -26, 13, 6, -15, 0.58), 18, 13, 13)
+    local += path("M 42 22 Q 58 61 67 36 Q 73 22 60 17 Z", "url(#gGold)", "#A4611C", 3.5)
+    local += path("M -37 41 Q -29 73 -21 53 Q -16 40 -27 32 Z", "url(#gGold)", "#A4611C", 3.5)
+    local += specks([(-128, -3, 0), (49, 93, 0), (122, 27, 0), (-58, 79, 0), (-153, 20, 0), (85, -63, 0), (26, -94, 0)], "#4B1828", 4.6, 2.6, 0.46)
+    local += seeds([(-125, 10, 20), (-48, -91, -20), (55, -77, 15), (112, 33, -10), (-63, 82, 15), (44, 72, 0), (-4, -39, 15)])
+    local += scallions([(-136, -34, 7, 20), (-96, 70, 6, -15), (91, 0, 7, 20), (39, -67, 6, -15)], "#7EB947")
+    out += g(local, 252, 274, -21, 1.02)
+    out += garlic_bits([(132, 399), (380, 194)], 5, 8) + sesame(122, 381, 20, 1.0) + sesame(399, 374, -20, 1.0)
+    return out
+
+
+def _v2_mallow_piece() -> str:
+    s = path("M -48 -42 C -53 -68 -31 -84 -4 -82 C 25 -85 53 -68 48 -40 L 46 38 C 52 63 30 84 1 82 C -29 86 -53 67 -48 40 Z", "url(#gMallow)", "#6B431E", 7)
+    # golden toasted shoulders and blistered spots
+    s += ell(-8, -42, 37, 24, "url(#gToasted)", None, 0, 'opacity=".79" transform="rotate(-5)"')
+    s += ell(8, 41, 35, 22, "url(#gToasted)", None, 0, 'opacity=".74"')
+    s += ell(-20, -61, 18, 9, "#A75819", None, 0, 'opacity=".42" transform="rotate(-10 -20 -61)"')
+    s += ell(21, 60, 17, 8, "#A75819", None, 0, 'opacity=".38"')
+    s += path("M -29 -44 Q -8 -58 20 -42", "none", "#FFFDF1", 8, 'opacity=".7"')
+    s += path("M -35 -19 Q -42 3 -36 22", "none", "#FFFFFF", 8, 'opacity=".54"')
+    s += path("M 29 -20 Q 39 4 31 23", "none", "#FFF2D3", 5, 'opacity=".5"')
+    s += g(ell(0, 0, 10, 27, "#713611", None, 0, 'opacity=".3"'), 2, 2, -30) + g(ell(0, 0, 9, 27, "#713611", None, 0, 'opacity=".26"'), -10, 0, 32)
+    s += specks([(-22, -43, 0), (13, -32, 0), (23, 38, 0), (-19, 28, 0)], "#85501E", 4, 2.8, 0.48)
+    return s
+
+
+def marshmallow() -> str:
+    out = _v2_shadow(172, 23)
+    out += ell(253, 418, 130, 23, "url(#gSauceGold)", None, 0, 'opacity=".24"')
+    local = _v2_stick_handle(-238, 9, 238, -9, 14)
+    for i, (x, rr) in enumerate([(-165, -8), (-56, 6), (54, -5), (164, 7)]):
+        local += g(_v2_mallow_piece(), x, 1, rr, 1.02)
+        # stretchy melted foot on a couple of mallows
+        if i in (0, 2):
+            local += path(f"M {x - 15} 50 Q {x - 10} 83 {x + 2} 70 Q {x + 15} 84 {x + 23} 48 Z", "url(#gMallow)", "#6B431E", 4)
+            local += ell(x + 3, 74, 8, 4, "#FFFBEB", None, 0, 'opacity=".7"')
+    out += g(local, 256, 264, -34, 1.03)
+    # crumbs & smoke-kissed garnish
+    for x, y, r in [(117, 393, 6), (127, 403, 4), (116, 406, 3), (399, 343, 5), (389, 353, 4), (410, 351, 3), (130, 189, 4)]:
+        out += circ(x, y, r, "#C4884E", "#67401D", 2)
+    out += sesame(113, 377, 20, 0.95) + sesame(404, 367, -20, 0.95) + _v2_glaze_drop(396, 391, 0.45, "gGold")
+    out += chili(106, 262, 36, 64, "#E74721", 0.8)
+    return out
+
+
+# --- v2 enoki, oysters and scallops ----------------------------------------
+def enoki() -> str:
+    out = _v2_shadow(176, 24)
+    # crinkled silver-foil boat catching the garlic butter
+    foil = path(
+        "M -168 286 L -196 431 Q -102 457 -2 447 Q 115 459 200 420 L 178 282 "
+        "Q 94 319 2 315 Q -83 313 -168 286 Z",
+        "url(#gFoil)", "#46535B", 8,
+    )
+    foil += path("M -159 296 L -188 426 Q -112 449 -27 445 M -118 300 L -138 444 M -63 307 L -74 442 M -7 309 L -9 443 M 53 307 L 61 443 M 109 300 L 129 444 M 161 291 L 185 432", "none", "#F5FAFB", 5, 'opacity=".57"')
+    foil += path("M -154 321 Q -48 358 62 350 Q 136 344 183 309", "none", "#3B4B56", 5, 'opacity=".43"')
+    foil += path("M -171 303 L -181 371 L -174 407 M 174 299 L 189 372 M -112 392 Q -18 419 63 411", "none", "#FFFFFF", 6, 'opacity=".52"')
+    # rich golden oil pooled inside the boat
+    out += g(foil, 256, 16)
+    out += ell(250, 342, 168, 63, "url(#gOil)", None, 0, 'opacity=".52"')
+    out += ell(250, 325, 141, 38, "url(#gSauceGold)", None, 0, 'opacity=".68"')
+    # enoki stems fan from the pool; each ends in a distinct little golden cap
+    rng = random.Random(129)
+    stems, caps = "", ""
+    n = 25
+    for i in range(n):
+        t = (i - (n - 1) / 2) / ((n - 1) / 2)
+        bx = 253 + t * 133 + rng.uniform(-4, 4)
+        by = 353 - (1 - t * t) * 38 + rng.uniform(-6, 6)
+        ex = 254 + t * 168 + (1 if i % 2 else -1) * rng.uniform(3, 13)
+        ey = 152 + abs(t) ** 1.35 * 79 + rng.uniform(-12, 8)
+        cx = bx + t * 22 + rng.uniform(-18, 18)
+        cy = 250 + rng.uniform(-19, 19)
+        col = ["#FFF8DF", "#F9E9C3", "#F2DAAE", "#FFFBE9"][i % 4]
+        d = f"M {bx:.1f} {by:.1f} Q {cx:.1f} {cy:.1f} {ex:.1f} {ey:.1f}"
+        stems += path(d, "none", "#76512D", 11.5) + path(d, "none", col, 7.2)
+        stems += path(d, "none", "#FFFADF", 2.4, 'opacity=".65" transform="translate(-2 -2)"')
+        # caps: tiny round mushroom buttons, edges kissed with garlic oil
+        ang = math.degrees(math.atan2(ey - cy, ex - cx))
+        cap = ell(0, 0, 14.5, 10.5, "url(#gGoldDeep)" if i % 3 else "#E8BF81", "#7A4B24", 4)
+        cap += ell(-4, -3.5, 5.2, 3.2, "#FFF0C4", None, 0, 'opacity=".65"')
+        cap += path("M -11 4 Q 0 10 11 4", "none", "#8D5324", 3, 'opacity=".5"')
+        caps += g(cap, round(ex, 1), round(ey - 1, 1), ang + 90)
+    out += stems + caps
+    # sizzling garlic oil, scallion, chilli and sesame spooned across the fan
+    out += ell(250, 284, 122, 36, "url(#gSauceGold)", None, 0, 'opacity=".76"')
+    out += path("M 133 289 Q 110 256 153 234 Q 229 196 325 225 Q 376 240 372 277", "none", "#FFEEB1", 9, 'opacity=".52"')
+    out += garlic_bits([(135, 277), (162, 302), (190, 254), (215, 274), (240, 302), (268, 258), (288, 280), (314, 302), (341, 264), (360, 291), (223, 234), (300, 241), (179, 230), (253, 222)], 6, 13)
+    out += chili(139, 253, 48, -22, "#E74721", 0.95) + chili(319, 224, 51, 20, "#E74721", 0.93) + chili(362, 316, 38, -10, "#E74721", 0.8)
+    out += scallions([(124, 302, 9, 25), (201, 218, 8, -20), (275, 247, 9, 15), (339, 307, 9, 25), (379, 242, 8, -15), (230, 319, 8, 15), (302, 279, 8, 20)], "#7FBE45")
+    out += seeds([(176, 269, 20), (233, 231, 0), (284, 303, 15), (330, 277, -20), (375, 322, 15), (201, 304, 0), (258, 213, 20)])
+    out += steam(172, 201, 0.52, "#FFFFFF", 0.42) + steam(329, 198, 0.45, "#FFFFFF", 0.34)
+    return out
+
+
+def _v2_oyster_open() -> str:
+    outer = (
+        "M -163 -4 L -153 -23 L -160 -42 L -141 -52 L -136 -75 L -110 -79 L -98 -101 L -68 -99 "
+        "L -48 -119 L -19 -112 L 9 -130 L 37 -117 L 68 -121 L 92 -102 L 121 -96 L 136 -72 L 158 -56 "
+        "L 155 -29 L 169 -6 L 157 15 L 164 39 L 144 52 L 137 75 L 111 83 L 92 104 L 62 98 L 33 113 "
+        "L 4 99 L -25 108 L -46 93 L -77 96 L -97 77 L -125 73 L -135 50 L -158 38 L -149 17 Z"
+    )
+    s = path(outer, "url(#gOysterRough)", "#3C2833", 8)
+    # layered, knobbly shell rim
+    s += path("M -143 -31 C -137 -75 -95 -105 -45 -101 M 61 -118 C 103 -104 140 -76 144 -34 M 156 15 C 158 49 135 72 105 83 M -125 59 C -97 86 -62 94 -26 91", "none", "#F7E7DA", 6, 'opacity=".47"')
+    s += path("M -151 -17 L -164 -13 M -137 -58 L -151 -67 M -95 -105 L -104 -118 M 109 -107 L 120 -117 M 147 -47 L 159 -55 M 150 39 L 164 47 M -134 66 L -148 79 M -37 101 L -45 113 M 79 95 L 88 107", "none", "#4A3641", 5, 'opacity=".6"')
+    inner = (
+        "M -141 -7 C -137 -49 -109 -82 -67 -92 C -35 -110 14 -111 49 -99 C 88 -91 124 -66 134 -32 "
+        "C 147 6 136 43 108 63 C 77 86 36 91 4 85 C -34 95 -77 81 -101 61 C -127 47 -144 21 -141 -7 Z"
+    )
+    s += path(inner, "url(#gCream)", "#967E65", 5)
+    s += path("M -128 -10 C -125 -51 -98 -77 -63 -84 C -31 -102 12 -103 47 -93 C 82 -86 113 -62 124 -31 C 136 4 126 36 101 53 C 72 76 34 81 2 76 C -35 86 -72 73 -95 54 C -118 39 -132 15 -128 -10 Z", "none", "#FFFFFF", 7, 'opacity=".66"')
+    s += path("M -149 -8 C -146 -55 -110 -92 -66 -101 C -28 -122 22 -119 60 -105 C 103 -94 138 -62 143 -23 C 154 17 139 52 110 70 C 82 92 38 99 2 93 C -37 100 -81 84 -110 64", "none", "#B9A9B0", 5, 'opacity=".58"')
+    # savoury garlic-butter sauce + plump oyster centre
+    s += path(
+        "M -116 -24 C -101 -64 -61 -85 -17 -79 C 19 -99 69 -86 101 -61 C 128 -40 127 -6 114 21 "
+        "C 108 52 80 71 45 74 C 14 89 -30 80 -55 65 C -89 54 -117 30 -121 3 C -125 -8 -122 -17 -116 -24 Z",
+        "url(#gSauceGold)", "#A56523", 5,
+    )
+    s += ell(0, 2, 70, 47, "url(#gCream)", "#9B632C", 5)
+    s += ell(-5, -2, 58, 38, "#FFF2D4", None, 0, 'opacity=".58"')
+    s += highlight(-23, -17, 25, 10, -20, 0.42)
+    s += path("M -52 15 Q -11 39 46 18", "none", "#C68B43", 5, 'opacity=".52"')
+    for k in range(5):
+        s += path(f"M {-88 + k * 33} 51 Q {-64 + k * 29} 26 {-40 + k * 29} 40 T {12 + k * 22} 35", "none", "#FFF4CF", 4.5, 'opacity=".82"')
+    s += garlic_bits([(-89, -26), (-57, -55), (-18, -49), (24, -61), (57, -42), (91, -23), (101, 15), (69, 6), (36, -12), (3, 24), (-38, 4), (-71, 20), (-29, 42), (47, 40), (8, -30), (87, 40)], 5.5, 12)
+    s += scallions([(-117, -4, 8, 20), (-58, 56, 7, 20), (4, -66, 8, -15), (55, 57, 8, 20), (120, 5, 8, 15), (-27, -35, 6, 20), (73, -19, 6, -20)], "#7DBE45")
+    s += chili(63, -51, 44, 18, "#E74721", 0.88) + chili(-43, 48, 35, -18, "#E74721", 0.84)
+    s += seeds([(-70, 0, 20), (-21, -15, 0), (28, 20, 15), (72, 19, -20), (16, -37, 20), (104, -11, 0), (-47, 40, 20)])
+    return s
+
+
+def oyster() -> str:
+    out = _v2_shadow(170, 24)
+    out += _v2_shadow(146, 18, 420, 0.18)
+    out += g(_v2_oyster_open(), 331, 216, 17, 0.72)
+    out += g(_v2_oyster_open(), 240, 281, -9, 1.02)
+    out += garlic_bits([(119, 367), (380, 331), (371, 394), (150, 414), (333, 418)], 6, 11)
+    out += scallions([(126, 385, 8, 20), (375, 364, 8, -20), (393, 273, 7, 20)], "#7DBE45")
+    out += _lemon_wedge(393, 405, 0.52, 24) + chili(112, 256, 39, -20, "#E74721", 0.86)
+    out += sesame(107, 322, 20, 1.0) + sesame(386, 295, 20, 1.0)
+    return out
+
+
+def _v2_scallop_open() -> str:
+    shell = path(
+        "M -132 35 C -145 -9 -119 -59 -84 -88 C -55 -115 -25 -130 0 -130 "
+        "C 25 -130 55 -115 84 -88 C 119 -59 145 -9 132 35 C 123 74 67 111 0 115 "
+        "C -67 111 -123 74 -132 35 Z",
+        "url(#gShell)", "#785A3D", 8,
+    )
+    # scallop ears near the top of the fan
+    shell += path("M -63 -98 Q -103 -119 -118 -94 Q -99 -74 -74 -75 Z M 63 -98 Q 103 -119 118 -94 Q 99 -74 74 -75 Z", "url(#gShell)", "#785A3D", 7)
+    # ribs radiating from the hinge
+    for k in range(-6, 7):
+        ang = k * 13.5
+        if abs(ang) > 80:
+            continue
+        x1 = math.sin(math.radians(ang)) * 35
+        y1 = 69 - math.cos(math.radians(ang)) * 24
+        x2 = math.sin(math.radians(ang)) * 128
+        y2 = 69 - math.cos(math.radians(ang)) * 203
+        if abs(k) == 6:
+            x2 *= .72; y2 = 69 + (y2 - 69) * .70
+        shell += path(f"M {x1:.1f} {y1:.1f} Q {(x1+x2)/2 + k*2:.1f} {(y1+y2)/2 - 8:.1f} {x2:.1f} {y2:.1f}", "none", "#9B7B59", 4.2, 'opacity=".57"')
+        shell += path(f"M {x1 + 3:.1f} {y1 - 4:.1f} Q {(x1+x2)/2 + k*2 + 5:.1f} {(y1+y2)/2 - 12:.1f} {x2 - k*2:.1f} {y2 + 12:.1f}", "none", "#FFFADE", 3, 'opacity=".67"')
+    shell += path("M -113 37 C -108 64 -69 94 -6 99 C 59 96 108 67 117 29", "none", "#F9E4C5", 8, 'opacity=".64"')
+    # golden garlic butter + glass noodles inside the fan
+    inner = (
+        "M -111 38 C -121 -2 -97 -48 -67 -72 C -38 -96 -17 -105 0 -105 C 17 -105 38 -96 67 -72 "
+        "C 97 -48 121 -2 111 38 C 103 67 57 91 0 95 C -57 91 -103 67 -111 38 Z"
+    )
+    shell += path(inner, "url(#gSauceGold)", "#AE6F29", 5)
+    for k in range(8):
+        shell += path(f"M {-97 + k * 7} {40 - k * 1.5} Q {-70 + k * 11} {9 + k * 4} {-25 + k * 9} {34 - k * 3} T {88 - k * 4} {16 + k * 3}", "none", "#FFF0BD" if k % 3 else "#F6D694", 4.2, 'opacity=".82"')
+    # seared scallop medallion with coral roe
+    shell += circ(-4, 14, 55, "url(#gCream)", "#A66A2A", 6)
+    shell += circ(-4, 13, 44, "url(#gSauceGold)", "#BA7A2F", 4)
+    shell += circ(-4, 12, 26, "url(#gEgg)", "#FFE1A0", 3)
+    shell += ell(-16, 0, 11, 5, "#FFFFFF", None, 0, 'opacity=".42" transform="rotate(-25 -16 0)"')
+    shell += circ(-4, 13, 13, "#FFAB46", "#C26D1C", 3)
+    shell += ell(-7, 10, 4, 3, "#FFE0A4", None, 0, 'opacity=".72"')
+    shell += garlic_bits([(-82, 30), (-65, -17), (-38, -43), (-4, -48), (34, -40), (65, -13), (87, 31), (65, 52), (32, 63), (-28, 66), (-63, 51), (12, 73), (-4, -16), (22, 21)], 5.2, 11)
+    shell += scallions([(-102, 35, 8, 20), (-35, 78, 7, 15), (41, 81, 8, -20), (104, 23, 8, 20), (0, -77, 7, 10), (-65, -33, 6, 25)], "#7CBD45")
+    shell += chili(58, -49, 43, 18, "#E74721", 0.86) + chili(-36, 34, 32, -25, "#E74721", 0.76)
+    shell += seeds([(-40, -8, 20), (30, 45, 0), (70, 17, 20), (-22, 29, 15), (14, -52, 0)])
+    return shell
+
+
+def scallop() -> str:
+    out = _v2_shadow(170, 24)
+    out += g(_v2_scallop_open(), 333, 222, 16, 0.70)
+    out += g(_v2_scallop_open(), 240, 281, -8, 0.99)
+    out += garlic_bits([(123, 392), (388, 375), (371, 414), (132, 211)], 6, 11)
+    out += scallions([(113, 390, 8, 20), (395, 320, 8, -20), (366, 409, 7, 15)], "#7CBD45")
+    out += _lemon_wedge(393, 405, 0.5, 24) + chili(111, 264, 37, -18, "#E74721", 0.84)
+    out += sesame(122, 320, 20, 1.0) + sesame(376, 288, 20, 1.0)
+    return out
+
+
+def _v2_squid_whole_local() -> str:
+    s = _v2_stick_handle(-2, -236, 12, 250, 15)
+    # curly tentacle skirt below the mantle
+    for i, (sx, ex, bend) in enumerate([(-44, -93, -24), (-23, -54, -33), (0, -13, -30), (21, 24, 27), (42, 69, 30), (55, 109, 20)]):
+        d = f"M {sx} 116 C {sx + bend} 157 {ex - bend} 174 {ex - 6} 211 C {ex - 22} 233 {ex + 26} 231 {ex + 22} 198"
+        s += path(d, "none", "#59250E", 28) + path(d, "none", "url(#gGoldDeep)" if i % 2 else "url(#gSquid)", 20)
+        s += path(d, "none", "#FFE6AC", 4.5, 'opacity=".48" transform="translate(-3 -2)"')
+        for cx, cy in [(ex - 4, 207), (ex + 12, 205), (ex + 12, 220), (sx + bend * .4, 163)]:
+            s += circ(round(cx), round(cy), 5.5, "#FFE7AF", "#8F4B20", 3) + circ(round(cx - 1), round(cy - 1), 1.8, "#B56D2E", None, 0, 'opacity=".66"')
+    # triangular side fins
+    s += path("M -84 -77 Q -166 -115 -180 -45 Q -145 -35 -106 -2 Z", "url(#gSquid)", "#59250E", 7)
+    s += path("M 84 -77 Q 166 -115 180 -45 Q 145 -35 106 -2 Z", "url(#gSquid)", "#59250E", 7)
+    s += path("M -168 -73 Q -148 -93 -122 -80 M 168 -73 Q 148 -93 122 -80", "none", "#FFE4AD", 5, 'opacity=".4"')
+    body = (
+        "M -102 -88 C -61 -150 -29 -171 0 -171 C 29 -171 61 -150 102 -88 C 118 -27 82 48 39 106 "
+        "L 0 142 L -39 106 C -82 48 -118 -27 -102 -88 Z"
+    )
+    s += path(body, "url(#gSquid)", "#57240D", 9)
+    clip = '<clipPath id="v2squidclip"><path d="M -94 -87 C -56 -143 -26 -160 0 -160 C 26 -160 56 -143 94 -87 C 108 -29 75 42 34 98 L 0 131 L -34 98 C -75 42 -108 -29 -94 -87 Z"/></clipPath>'
+    hatch = ""
+    for k in range(-270, 270, 34):
+        if k < -200 or k > 200:
+            continue
+        hatch += line(k, -174, k + 227, 130, "#6B2F0F", 5.5, 'opacity=".58"')
+        hatch += line(k, 130, k + 227, -174, "#6B2F0F", 5.5, 'opacity=".58"')
+    for k in range(-270, 270, 34):
+        if k < -200 or k > 200:
+            continue
+        hatch += line(k + 4, -174, k + 231, 130, "#FFE5A5", 2.6, 'opacity=".46"')
+        hatch += line(k + 4, 130, k + 231, -174, "#FFE5A5", 2.6, 'opacity=".46"')
+    # golden sizzle glaze inside the scored body, then the crisp crosshatch
+    inner = ell(-27, -83, 33, 80, "url(#gGold)", None, 0, 'opacity=".44" transform="rotate(-29 -27 -83)"') + ell(42, 24, 28, 65, "url(#gSauceGold)", None, 0, 'opacity=".36" transform="rotate(21 42 24)"')
+    s += f"<defs>{clip}</defs><g clip-path=\"url(#v2squidclip)\">{inner}{hatch}</g>"
+    s += path(body, "none", "#57240D", 9)
+    s += path("M 0 -149 Q 31 -108 67 -66 M -71 -42 Q -82 25 -45 91", "none", "#FFF1BE", 7, 'opacity=".5"')
+    s += path("M 72 -49 Q 94 -8 80 40", "none", "#8A4318", 6, 'opacity=".38"')
+    s += seeds([(-51, -94, 20), (10, -115, -10), (-38, -24, 10), (48, -30, -20), (3, 11, 20), (-39, 69, -10), (34, 75, 20), (64, -99, 10), (-75, -49, 15)])
+    s += specks([(-64, 16, 0), (38, -58, 0), (66, 45, 0), (-10, -31, 0), (-54, 97, 0), (19, 89, 0), (-85, -14, 0)], "#D94A22", 4.8, 2.8, 0.83)
+    s += scallions([(-68, -102, 8, 25), (28, -72, 8, -20), (-13, 45, 7, 20), (50, 96, 7, -25), (-27, 113, 6, 25), (-88, 47, 6, 20), (73, -33, 6, -20)], "#7DBE45")
+    s += chili(30, -128, 41, 22, "#E74721", 0.9) + chili(-78, 81, 36, -22, "#E74721", 0.85)
+    return s
+
+
+def _v2_banana_leaf(rx: int, ry: int, rot: float, cy: int) -> str:
+    leaf = path("M -188 -10 C -160 -89 -79 -134 0 -130 C 79 -134 160 -89 188 -10 C 166 59 97 106 0 112 C -97 106 -166 59 -188 -10 Z", "url(#gGreenDeep)", "#244419", 8)
+    leaf += path("M 0 -118 C -7 -49 -9 38 3 103 M -2 -19 Q -72 -43 -150 -18 M -2 23 Q -74 44 -138 67 M 4 -2 Q 75 -39 150 -22 M 5 34 Q 78 34 152 59 M -1 -69 Q -35 -85 -79 -79", "none", "#9FCE66", 5, 'opacity=".48"')
+    leaf += path("M -167 -19 C -130 -76 -70 -106 -23 -106", "none", "#D7EC9A", 6, 'opacity=".42"')
+    return g(leaf, 256, cy, rot, rx / 188, ry / 112)
+
+
+def squid(variant: str) -> str:
+    if variant == "tentacles":
+        out = _v2_shadow(168, 24)
+        out += _v2_banana_leaf(182, 110, 0, 318)
+        out += ell(256, 321, 142, 72, "url(#gSauceOrange)", None, 0, 'opacity=".49"')
+        # plump grilled mantle peeking from the top-right, so it still reads as squid
+        mant = path("M 335 180 C 361 158 407 170 421 208 C 434 244 408 281 369 274 C 338 270 319 241 315 216 C 312 201 319 191 335 180 Z", "url(#gSquid)", "#57240D", 8)
+        mant += path("M 342 203 Q 378 181 408 206 M 340 230 Q 369 254 398 246", "none", "#5B280F", 5, 'opacity=".53"')
+        mant += highlight(364, 196, 28, 12, -20, 0.34)
+        out += mant
+        # curly tentacles with rows of suckers
+        paths = [
+            ("M 133 363 C 84 303 140 237 193 276 C 230 303 209 352 176 325", "gSauceOrange", 1),
+            ("M 194 384 C 170 302 244 219 309 249 C 359 274 341 331 299 309", "gSauceOrange", 1),
+            ("M 270 405 C 304 327 386 283 415 322 C 446 361 406 398 374 369", "gSauceOrange", 1),
+            ("M 345 244 C 313 188 363 143 403 170 C 443 197 421 237 394 211", "gSauceOrange", 1),
+            ("M 174 224 C 192 163 250 139 278 174 C 300 202 262 232 239 206", "gSauceOrange", 1),
+            ("M 226 352 C 208 293 150 257 119 287 C 92 315 121 350 145 323", "gSauceOrange", 1),
+        ]
+        for i, (d, _, __) in enumerate(paths):
+            out += path(d, "none", "#57240D", 44 if i in (1, 3) else 39)
+            out += path(d, "none", "url(#gSquid)" if i in (0, 2, 4) else "url(#gSauceOrange)", 34 if i in (1, 3) else 30)
+            out += path(d, "none", "#FFE6AB", 6.5, 'opacity=".44" transform="translate(-3 -5)"')
+            out += path(d, "none", "#8E3C13", 4, 'opacity=".35" transform="translate(5 7)"')
+            # caramelized char patches
+            out += g(ell(0, 0, 11, 25, "#592409", None, 0, 'opacity=".39"'), 172 + i * 23, 301 + (i % 3) * 14, -48 + i * 29)
+        for x, y, r in [(151, 294, 8.5), (177, 269, 7), (214, 327, 8), (240, 288, 8), (263, 255, 7), (299, 371, 8.5), (330, 321, 7.5), (344, 271, 8), (370, 345, 7), (392, 327, 7.5), (384, 191, 6), (363, 168, 7), (226, 170, 6.5), (246, 184, 7), (118, 315, 7), (137, 338, 6)]:
+            out += circ(x, y, r, "#FFE2A2", "#824316", 3) + circ(x - r * .17, y - r * .16, r * .42, "#B36B2B", None, 0, 'opacity=".7"')
+        out += garlic_bits([(147, 350), (252, 379), (326, 354), (388, 265), (211, 270), (348, 216)], 6, 10)
+        out += scallions([(120, 344, 8, 25), (238, 305, 8, -15), (312, 391, 8, 30), (392, 342, 7, 15), (332, 176, 7, 25), (190, 238, 7, -20)], "#7DBE45")
+        out += chili(117, 274, 43, -28, "#E74721", 0.9) + chili(363, 403, 39, 20, "#E74721", 0.87) + chili(285, 221, 35, 35, "#E74721", 0.82)
+        out += sesame(150, 224, 20, 1.0) + sesame(310, 337, -20, 1.0) + sesame(404, 213, 0, 1.0) + sesame(258, 409, 15, 1.0)
+        return out
+    out = _v2_shadow(168, 24)
+    out += ell(255, 430, 124, 20, "url(#gSauceGold)", None, 0, 'opacity=".25"')
+    out += g(_v2_squid_whole_local(), 255, 257, 15, 1.03)
+    out += sesame(115, 394, 20, 1.0) + sesame(400, 365, -20, 1.0) + scallions([(124, 360, 8, 20), (387, 398, 7, -20), (401, 230, 7, 20)], "#7DBE45")
+    out += chili(106, 256, 38, 20, "#E74721", 0.83) + _lemon_wedge(389, 404, 0.5, 20)
+    return out
+
+
+def saury() -> str:
+    out = _v2_shadow(171, 24)
+    # brewed soy glaze under the fish
+    out += ell(256, 385, 153, 50, "url(#gSauceDark)", None, 0, 'opacity=".28" transform="rotate(-12 256 385)"')
+    fish = ""
+    # elegant forked tail
+    fish += path("M 153 -9 C 184 -25 208 -55 238 -71 C 227 -40 220 -18 221 -1 C 221 20 231 48 248 80 C 215 63 184 35 158 15 Z", "url(#gWoodDark)", "#47250F", 7)
+    fish += path("M 185 0 Q 207 -20 222 -41 M 190 8 Q 209 30 226 52", "none", "#E0AA6C", 4, 'opacity=".44"')
+    # dorsal & pectoral fins
+    fish += path("M -57 -57 C -23 -111 51 -113 111 -80 C 66 -77 24 -70 -9 -55 Z", "url(#gFish)", "#4D2C1A", 6)
+    fish += path("M -88 10 Q -110 54 -64 73 Q -58 43 -36 23 Z", "url(#gWoodDark)", "#4F2B17", 5)
+    fish += path("M -76 26 Q -82 45 -69 57", "none", "#E9B579", 4, 'opacity=".46"')
+    # long slender saury body
+    fish += path("M -204 4 C -163 -59 -75 -80 5 -68 C 93 -58 152 -29 187 0 C 146 41 77 63 6 64 C -80 64 -163 45 -204 4 Z", "url(#gFishGrill)", "#452411", 8)
+    fish += path("M -170 13 C -111 44 -39 51 33 45 C 101 40 149 22 175 4 C 131 43 67 58 6 59 C -71 61 -141 44 -170 13 Z", "#FFE8B8", None, 0, 'opacity=".67"')
+    fish += path("M -163 -29 C -116 -60 -44 -71 21 -60 C 75 -51 122 -37 151 -16", "none", "#C5E7F4", 8, 'opacity=".52"')
+    # glistening grilled skin patches
+    for x, y, rx, ry, op in [(-53, -41, 38, 16, .24), (38, -44, 35, 16, .24), (90, -7, 27, 20, .2), (-93, 16, 32, 12, .18), (4, 24, 35, 10, .18)]:
+        fish += ell(x, y, rx, ry, "#6C3717", None, 0, f'opacity="{op}" transform="rotate(-11 {x} {y})"')
+    # head, eye, gill plate
+    fish += circ(-151, -19, 21, "url(#gCream)", "#452411", 5) + circ(-155, -19, 11, "#23130B") + circ(-158, -23, 4, "#FFFFFF", None, 0, 'opacity=".94"')
+    fish += path("M -201 8 Q -177 15 -159 10", "none", "#452411", 5, 'opacity=".7"')
+    fish += path("M -111 -43 C -91 -13 -91 28 -104 48", "none", "#572F1A", 5.5, 'opacity=".65"')
+    # scored knife cuts along the body
+    for sx in (-64, -12, 42, 97):
+        fish += path(f"M {sx} -54 Q {sx + 25} -3 {sx - 3} 53", "none", "#592B12", 6.5, 'opacity=".55"')
+        fish += path(f"M {sx + 8} -44 Q {sx + 29} -1 {sx + 5} 41", "none", "#FFE4A8", 3, 'opacity=".55"')
+    fish += specks([(-34, -34, 0), (17, -15, 0), (68, 23, 0), (-32, 38, 0), (111, -20, 0), (36, 42, 0), (-82, 25, 0), (132, 6, 0)], "#3F200E", 4.8, 3, 0.58)
+    fish += specks([(-67, -18, 0), (6, -45, 0), (59, -25, 0), (16, 23, 0), (108, 9, 0), (-119, 22, 0), (75, 39, 0)], "#FFF3CE", 3.4, 2.4, 0.9)
+    fish += scallions([(-23, -70, 8, 20), (77, -54, 7, -20), (142, -18, 6, 20)], "#7FBE45")
+    fish += chili(103, 46, 43, -16, "#E74721", 0.86) + chili(-78, 63, 38, 15, "#E74721", 0.82)
+    out += g(fish, 241, 254, -16, 1.04)
+    out += _lemon_wedge(389, 392, 0.65, 24)
+    out += garlic_bits([(128, 392), (378, 224), (158, 240)], 6, 10)
+    out += scallions([(137, 398, 8, 20), (369, 163, 7, -20), (171, 173, 7, 25)], "#7FBE45")
+    return out
+
+
+def _v2_small_fish_fresh() -> str:
+    s = path("M 96 3 C 68 -24 22 -37 -13 -32 C -44 -29 -65 -15 -82 3 C -65 17 -40 33 -5 35 C 25 37 65 26 97 8 Z", "url(#gFishSmall)", "#4D2B13", 6.5)
+    s += path("M 85 3 C 96 -13 110 -30 129 -42 C 121 -21 118 -7 118 4 C 118 17 124 32 132 46 C 110 34 95 20 84 11 Z", "url(#gWoodDark)", "#4D2B13", 5.5)
+    s += path("M -25 -32 Q 3 -52 36 -35 Q 11 -28 -25 -32 Z", "url(#gGoldDeep)", "#633814", 4.5)
+    s += circ(-74, -8, 9.5, "#FFF3D2", "#4D2B13", 3) + circ(-76, -8, 4.8, "#25140C") + circ(-77.5, -9.5, 1.5, "#FFFFFF")
+    s += path("M -82 7 Q -67 10 -57 5", "none", "#4D2B13", 3.5, 'opacity=".7"')
+    for k in range(3):
+        x = -45 + k * 37
+        s += path(f"M {x} -29 Q {x + 15} 0 {x - 3} 30", "none", "#774019", 5, 'opacity=".55"')
+        s += path(f"M {x + 5} -25 Q {x + 19} 0 {x + 3} 25", "none", "#FFE5A7", 2.6, 'opacity=".6"')
+    s += highlight(-18, -20, 35, 7, -8, 0.38)
+    s += specks([(-22, 12, 0), (16, -8, 0), (38, 21, 0), (-42, -6, 0), (9, 25, 0)], "#FFECBC", 3.4, 2.3, 0.88)
+    s += specks([(-50, -15, 0), (-28, 19, 0), (27, -23, 0), (67, 13, 0)], "#6E3615", 4.2, 2.5, 0.55)
+    return s
+
+
+def capelin() -> str:
+    out = _v2_shadow(168, 23)
+    # light soy glaze on the plate-less platter shadow
+    out += ell(254, 382, 132, 35, "url(#gSauceGold)", None, 0, 'opacity=".28" transform="rotate(-22 254 382)"')
+    local = _v2_stick_handle(-225, 10, 230, -12, 14)
+    for i, (x, y, rot, sc) in enumerate([(-127, 0, 10, 0.79), (0, 5, -7, 0.88), (129, -4, 11, 0.80)]):
+        local += g(_v2_small_fish_fresh(), x, y, rot, sc)
+    out += g(local, 256, 282, -24, 1.03)
+    out += _lemon_wedge(391, 406, 0.58, 16)
+    out += garlic_bits([(119, 377), (387, 213)], 6, 10)
+    out += scallions([(135, 411, 8, 20), (374, 177, 7, -20), (145, 246, 6, 25)], "#7FBE45")
+    out += sesame(119, 334, 10, 0.95) + sesame(348, 226, -15, 0.95) + sesame(211, 407, 20, 0.95) + sesame(410, 337, 20, 0.95)
+    return out
+
+
+def _v2_rib_lollipop(i: int) -> str:
+    ink = "#4C1B0B"
+    s = ""
+    # long rib bone with a rounded knuckle at its tip
+    s += rect(-15, 40, 30, 129, 15, "url(#gCream)", ink, 6)
+    s += circ(0, 181, 24, "url(#gCream)", ink, 7)
+    s += path("M -8 91 Q 1 99 8 91 M -12 112 Q 0 120 11 111", "none", "#B79368", 4.2, 'opacity=".6"')
+    s += highlight(5, 176, 9, 10, -22, 0.5)
+    # sticky glazed rib chop, broader at the top and hugging the bone
+    meat = (
+        "M -46 -37 C -53 -85 -35 -128 -3 -139 C 29 -131 52 -87 47 -39 L 39 62 "
+        "C 36 91 23 105 2 107 C -21 105 -35 92 -38 63 Z"
+    )
+    s += path(meat, "url(#gRibs)", ink, 8)
+    s += path("M -37 -46 C -41 -85 -26 -116 -2 -123 C 21 -117 38 -85 37 -46 L 30 58 C 27 80 17 91 2 92 C -13 90 -25 79 -28 57 Z", "url(#gMeatRed)", None, 0, 'opacity=".46"')
+    s += highlight(-13, -74, 18, 39, 12, 0.3)
+    s += path("M -31 -67 C -33 -93 -22 -111 -4 -114", "none", "#FFE6AF", 7, 'opacity=".49"')
+    s += path("M 26 46 Q 21 79 4 88 Q -13 85 -23 58", "none", "#FFD28B", 5, 'opacity=".38"')
+    # caramelized fat edge, glaze ribs & charcoal kisses
+    s += path("M -43 -43 C -49 -82 -32 -120 -3 -131", "none", "#7B2B10", 6, 'opacity=".54"')
+    s += path("M -31 -29 Q 0 -44 32 -29 M -34 7 Q 0 -9 34 8 M -33 37 Q 0 23 32 38", "none", "#FFBC6C", 5, 'opacity=".48"')
+    s += g(rect(-37, -4, 74, 8, 4, "#44140A", None, 0, 'opacity=".43"'), -2, -43, -3)
+    s += g(rect(-29, -4, 58, 8, 4, "#44140A", None, 0, 'opacity=".35"'), 3, 20, 4)
+    s += g(rect(-22, -4, 44, 8, 4, "#44140A", None, 0, 'opacity=".31"'), 0, 66, -4)
+    s += seeds([(-24, -92, 20), (8, -73, -15), (27, -47, 20), (-24, -14, 0), (10, 16, 20), (-23, 37, 10), (18, 66, -20), (0, 94, 10)])
+    s += scallions([(-26, -64, 6, 20), (24, 4, 6, -15), (-16, 46, 5, 10), (13, -105, 5, -15)], "#7BBB46")
+    s += _v2_glaze_drop(27, 63, 0.48, "gGold")
+    return s
+
+
+def ribs() -> str:
+    out = _v2_shadow(172, 24)
+    # dark slate serving board so the sticky red ribs glow
+    board = rect(-193, -132, 386, 274, 42, "url(#gPlateDark)", "#161115", 8)
+    board += rect(-178, -117, 356, 244, 33, "none", "#74666A", 4, 'opacity=".45"')
+    board += path("M -165 -107 Q -143 -120 -113 -121 M 112 114 Q 146 107 164 88", "none", "#F5E8DB", 5, 'opacity=".24"')
+    out += g(board, 256, 297, -13, 1.0)
+    out += g(ell(0, 0, 151, 73, "url(#gSauceDark)", None, 0, 'opacity=".5"'), 256, 302, -20)
+    local = ""
+    for i, (x, y, rt) in enumerate([(-132, 23, -6), (-45, 4, 3), (44, -2, -2), (132, 12, 7)]):
+        local += g(_v2_rib_lollipop(i), x, y, rt, 0.83)
+    out += g(local, 256, 268, -20, 0.87)
+    out += garlic_bits([(126, 383), (386, 352), (377, 402), (131, 208)], 6, 10)
+    out += scallions([(112, 366, 8, 20), (397, 334, 8, -20), (366, 398, 7, 15), (382, 199, 7, 20)], "#7BBB46")
+    out += sesame(398, 252, 20, 1.0) + sesame(129, 289, -15, 1.0)
+    return out
+
+
+def drumstick(variant: str) -> str:
+    """Final chicken-leg shape: a plump oval meat with a tapered golden neck and a clear double-knuckle bone."""
+    grad, ink = ("gDrumChar", "#48200D") if variant == "char" else ("gWingOrleans", "#621B0C")
+    out = _v2_shadow(174, 24)
+    out += ell(259, 420, 132, 23, "url(#gSauceDark)" if variant == "char" else "url(#gSauceGold)", None, 0, 'opacity=".34"')
+    # golden, tapered neck joining meat to bone
+    neck = "M -38 -10 C 14 -31 80 7 114 54 C 105 86 72 99 43 79 C 10 56 -20 26 -38 -10 Z"
+    content = ""
+    # long leg bone with the two-knuckle knuckle end, drawn behind everything
+    content += path("M 78 61 L 195 130 L 175 159 L 63 90 Z", "url(#gCream)", ink, 7)
+    content += circ(193, 146, 26, "url(#gCream)", ink, 7) + circ(168, 165, 22, "url(#gCream)", ink, 7)
+    content += path("M 112 91 L 187 136 M 106 105 L 177 151", "none", "#BC986B", 4.2, 'opacity=".6"')
+    content += highlight(191, 136, 10, 6, -20, 0.5) + highlight(167, 155, 8, 5, -20, 0.42)
+    # ink underlay so the meat + neck read as one smooth silhouette
+    content += ell(-51, -23, 136, 126, ink, "#3D190A", 7)
+    content += path(neck, ink, ink, 13)
+    # roasted skin fill over both, hiding the inner seam
+    content += ell(-51, -23, 128, 118, f"url(#{grad})", None, 0)
+    content += path(neck, f"url(#{grad})", None, 0)
+    # glazed highlights and underside shade
+    content += highlight(-65, -50, 49, 23, -20, 0.35)
+    content += highlight(-75, -15, 20, 43, 21, 0.14)
+    content += ell(-31, 5, 59, 25, "#FFDD9C", None, 0, 'opacity=".25" transform="rotate(23 -31 5)"')
+    content += path("M -18 0 Q 28 8 73 53 M 13 36 Q 48 52 78 69", "none", ink, 4.5, 'opacity=".29"')
+    content += path("M -145 -32 C -138 -68 -113 -92 -81 -105", "none", "#FFE8B4", 8, 'opacity=".37"')
+    content += path("M -106 66 C -70 94 -24 103 21 94", "none", "#FFDE9A", 6, 'opacity=".27"')
+    # crisp dimples / pores on the roasted skin
+    for x, y, rr in [(-155, 21, 9), (-119, -47, 8), (-85, 49, 10), (-72, -78, 10), (-24, -62, 8), (5, 29, 9), (-3, -30, 7), (35, 16, 8), (-30, 68, 8), (28, -50, 7)]:
+        content += ell(x, y, rr * 1.1, rr * .72, "#FFF1C2" if x % 3 else "#55240E", None, 0, f'opacity=".32" transform="rotate(-24 {x} {y})"')
+    # tight grill stripes and caramelized char
+    for x, y, ln, rt, op in [(-112, -43, 67, -58, .42), (-64, -4, 66, -54, .42), (-16, -28, 59, -56, .35), (11, 24, 55, -50, .35), (-89, 33, 60, -48, .38), (-33, 56, 49, -43, .31), (39, 9, 40, -40, .3)]:
+        content += g(rect(-ln / 2, -4, ln, 8, 4, "#411708", None, 0, f'opacity="{op}"'), x, y, rt)
+        content += g(rect(-ln / 2 + 2, -1.6, ln - 4, 3.2, 1.6, "#FFE7B2", None, 0, 'opacity=".28"'), x, y - 1, rt)
+    # toasted blisters, pepper, sesame seeds & scallion
+    for x, y, rx, ry, col, op in [(-121, 6, 19, 11, "#9B4A18", .34), (-66, 31, 24, 12, "#A85520", .3), (-56, -50, 22, 10, "#FFD08B", .24), (3, -14, 17, 9, "#9A4215", .28), (24, 37, 16, 8, "#FFD08B", .22), (-105, -59, 16, 8, "#FFD08B", .22)]:
+        content += ell(x, y, rx, ry, col, None, 0, f'opacity="{op}" transform="rotate(-23 {x} {y})"')
+    content += seeds([(-139, -25, 20), (-106, -71, 15), (-77, -39, -20), (-46, -19, 15), (-8, -51, 20), (19, -27, 15), (-101, 38, -10), (-49, 40, 20), (4, 42, 10), (39, 21, 25), (49, 65, 25), (-13, 78, 10), (-73, 77, -15)])
+    content += scallions([(-88, -12, 7, 25), (-51, 59, 7, -15), (34, -43, 6, 20), (55, 71, 6, 15), (-126, 35, 6, 20)])
+    if variant == "orleans":
+        content += specks([(-141, 4, 0), (-107, 13, 0), (-84, -36, 0), (-52, -53, 0), (-19, 12, 0), (17, -38, 0), (28, 1, 0), (45, 41, 0), (-27, 85, 0), (-80, 66, 0)], "#A23413", 5, 3.2, 0.55)
+        content += specks([(-111, -23, 0), (-69, -46, 0), (-36, 9, 0), (8, -15, 0), (23, 26, 0), (-122, 46, 0), (-66, 29, 0), (-11, 69, 0)], "#FFE1A4", 3.5, 2.5, 0.86)
+        content += chili(28, 88, 43, 16, "#E74721", 0.88) + chili(65, -32, 38, 24, "#E74721", 0.83)
+        content += _v2_glaze_drop(25, 58, 0.52, "gGold") + _v2_glaze_drop(-46, 95, 0.48, "gGold")
+    else:
+        content += specks([(-94, -53, 0), (-49, 12, 0), (12, 10, 0), (-110, 40, 0), (-16, -75, 0), (30, 54, 0), (-71, 86, 0)], "#FFCD6F", 3.8, 2.5, 0.88)
+        content += specks([(-132, 12, 0), (-91, -17, 0), (-34, 28, 0), (16, 37, 0), (-57, 63, 0)], "#261008", 4, 2.6, 0.66)
+        content += _v2_glaze_drop(22, 56, 0.5, "gGold")
+    out += g(content, 248, 226, 23, 0.93)
+    out += sesame(118, 382, 20, 1.05) + sesame(401, 375, -20, 1.05) + _v2_glaze_drop(122, 402, 0.5, "gGold")
+    if variant == "orleans":
+        out += chili(103, 361, 42, -25, "#DE351D", 0.9) + chili(398, 242, 38, 20, "#E23B20", 0.83)
+    return out
+
+
 DRAW = {
     "wing": wing,
     "skewer": skewer,
