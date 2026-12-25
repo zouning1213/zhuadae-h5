@@ -9,6 +9,7 @@ import { Logo } from './components/Logo';
 import { RankingOverlay } from './components/RankingOverlay';
 import { SettingsOverlay } from './components/SettingsOverlay';
 import { SkinOverlay } from './components/SkinOverlay';
+import { itemSrc } from './game/items';
 import { LEVELS, LEVEL_BY_ID } from './game/levels';
 import {
   activeSkinFor,
@@ -19,7 +20,6 @@ import {
   type Progress,
 } from './game/progress';
 import type { SkinPack } from './game/skins';
-import { tileFaceSrc } from './game/tiles';
 import type { WinResult } from './game/types';
 import { SkinContext } from './hooks/useSkin';
 import { audio } from './lib/audio';
@@ -307,31 +307,11 @@ export default function App() {
       <aside className="desk-panel desk-right" aria-hidden="true">
         <div className="desk-collage">
           <span className="desk-collage-halo" />
-          <img
-            className="desk-item desk-item-apple"
-            src={tileFaceSrc('red_apple', progress.skinPack, 'orchard')}
-            alt=""
-          />
-          <img
-            className="desk-item desk-item-strawberry"
-            src={tileFaceSrc('strawberry', progress.skinPack, 'orchard')}
-            alt=""
-          />
-          <img
-            className="desk-item desk-item-lemon"
-            src={tileFaceSrc('lemon', progress.skinPack, 'orchard')}
-            alt=""
-          />
-          <img
-            className="desk-item desk-item-grape"
-            src={tileFaceSrc('grapes', progress.skinPack, 'orchard')}
-            alt=""
-          />
-          <img
-            className="desk-item desk-item-peach"
-            src={tileFaceSrc('peach', progress.skinPack, 'orchard')}
-            alt=""
-          />
+          <img className="desk-item desk-item-apple" src={itemSrc('red_apple')} alt="" />
+          <img className="desk-item desk-item-strawberry" src={itemSrc('strawberry')} alt="" />
+          <img className="desk-item desk-item-donut" src={itemSrc('doughnut')} alt="" />
+          <img className="desk-item desk-item-grape" src={itemSrc('grapes')} alt="" />
+          <img className="desk-item desk-item-peach" src={itemSrc('peach')} alt="" />
           <span className="desk-goose">
             <GoosePortrait gooseId={activeLookId} />
           </span>

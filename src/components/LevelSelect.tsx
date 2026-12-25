@@ -1,4 +1,5 @@
 import { ArrowLeft, Lock, Play, Star } from 'lucide-react';
+import { itemSrc } from '../game/items';
 import { LEVELS, SCENES, sceneLevels } from '../game/levels';
 import {
   isGooseUnlocked,
@@ -11,7 +12,6 @@ import {
   type Progress,
 } from '../game/progress';
 import { getCharacter } from '../game/skins';
-import { tileFaceSrc } from '../game/tiles';
 import { useSkin } from '../hooks/useSkin';
 import { formatTime } from '../lib/format';
 import { GoosePortrait } from './GoosePortrait';
@@ -103,9 +103,9 @@ export function LevelSelect({ progress, onBack, onPick }: LevelSelectProps) {
                   </div>
                 </div>
                 <div className="scene-art" aria-hidden="true">
-                  <img className="scene-art-a" src={tileFaceSrc(scene.items[0], pack, scene.id)} alt="" draggable={false} />
-                  <img className="scene-art-b" src={tileFaceSrc(scene.items[1], pack, scene.id)} alt="" draggable={false} />
-                  <img className="scene-art-c" src={tileFaceSrc(scene.items[2], pack, scene.id)} alt="" draggable={false} />
+                  <img className="scene-art-a" src={itemSrc(scene.items[0])} alt="" draggable={false} />
+                  <img className="scene-art-b" src={itemSrc(scene.items[1])} alt="" draggable={false} />
+                  <img className="scene-art-c" src={itemSrc(scene.items[2])} alt="" draggable={false} />
                 </div>
               </div>
 

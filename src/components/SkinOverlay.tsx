@@ -183,8 +183,8 @@ export function SkinOverlay({
           <p className={`skin-note ${notice ? 'has-notice' : ''}`} role="status" aria-live="polite">
             {notice ??
               (pack === 'panpan'
-                ? '照片已做裁切、去界面元素、校色与贴纸化处理；5 款星耀造型由原照片二创合成；果园篇 12 种水果牌面已同步换成盼盼照片牌。'
-                : '经典鹅村皮肤保留 3D 大鹅、场景限定造型与 3D 水果牌面，点击上方可随时切回盼盼限定。')}
+                ? '照片已做裁切、去界面元素、校色与贴纸化处理；5 款星耀造型由原照片二创合成。'
+                : '经典鹅村皮肤保留 3D 大鹅与场景限定造型，点击上方可随时切回盼盼限定。')}
           </p>
         </div>
       </div>
