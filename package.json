@@ -1,9 +1,9 @@
 {
   "name": "zhua-panpan-h5",
   "private": true,
-  "version": "1.3.1",
+  "version": "1.4.0",
   "type": "module",
-  "description": "抓盼盼 H5 — 支持盼盼限定换肤的 3D 高清堆叠三消休闲游戏",
+  "description": "抓盼盼 H5 — 烧烤 × 油焖大虾原创插画牌面与盼盼限定换肤的堆叠三消休闲游戏",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc --noEmit && vite build && node scripts/inject-precache.mjs",

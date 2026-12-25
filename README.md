@@ -1,6 +1,6 @@
 # 抓盼盼 · 欢乐消除 H5
 
-参考微信小游戏《抓大鹅》的核心堆叠三消玩法，为**盼盼**定制的换肤版 H5：清空餐盘里层层叠叠的 3D 高清水果与食材，点亮十二款盼盼限定造型，把「抓大鹅」变成一个人的专属「抓盼盼」。
+参考微信小游戏《抓大鹅》的核心堆叠三消玩法，为**盼盼**定制的换肤版 H5：清空餐盘里层层叠叠的烧烤串、油焖大虾等美食牌，点亮十二款盼盼限定造型，把「抓大鹅」变成一个人的专属「抓盼盼」。
 
 > 本项目是独立的原创建模式 H5 实现（玩法复刻 / 致敬），**不是官方版本**，没有使用官方的代码、图片、音效或接口。「抓大鹅」仅用于说明玩法参考对象，相关商标与官方素材权利归原权利人所有。
 
@@ -13,20 +13,21 @@
 
 ### 界面预览
 
-| 盼盼限定首页 | 换肤衣橱（全部点亮） | 看板切换 | 玩法实机 |
+| 盼盼限定首页 | 烧烤 × 油焖大虾 · 1-1 | 6-2 · 夜市大排档 | 换肤衣橱（全部点亮） |
 | --- | --- | --- | --- |
-| ![盼盼限定首页](docs/screenshots/01-home.png) | ![换肤衣橱](docs/screenshots/12-skins.png) | ![看板切换](docs/screenshots/13-skin-studio.png) | ![玩法实机](docs/screenshots/05-game.png) |
+| ![盼盼限定首页](docs/screenshots/01-home.png) | ![烧烤与大虾 1-1 实机](docs/screenshots/18-dishes-1-1.png) | ![6-2 夜市大排档实机](docs/screenshots/20-dishes-6-2.png) | ![换肤衣橱](docs/screenshots/12-skins.png) |
 
-更多截图见 [`docs/screenshots/`](docs/screenshots/)：`01-home.png`（首页）、`02-levels.png`（选关）、`04-ranking.png`（排行榜）、`05-game.png`（高清 3D 水果实机）、`06-desktop.png`（桌面端）、`07-win.png`（通关解锁）、`08-lose.png`（失败与复活）、`09-peek.png`（长按透视）、`10-night-market.png` / `11-dessert.png`（主题关卡）；`12-skins.png`（12 款全点亮）、`13-skin-studio.png`（切换看板）、`14-home-guoguo.png`（樱桃盼盼看板）、`15-pause-gold.png`（黄金盼盼暂停页）、`16-skin-fresh.png`（新号未解锁）、`17-home-classic.png`（经典鹅村皮肤）。
+更多截图见 [`docs/screenshots/`](docs/screenshots/)：`01-home.png`（首页）、`02-levels.png`（选关）、`03-collection.png`（收集册）、`04-ranking.png`（排行榜）、`05-game.png`（1-1 实机）、`06-desktop.png`（桌面端）、`07-win.png`（通关解锁）、`08-lose.png`（失败与复活）、`09-peek.png`（长按透视）、`10-night-market.png` / `11-dessert.png`（主题关卡）；`12-skins.png`（12 款全点亮）、`13-skin-studio.png`（切换看板）、`14-home-guoguo.png`（樱桃盼盼看板）、`15-pause-gold.png`（黄金盼盼暂停页）、`16-skin-fresh.png`（新号未解锁）、`17-home-classic.png`（经典鹅村皮肤）；`18-dishes-1-1.png`（烧烤×大虾 1-1 提示）、`19-dishes-1-1-tray.png`（卡槽中的菜品）、`20-dishes-6-2.png`（6-2 夜市大排档）、`21-dishes-levels.png`（六篇选关缩略图）为本次新主题截图。
 
-## 本次更新（v1.3.1）：恢复水果牌面，68 款 3D 素材高清重制
+## 本次更新（v1.4.0）：68 款「烧烤 × 油焖大虾」原创插画牌面
 
-- 已按反馈**撤回 v1.2.0 的果园篇照片牌面**：果园篇 1-1 / 1-2 恢复为 3D 水果牌，提示与无障碍名称恢复为「红苹果」「砂糖橘」等水果名；首页展示盘、浮动水果、选关缩略图与桌面侧栏也全部恢复为 3D 水果。照片牌面的代码、素材、测试和截图已从当前版本移除，**当前版本不再引用那份 PDF 的素材**；换肤衣橱里的盼盼角色造型继续保留，不影响换肤。
-- **68 种 3D 水果与食材全部高清重制**：新增 `public/assets/items-hd/*.webp`（68 张 512×512 透明 WebP，合计约 1.9 MB）；`itemSrc()` 已统一切到高清版，棋盘、卡槽、暂存栏、透视/提示、首页、选关缩略图、桌面侧栏全部生效，六个主题一并受益。
-- 重制流程（[`scripts/make_items_hd.py`](scripts/make_items_hd.py)）：裁掉原始透明留白 → 预乘 Alpha 的 Lanczos 2× 放大（避免黑边/白边）→ 轻微提升色彩、对比度与亮度 → 对 RGB 做 Unsharp Mask 细节锐化、单独轻修 Alpha 轮廓 → 视觉尺寸归一化到 512×512 盒内最长边 482px → 保存 WebP 93。
-- 原始 256px Microsoft Fluent Emoji 3D PNG 仍保留在 `public/assets/items/`，作为可追溯的素材源和 MIT 许可凭据；高清版是同一批素材的处理衍生，不引入新的第三方图片。对比和复现：`python scripts/make_items_hd.py`（需要 Pillow）。
-- 重制后的水果轮廓更锐利、色彩更通透，视觉尺寸比原来统一放大约 8%，在 2×/3× 手机屏上更清楚；格子命中、遮挡、发牌与三消规则不变。
-- v1.3.1 更新机制：已受 Service Worker 控制的旧页面在检测到新版本接管后会**自动重载一次**，避免旧 HTML/JS 继续请求已移除的旧素材而出现「图片全没了」的混合缓存状态；首次访问不受影响。如浏览器仍显示旧版，普通刷新一次或关闭页面重进即可。
+- **全部 6 个主题、68 种物品牌面已换成原创的「烧烤 × 油焖大虾」插画**：34 道烧烤、34 道大虾菜，每个物品有独立的菜名与独立的 512×512 SVG 牌面。此前的水果图、照片牌面均不再作为牌面显示。
+- 例如 1-1 的 9 种牌为：蜜汁烤鸡翅、红焖大虾、孜然羊肉串、蒜蓉烤茄子、炭烤五花肉串、香辣大虾、奥尔良烤翅、蒜蓉开背虾、黄金虾球；1-2 再加入椒盐大虾、黑椒牛肉串、十三香小龙虾等，共 12 种 36 张牌。
+- 完整 68 道菜与内部物品 ID 的对应关系见 [`scripts/bbq_art.py`](scripts/bbq_art.py) 的 `DISHES` 表。菜名同步用于提示气泡（如「点亮了 3 个『蒜蓉烤茄子』，点它们就能消除！」）、透视标签、卡槽/暂存栏 `alt` 与 `aria-label`；内部 `data-type` 与发牌、遮挡、命中、三消、道具、颠锅规则完全不变，旧存档可继续使用。
+- **美术全部为本项目原创矢量插画**：68 张 512×512 透明底 SVG（`public/assets/bbq/<item-id>.svg`，合计约 1.9 MB），由 [`scripts/bbq_art.py`](scripts/bbq_art.py) 在代码中绘制，包含烤痕、酱汁高光、芝麻、葱花、辣椒、蒜蓉、柠檬等细节；每道菜独立构图，无外部图片、无照片水印，任意显示倍率下都清晰。本次没有引入第三方食物图片，也与之前那份 PDF 的照片无关。
+- 旧的 `public/assets/items-hd/*.webp` 及 `scripts/make_items_hd.py` 已移除；Microsoft Fluent 的原始 256px PNG 只保留在 `public/assets/items/` 作为许可存档，游戏不再加载。换肤衣橱的 12 款盼盼角色造型与经典鹅村保留；章节标题、关卡名与主题配色暂未改名，仍是原《抓盼盼》六篇框架。
+- `itemSrc()` 统一切换到新插画后，棋盘、卡槽、暂存栏、透视/提示、首页展示盘、浮动装饰、选关缩略图、桌面侧栏也全部显示烧烤与大虾主题。
+- 更新机制（v1.3.1 起）：已受 Service Worker 控制的旧页面在新版本接管后会自动重载一次，避免新旧缓存混用出现图片丢失；如浏览器仍显示旧版，普通刷新或关闭页面重进一次即可。
 
 ## 换肤衣橱与盼盼照片造型
 
@@ -85,7 +86,7 @@
 - **图鉴与收集册**：复古木夹板 + 邮票卡设计，已点亮 / 未点亮状态、稀有度、解锁提示一应俱全；在盼盼限定下展示 12 款盼盼造型。
 - **省份榜与好友榜**：每次通关为所选家乡贡献 1 只盼盼（经典皮肤下显示为大鹅）；好友榜包含「我」。纯本地趣味数据，不联网。
 - **设置与本地存档**：音效、背景音乐、震动、减少动态效果、家乡、换肤衣橱、玩法说明、重置进度。存档使用原 `zhuadae_h5_progress_v1` 键以无缝保留旧进度，并自动补全 `skinPack` / `activeSkinId` 字段。
-- **PWA 离线**：`manifest.webmanifest`、全新盼盼品牌图标、Service Worker 预缓存全部 267 个运行时静态资源（含 12 张盼盼 WebP 头像与 68 张高清 3D 食材 WebP）；不再重复缓存仅作许可源图的 256px 原始 PNG，添加到主屏幕后可离线游玩。
+- **PWA 离线**：`manifest.webmanifest`、全新盼盼品牌图标、Service Worker 预缓存全部 267 个运行时静态资源（含 12 张盼盼 WebP 头像与 68 张原创烧烤/大虾 SVG 牌面）；仅作许可源图的 256px Fluent PNG 和不再显示的旧水果素材不重复缓存，添加到主屏幕后可离线游玩。
 - **音效与 BGM**：Web Audio 即时合成的点击、拾取、消除、错误、道具、颠锅、胜利/失败提示音与轻快循环 BGM，无外部音频依赖。
 - **响应式**：竖屏优先；320×568、360×640、375×667、390×844、430×932、768×1024、1366×768、1440×900 均完成首页、换肤衣橱与游戏界面验证；桌面端显示带说明的居中手机画框。
 - **无障碍**：按钮语义标签、键盘 `Tab` + `Enter`/`空格` 拾取、`Esc` 关闭弹窗/暂停、弹窗打开时背景 `inert`、`aria-live` 提示及减少动态效果开关。
@@ -131,21 +132,22 @@ pnpm deploy          # 构建并把 dist/ 发布到 gh-pages 分支
 # 1) 把 7 张原图放到 .tools/panpan-input/p01.jpg … p07.jpg（不入库）
 python scripts/make_panpan.py     # 需要 Pillow；输出 public/assets/panpan/*.webp
 node scripts/make-icons.mjs       # 需要 sharp；用盼盼主造型生成 PWA 图标
-# 2) 从 Fluent 原始 256px PNG 重制 68 张 512px 高清食材（输出 public/assets/items-hd/*.webp）
-python scripts/make_items_hd.py   # 需要 Pillow；约需数分钟（WebP method=6）
+# 2) 生成 68 张原创「烧烤 × 油焖大虾」SVG 牌面（输出 public/assets/bbq/*.svg）
+python scripts/bbq_art.py         # 仅用 Python 标准库；无需外部素材
 ```
 
 ## 验证情况
 
 以下验证均在真实 Chrome 浏览器中通过 Playwright 驱动完成：
 
-- **28 个 Vitest 单元测试**：原有 18 个引擎/发牌/进度测试；7 个换肤测试覆盖 12 款造型映射、本地图片文件存在性、经典/盼盼双皮肤名称与解锁文案、旧存档迁移与非法字段清理、未解锁看板回退；3 个高清素材测试覆盖 68 张 `items-hd/*.webp` 齐全且为合法 WebP、所有 `itemSrc()` 都走高清版、12 种果园水果名称/图片恢复正确。
+- **28 个 Vitest 单元测试**：原有 18 个引擎/发牌/进度测试；7 个换肤测试覆盖 12 款造型映射、本地图片文件存在性、经典/盼盼双皮肤名称与解锁文案、旧存档迁移与非法字段清理、未解锁看板回退；3 个新牌面测试覆盖 68 张 `bbq/*.svg` 齐全且是 512px 原创矢量 SVG（无内嵌位图/外链）、所有 `itemSrc()` 都走新插画、68 个菜名唯一且烧烤/大虾各 34 道。
 - **完整玩法 E2E**（`scripts/e2e.mjs`）：长按透视不误触、真实指针拾取、提示、暂停冻结计时、通关 1-1 与 1-2、解锁樱桃盼盼 + 星星盼盼、存档与首页统计更新。
 - **失败 / 道具 / 设置 E2E**（`scripts/e2e-flows.mjs`）：塞满失败、复活加时与暂存栏、二次失败无复活、重新挑战、触摸点按、移出/放回/打乱/颠锅/提示、设置弹窗嵌套、开关持久化、重置进度与教程回归。
 - **换肤 E2E**（`scripts/e2e-skins.mjs`）：全新账号默认盼盼限定、未解锁点击提示、切换经典鹅村并刷新持久化、切回盼盼限定、全解锁时切换「樱桃盼盼」「黄金盼盼」、经典皮肤同 ID 映射为「果果鹅」、首页/玩家头像/暂停弹窗同步换肤、刷新后保留看板。
+- **新主题牌面 E2E**（`scripts/e2e-dishes.mjs`）：首页展示盘/浮标、1-1 全部 27 张牌、1-2 至 6-2 六个主题各 36 张牌与 12 种不重复菜品全部走 `/assets/bbq/*.svg` 且加载成功；`aria-label` 与提示气泡显示新菜名（如「蒜蓉烤茄子」「椒盐大虾」）；拾取后卡槽牌面正确；选关六个章节的 18 张缩略图全部为新主题插画。
 - **全关卡 E2E**（`scripts/e2e-all.mjs`）：在浏览器中依次打通全部 12 关，均出现通关弹窗且无控制台错误。
 - **响应式**（`scripts/responsive.mjs`）：7 个视口的首页、换肤衣橱（含 12 卡滚动面板）与游戏主界面，面板均不超出画框、无横向溢出。
-- **PWA 离线**（`scripts/check-prod.mjs`）：Service Worker 激活并预缓存 267 个运行时静态资源（12 张盼盼头像 + 68 张高清食材全部入库），断网刷新后首页 15 张图、离线的换肤衣橱与 1-1 的 27 张高清水果全部可用，控制台与网络请求零错误。
+- **PWA 离线**（`scripts/check-prod.mjs`）：Service Worker 激活并预缓存 267 个运行时静态资源（12 张盼盼头像 + 68 张主题插画全部入库），断网刷新后首页 15 张图、离线的换肤衣橱与 1-1 的 27 张烧烤/大虾牌面全部可用，控制台与网络请求零错误。
 - **体感颠锅**：合成 `DeviceMotionEvent` 验证加速度突变会触发颠锅状态并正常结束，不改变场上物品数量。
 
 复现脚本（默认使用 `http://127.0.0.1:5173/` 与本机 Chrome，可用 `APP_URL`、`CHROME_PATH` 覆盖）：
@@ -155,6 +157,7 @@ node scripts/capture.mjs        # 截图首页/选关/收集/排名/玩法/设�
 node scripts/e2e.mjs           # 核心玩法、长按、指针、暂停、连续通关两关
 node scripts/e2e-flows.mjs     # 失败、复活、道具、设置、重置
 node scripts/e2e-skins.mjs     # 换肤包、看板造型、经典皮肤映射与持久化
+node scripts/e2e-dishes.mjs    # 六主题 68 道菜牌面、提示/卡槽与选关缩略图
 node scripts/e2e-all.mjs       # 逐关打通全部 12 关
 node scripts/responsive.mjs    # 多视口布局测量
 node scripts/check-prod.mjs    # 离线 PWA 验证（需 preview 服务运行）
@@ -171,8 +174,8 @@ node scripts/check-prod.mjs    # 离线 PWA 验证（需 preview 服务运行）
 │   ├── icons/                      # 盼盼主题图标与 maskable 图标
 │   └── assets/
 │       ├── panpan/                 # 12 张处理后的盼盼造型头像（7 基础 + 5 成就二创）
-│       ├── items/                  # 68 种 Fluent 3D 物品 + MIT 许可
-│       ├── items-hd/               # 68 张 512×512 高清重制 WebP（游戏实际加载）
+│       ├── bbq/                    # 68 张原创「烧烤 × 油焖大虾」SVG 牌面（游戏实际加载）
+│       ├── items/                  # 68 种 Fluent 3D 原始源图 + MIT 许可（当前不再加载）
 │       └── geese/                  # 经典鹅村 12 只变体
 ├── src/
 │   ├── main.tsx                    # 挂载 React、字体、样式、SW 注册
@@ -196,10 +199,10 @@ node scripts/check-prod.mjs    # 离线 PWA 验证（需 preview 服务运行）
 │   └── styles/                     # base / panpan / home / levels / game / overlays
 ├── scripts/
 │   ├── make_panpan.py              # 照片裁切、补边、校色、5 款成就造型二创
-│   ├── make_items_hd.py            # 68 张 3D 食材 → 512px 锐化/校色/归一化 WebP
+│   ├── bbq_art.py                  # 68 道烧烤/大虾原创 SVG 插画生成器（纯标准库）
 │   ├── make-icons.mjs              # 盼盼品牌 PWA 图标生成
 │   ├── inject-precache.mjs / deploy-pages.mjs
-│   └── capture / e2e / responsive / check-prod 浏览器验证脚本
+│   └── capture / e2e / e2e-skins / e2e-dishes / responsive / check-prod 验证脚本
 ├── docs/screenshots/               # README 与交付预览图
 ├── dist/                           # 生产构建产物
 ├── README.md / LICENSE / THIRD_PARTY_NOTICES.md
@@ -208,9 +211,9 @@ node scripts/check-prod.mjs    # 离线 PWA 验证（需 preview 服务运行）
 ## 设计说明与边界
 
 - **关于“一模一样”**：玩法规则、7 格卡槽反馈、颠锅、长按透视、道具、复活、图鉴、排行榜与整体界面气质均按参考对象做了高度还原；但代码、界面、SVG 装饰、音效与文案为原创实现，不含官方素材或官方接口，不是官方游戏的像素级/资源级复制品。
-- **换肤实现方式**：盼盼换肤是“皮肤包 + 看板造型”两层结构；换肤包控制整套角色立绘、名称与文案，看板造型控制首页主角色、玩家头像与暂停页角色。游戏中的 3D 食材与核心消除规则在两套皮肤下完全一致。
-- **高清 3D 水果素材**：当前版本已撤回照片牌面，全部主题恢复 3D 水果/食材；实际加载的是 512×512 HD WebP（`items-hd/`），原始 Fluent 256px PNG（`items/`）保留作为许可源图，但已从 Service Worker 预缓存中排除以免离线安装重复下载。高清版只改善观感，不改变物品类型、发牌、遮挡、命中与三消逻辑；切到经典鹅村皮肤时水果牌面不再变化，仍为同一套高清 3D 水果。
+- **换肤实现方式**：盼盼换肤是“皮肤包 + 看板造型”两层结构；换肤包控制整套角色立绘、名称与文案，看板造型控制首页主角色、玩家头像与暂停页角色。牌面插画、核心消除规则在两套角色皮肤下完全一致（经典鹅村只是角色换回 3D 大鹅，牌面仍是同一套烧烤×大虾插画）。
+- **烧烤 × 油焖大虾牌面**：所有 68 张牌面都是 [`scripts/bbq_art.py`](scripts/bbq_art.py) 用 SVG 路径、渐变与滤镜绘制的原创插画（34 道烧烤 + 34 道大虾菜）。`itemSrc()` 返回 `assets/bbq/<item-id>.svg`，菜名从 `ITEM_DEFS` 的 `name` 读取；游戏只把“物品类型 ID”用作内部配对键（为保证旧存档、攻略与引擎逻辑兼容，ID 沿用原 `red_apple` 等），界面显示与无障碍名称都是新的菜名。插画与已有 `items/` 的 Fluent 源图无直接关系，不改变发牌、遮挡、命中与三消逻辑。
 - **照片处理边界**：为了保持人物真实与尊重原图，未使用生成式模型重绘真人或换脸；5 款成就造型基于同一批照片二次取景、调色、柔光合成并叠加原创贴纸，所以与原图保持相同的面部特征。`比耶盼盼` 与 `星星盼盼`、`奶盖盼盼` 与 `棉花糖盼盼` 等共享源照片但裁切、色调与装饰不同。
 - **本地榜单**：省份/好友榜为内置基线 + 本地通关贡献，不联网、不上传位置或分数。
-- **字体与素材许可**：中文标题使用 ZCOOL KuaiLe（SIL OFL 1.1）；经典大鹅与 3D 食材来自 Microsoft Fluent Emoji（MIT）；盼盼照片素材的公开范围与第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **字体与素材许可**：中文标题使用 ZCOOL KuaiLe（SIL OFL 1.1）；经典大鹅与 Fluent 源图来自 Microsoft Fluent Emoji（MIT，当前牌面不加载）；烧烤/大虾牌面为本项目原创插画，按根目录 MIT 许可；盼盼照片素材的公开范围与第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - **再次发布提醒**：仓库为公开仓库，照片处理产物已包含在源码分支和 `gh-pages` 部署分支中；若需隐藏或删除个人照片，请同时处理两个分支与 Git 历史，再重新执行部署。

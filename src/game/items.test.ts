@@ -1,38 +1,45 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ITEM_DEFS, itemSrc } from './items';
+import { ITEM_DEFS, itemName, itemSrc } from './items';
 
-const HD_DIR = join(process.cwd(), 'public', 'assets', 'items-hd');
+const ART_DIR = join(process.cwd(), 'public', 'assets', 'bbq');
 
-describe('HD item artwork', () => {
-  it('ships one HD WebP for every one of the 68 item definitions', () => {
+describe('original BBQ and braised-prawn dish artwork', () => {
+  it('ships one original 512px SVG for each of the 68 item definitions', () => {
     const ids = Object.keys(ITEM_DEFS);
     expect(ids).toHaveLength(68);
-    const files = readdirSync(HD_DIR).filter((name) => name.endsWith('.webp')).sort();
-    expect(files).toEqual(ids.map((id) => `${id}.webp`).sort());
+    const files = readdirSync(ART_DIR).filter((name) => name.endsWith('.svg')).sort();
+    expect(files).toEqual(ids.map((id) => `${id}.svg`).sort());
     for (const id of ids) {
-      const file = join(HD_DIR, `${id}.webp`);
+      const file = join(ART_DIR, `${id}.svg`);
       expect(existsSync(file)).toBe(true);
-      const bytes = readFileSync(file);
-      expect(bytes.subarray(0, 4).toString('ascii')).toBe('RIFF');
-      expect(bytes.subarray(8, 12).toString('ascii')).toBe('WEBP');
-      expect(bytes.length).toBeGreaterThan(6_000);
+      const svg = readFileSync(file, 'utf8');
+      expect(svg.startsWith('<svg ')).toBe(true);
+      expect(svg).toContain('viewBox="0 0 512 512"');
+      expect(svg).toContain('</svg>');
+      // Original vector art only — no raster embeds, no external references.
+      expect(svg).not.toMatch(/<image\b/i);
+      expect(svg).not.toContain('href=');
+      expect(svg.length).toBeGreaterThan(4_000);
     }
   });
 
-  it('routes every item image through the HD set', () => {
-    for (const id of Object.keys(ITEM_DEFS)) {
-      expect(itemSrc(id)).toContain(`/assets/items-hd/${id}.webp`);
-      expect(itemSrc(id)).not.toContain('/assets/items/');
+  it('routes every tile image through the new vector art set', () => {
+    for (const [id, def] of Object.entries(ITEM_DEFS)) {
+      expect(itemSrc(id)).toContain(`/assets/bbq/${id}.svg`);
+      expect(itemName(id)).toBe(def.name);
     }
   });
 
-  it('restores all twelve orchard fruit names and images', () => {
-    const orchard = ['red_apple', 'banana', 'strawberry', 'tangerine', 'grapes', 'peach', 'watermelon', 'pineapple', 'mango', 'lemon', 'kiwi_fruit', 'cherries'];
-    expect(orchard.map((id) => ITEM_DEFS[id].name)).toEqual([
-      '红苹果', '香蕉', '草莓', '砂糖橘', '葡萄', '水蜜桃', '西瓜', '菠萝', '芒果', '柠檬', '猕猴桃', '樱桃',
-    ]);
-    expect(orchard.every((id) => itemSrc(id).endsWith(`/assets/items-hd/${id}.webp`))).toBe(true);
+  it('has 34 BBQ dishes and 34 prawn dishes with 68 unique display names', () => {
+    const names = Object.values(ITEM_DEFS).map((def) => def.name);
+    expect(new Set(names).size).toBe(68);
+    expect(names.filter((name) => name.includes('虾'))).toHaveLength(34);
+    expect(names.filter((name) => !name.includes('虾'))).toHaveLength(34);
+    expect(ITEM_DEFS.red_apple.name).toBe('蜜汁烤鸡翅');
+    expect(ITEM_DEFS.strawberry.name).toBe('孜然羊肉串');
+    expect(ITEM_DEFS.pizza.name).toBe('油焖大虾');
+    expect(ITEM_DEFS.shrimp.name).toBe('虾滑');
   });
 });
