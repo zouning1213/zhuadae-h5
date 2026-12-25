@@ -10,13 +10,40 @@ const CORE = Array.from(
   ]),
 );
 
+async function fetchAndCache(cache, url) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response && response.ok) {
+        await cache.put(url, response);
+        return true;
+      }
+    } catch {
+      // Retry below; one flaky asset must not abort the whole install.
+    }
+    if (attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  return false;
+}
+
+async function precacheAll() {
+  const cache = await caches.open(CACHE_NAME);
+  const queue = [...CORE];
+  // A small worker pool is gentle on mobile connections and CDNs; a single
+  // cache.addAll() with 250+ URLs can be throttled and reject as a whole.
+  const worker = async () => {
+    while (queue.length > 0) {
+      const url = queue.shift();
+      if (url) await fetchAndCache(cache, url);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, () => worker()));
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(precacheAll().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

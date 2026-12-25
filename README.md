@@ -4,6 +4,9 @@
 
 > 本项目是独立的原创建模式 H5 实现（玩法复刻 / 致敬），**不是官方版本**，没有使用官方的代码、图片、音效或接口。项目名称仅用于说明玩法参考对象，相关商标与官方素材权利归原权利人所有。
 
+**在线试玩（GitHub Pages）：** <https://zouning1213.github.io/zhuadae-h5/>  
+**GitHub 仓库：** <https://github.com/zouning1213/zhuadae-h5>
+
 ![首页预览](docs/screenshots/01-home.png)
 
 ### 界面预览
@@ -84,6 +87,17 @@ pnpm typecheck    # 仅 TypeScript 类型检查
 
 生产构建是纯静态文件，可直接部署到任意静态托管（Nginx、GitHub Pages、Vercel、Netlify 等），不需服务端。`vite.config.ts` 使用 `base: './'`，因此也支持部署在子目录下；PWA 的 `manifest.webmanifest`、`sw.js` 与图标都使用相对路径。
 
+### 部署到 GitHub Pages
+
+当前仓库已通过 `gh-pages` 分支发布，Pages 源设置为 **gh-pages / (root)**，线上地址见文首。修改代码后可运行：
+
+```bash
+gh auth login        # 首次需要，确保已安装 GitHub CLI 并登录有 repo 权限的账号
+pnpm deploy          # 类型检查 + 构建 + 把 dist/ 发布到 gh-pages 分支
+```
+
+`pnpm deploy` 实际执行 `scripts/deploy-pages.mjs`：构建 `dist/`，复制到临时目录 `.tools/gh-pages-publish/`，在新 `gh-pages` 分支提交并强推到 `origin`。它只更新 `gh-pages` 部署分支，不会覆盖 `main` 源码分支。若用 Fork / 新仓库，只需把 `origin` 指向你的仓库并配置好 Pages 源即可。
+
 > 修改或重新生成素材时可用：
 >
 > ```bash
@@ -112,6 +126,7 @@ node scripts/e2e-flows.mjs     # 失败/复活/重试、道具、设置、重置
 node scripts/e2e-all.mjs       # 逐关打通全部 12 关
 node scripts/responsive.mjs    # 多视口布局测量
 node scripts/check-prod.mjs    # 生产构建离线 PWA 验证（需 preview 服务运行）
+node scripts/deploy-pages.mjs  # 重新构建并发布到 gh-pages 分支（需 gh 登录）
 ```
 
 这些脚本默认使用本机 Chrome（`C:/Program Files/Google/Chrome/Application/chrome.exe`）与 `http://127.0.0.1:5173/`，可用环境变量 `CHROME_PATH`、`APP_URL` 覆盖。

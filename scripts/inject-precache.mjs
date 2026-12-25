@@ -22,13 +22,15 @@ function walk(dir, prefix = '') {
 const files = walk(dist)
   .filter((rel) => rel !== 'sw.js')
   .sort();
+const swTemplate = fs.readFileSync(swPath, 'utf8');
 const hash = crypto.createHash('sha256');
+hash.update(swTemplate);
 for (const rel of files) {
   hash.update(rel);
   hash.update(fs.readFileSync(path.join(dist, rel)));
 }
 const version = hash.digest('hex').slice(0, 10);
-let sw = fs.readFileSync(swPath, 'utf8');
+let sw = swTemplate;
 const payload = JSON.stringify(files);
 if (!sw.includes('/*__PRECACHE__*/') || !sw.includes('/*__CACHE_NAME__*/')) {
   throw new Error('sw.js is missing precache placeholders');
