@@ -40,7 +40,7 @@ try {
     if (!('serviceWorker' in navigator)) return { supported: false };
     const reg = await Promise.race([
       navigator.serviceWorker.ready,
-      new Promise((resolve) => setTimeout(() => resolve(null), 30000)),
+      new Promise((resolve) => setTimeout(() => resolve(null), 60000)),
     ]);
     return {
       supported: true,

@@ -20,7 +20,9 @@ function walk(dir, prefix = '') {
 }
 
 const files = walk(dist)
-  .filter((rel) => rel !== 'sw.js')
+  // The 256px Fluent PNGs are the licensed source/fallback for the HD WebP set
+  // that the app actually loads; don't make installs download both copies.
+  .filter((rel) => rel !== 'sw.js' && !/^assets\/items\/[^/]+\.png$/i.test(rel))
   .sort();
 const swTemplate = fs.readFileSync(swPath, 'utf8');
 const hash = crypto.createHash('sha256');
