@@ -18,6 +18,7 @@
 - 许可：MIT License，Copyright (c) Microsoft Corporation
 - 使用位置：
   - `public/assets/items/*.png`：3D 食材、日用品、节庆与夜市物品，共 68 个物品（另保留 `swan.png` 作为生成源及 `duck.png`、`goose.png` 参考素材）。
+  - `public/assets/items-hd/*.webp`：由上述 68 张 256×256 PNG 处理的 512×512 高清游戏素材（裁掉透明留白、Lanczos 2× 放大、校色、细节锐化与视觉尺寸归一化），见 `scripts/make_items_hd.py`。原始 PNG 仍保留在 `items/`，高清版沿用同一 MIT 许可，仅为同一批 Fluent 素材的处理衍生。
   - `public/assets/geese/*.png`：由 Fluent 3D 天鹅重新着色生成的 12 个「经典鹅村」皮肤变体（可在「换肤衣橱」切换，非默认皮肤）。
 - 完整 MIT 许可文本见 `public/assets/items/FLUENT-LICENSE.txt`。
 - 本项目界面、Logo、大鹅饰品、食物排布、盼盼换肤贴纸装饰与动效均为原创实现，不代表 Microsoft 或 Fluent 项目对本项目的认可。

@@ -73,6 +73,14 @@ try {
   });
   console.log('PANPAN_PRECACHED', panpanCached.length, '/12');
   if (panpanCached.length !== 12) throw new Error('Panpan WebP portraits were not all precached');
+  const hdCached = await page.evaluate(async () => {
+    const names = await caches.keys();
+    const cache = names.length ? await caches.open(names[0]) : null;
+    const keys = cache ? (await cache.keys()).map((request) => request.url) : [];
+    return keys.filter((url) => url.includes('/assets/items-hd/')).length;
+  });
+  console.log('HD_ITEMS_PRECACHED', hdCached, '/68');
+  if (hdCached !== 68) throw new Error('HD item WebP artworks were not all precached');
   await page.screenshot({ path: path.join(OUT, 'prod-home.png') });
 
   // Manifest sanity from the browser.
@@ -131,11 +139,12 @@ try {
       boardItems: items.length,
       loaded: items.length - broken.length,
       broken: broken.map((img) => img.src.split('/').pop()),
+      allHd: items.every((img) => img.src.includes('/assets/items-hd/')),
       status: document.querySelector('.game-screen')?.dataset.status,
     };
   });
   console.log('OFFLINE_GAME', JSON.stringify(offlineGame));
-  if (offlineGame.boardItems !== 27 || offlineGame.loaded !== 27) throw new Error('Offline level images incomplete');
+  if (offlineGame.boardItems !== 27 || offlineGame.loaded !== 27 || !offlineGame.allHd) throw new Error('Offline level images incomplete');
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(OUT, 'prod-offline-game.png') });
 
