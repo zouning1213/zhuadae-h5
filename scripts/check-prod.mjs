@@ -64,6 +64,15 @@ try {
     return { names, count: keys.length, sample: keys.slice(0, 8).map((r) => r.url) };
   });
   console.log('SW_CONTROLLED', swControlled, 'CACHE', JSON.stringify(cacheInfo));
+  const panpanCached = await page.evaluate(async () => {
+    const names = await caches.keys();
+    const cache = names.length ? await caches.open(names[0]) : null;
+    const keys = cache ? (await cache.keys()).map((request) => request.url) : [];
+    const looks = ['snow', 'guoguo', 'caicai', 'chacha', 'dachu', 'fuqi', 'yeshi', 'xingxing', 'mianhua', 'qishi', 'yuhang', 'huangjin'];
+    return looks.filter((id) => keys.some((url) => url.endsWith(`/assets/panpan/${id}.webp`)));
+  });
+  console.log('PANPAN_PRECACHED', panpanCached.length, '/12');
+  if (panpanCached.length !== 12) throw new Error('Panpan WebP portraits were not all precached');
   await page.screenshot({ path: path.join(OUT, 'prod-home.png') });
 
   // Manifest sanity from the browser.
@@ -93,6 +102,22 @@ try {
   console.log('OFFLINE_HOME', JSON.stringify(offlineHome));
   if (!offlineHome.home || offlineHome.loaded < offlineHome.images) throw new Error('Offline home did not load from cache');
   await page.screenshot({ path: path.join(OUT, 'prod-offline-home.png') });
+  // Skin studio should open from cache and show every photo look offline.
+  await page.locator('.round-icon-skin').click();
+  await page.waitForTimeout(500);
+  const offlineSkin = await page.evaluate(() => {
+    const imgs = [...document.querySelectorAll('.skin-panel img')];
+    return {
+      cards: document.querySelectorAll('.skin-look-card').length,
+      images: imgs.length,
+      loaded: imgs.filter((img) => img.complete && img.naturalWidth > 0).length,
+    };
+  });
+  console.log('OFFLINE_SKIN_STUDIO', JSON.stringify(offlineSkin));
+  if (offlineSkin.cards !== 12 || offlineSkin.images < 12) throw new Error('Offline skin studio incomplete');
+  await page.screenshot({ path: path.join(OUT, 'prod-offline-skins.png') });
+  await page.locator('.skin-panel .sheet-close').click();
+  await page.waitForTimeout(300);
   await page.locator('.btn-play').click();
   await page.waitForTimeout(500);
   if (await page.locator('.help-cta').count()) {

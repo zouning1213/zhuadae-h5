@@ -9,10 +9,10 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import type { GooseDef } from '../game/geese';
-import { GOOSE_BY_ID } from '../game/geese';
 import type { LevelConfig, SceneConfig } from '../game/levels';
+import { getCharacter } from '../game/skins';
 import type { LoseReason, WinResult } from '../game/types';
+import { useSkin } from '../hooks/useSkin';
 import { formatNumber, formatTime } from '../lib/format';
 import { GoosePortrait } from './GoosePortrait';
 
@@ -70,30 +70,41 @@ export function WinModal({
   onReplay,
   onHome,
 }: WinModalProps) {
+  const { pack } = useSkin();
   const showcaseId =
     newGooseIds.find((id) => id === scene.rewardGoose) ??
     newGooseIds[0] ??
     level.rewardGoose ??
     'snow';
-  const showcaseGoose: GooseDef = GOOSE_BY_ID[showcaseId] ?? GOOSE_BY_ID.snow;
-  const isNew = newGooseIds.includes(showcaseGoose.id);
+  const showcase = getCharacter(showcaseId, pack);
+  const isNew = newGooseIds.includes(showcase.id);
   const extraUnlocks = newGooseIds
-    .filter((id) => id !== showcaseGoose.id)
-    .map((id) => GOOSE_BY_ID[id])
-    .filter(Boolean);
+    .filter((id) => id !== showcase.id)
+    .map((id) => getCharacter(id, pack));
+  const starterName = getCharacter('snow', pack).name;
   const caption = isNew
-    ? showcaseGoose.id === scene.rewardGoose
-      ? `解锁场景限定大鹅 · ${showcaseGoose.name}`
-      : `达成成就 · 解锁新图鉴「${showcaseGoose.name}」`
-    : showcaseGoose.id === scene.rewardGoose
-      ? `场景限定大鹅 · ${showcaseGoose.name}已收入图鉴`
-      : '大白鹅为你的精彩表现鼓掌';
+    ? showcase.id === scene.rewardGoose
+      ? pack === 'panpan'
+        ? `解锁场景限定造型 · ${showcase.name}`
+        : `解锁场景限定大鹅 · ${showcase.name}`
+      : pack === 'panpan'
+        ? `达成成就 · 解锁新造型「${showcase.name}」`
+        : `达成成就 · 解锁新图鉴「${showcase.name}」`
+    : showcase.id === scene.rewardGoose
+      ? pack === 'panpan'
+        ? `场景限定造型 · ${showcase.name}已收入衣橱`
+        : `场景限定大鹅 · ${showcase.name}已收入图鉴`
+      : `${starterName}为你的精彩表现鼓掌`;
   const message =
     result.stars >= 3
-      ? '完美通关！大鹅对你的手速心服口服。'
+      ? pack === 'panpan'
+        ? '完美通关！盼盼对你的手速心服口服。'
+        : '完美通关！大鹅对你的手速心服口服。'
       : result.stars === 2
         ? '漂亮！再快一点就能拿满三星。'
-        : '有惊无险，大鹅还是被你抱走啦！';
+        : pack === 'panpan'
+          ? '有惊无险，盼盼造型还是被你点亮啦！'
+          : '有惊无险，大鹅还是被你抱走啦！';
   const primaryGoesHome = !nextLevel;
 
   return (
@@ -109,14 +120,16 @@ export function WinModal({
         <p className="result-kicker">
           第 {level.id} 关 · {level.name}
         </p>
-        <h2 className="result-title">抓到大鹅啦！</h2>
+        <h2 className="result-title">
+          {pack === 'panpan' ? '抓到盼盼啦！' : '抓到大鹅啦！'}
+        </h2>
 
         <div className="win-goose-stage">
           <span className="win-goose-disc" aria-hidden="true" />
           <span className="win-goose-spark win-spark-a" aria-hidden="true">✦</span>
           <span className="win-goose-spark win-spark-b" aria-hidden="true">✦</span>
           <span className="win-goose-spark win-spark-c" aria-hidden="true">✦</span>
-          <GoosePortrait gooseId={showcaseGoose.id} className="win-goose" />
+          <GoosePortrait gooseId={showcase.id} className="win-goose" />
         </div>
         <div className={`win-goose-label ${isNew ? 'is-new' : ''}`}>
           {isNew && <Sparkles size={14} />}
@@ -168,7 +181,7 @@ export function WinModal({
           onClick={primaryGoesHome ? onHome : onNext}
         >
           {primaryGoesHome ? (
-            '回到鹅村'
+            pack === 'panpan' ? '回到盼盼小屋' : '回到鹅村'
           ) : (
             <>
               下一关 · {nextLevel?.name}
@@ -215,6 +228,7 @@ export function LoseModal({
   onRetry,
   onHome,
 }: LoseModalProps) {
+  const { pack } = useSkin();
   const title = reason === 'time' ? '时间到啦！' : '卡槽塞满啦！';
   const tip =
     reason === 'time'
@@ -238,7 +252,9 @@ export function LoseModal({
         <div className="lose-goose-stage">
           <span className="lose-cloud" aria-hidden="true" />
           <GoosePortrait gooseId={scene.rewardGoose} className="lose-goose" />
-          <span className="lose-bubble">嘎！下次再来抓我呀～</span>
+          <span className="lose-bubble">
+            {pack === 'panpan' ? '哼！下次再来点亮我吧～' : '嘎！下次再来抓我呀～'}
+          </span>
         </div>
 
         <div className="lose-stats">
@@ -318,11 +334,12 @@ export function PauseModal({
   onRestart,
   onHome,
 }: PauseModalProps) {
+  const { pack, activeSkinId } = useSkin();
   return (
     <div className="modal-overlay pause-overlay" role="dialog" aria-modal="true" aria-label="游戏暂停">
       <div className="pause-card">
         <div className="pause-goose">
-          <GoosePortrait gooseId="snow" />
+          <GoosePortrait gooseId={activeSkinId} />
         </div>
         <h2>休息一下</h2>
         <p className="pause-sub">
@@ -339,7 +356,7 @@ export function PauseModal({
         </div>
         <button type="button" className="btn-primary pause-resume" onClick={onResume}>
           <Play size={19} fill="currentColor" />
-          继续抓鹅
+          {pack === 'panpan' ? '继续抓盼盼' : '继续抓大鹅'}
         </button>
         <div className="pause-grid">
           <button type="button" className="pause-tool" onClick={onHelp}>

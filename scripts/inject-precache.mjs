@@ -5,7 +5,7 @@ import path from 'node:path';
 const dist = path.resolve('dist');
 const swPath = path.join(dist, 'sw.js');
 const ALLOWED = new Set([
-  '.html', '.js', '.css', '.png', '.svg', '.webmanifest', '.woff', '.woff2', '.txt',
+  '.html', '.js', '.css', '.png', '.webp', '.svg', '.webmanifest', '.woff', '.woff2', '.txt',
 ]);
 
 function walk(dir, prefix = '') {

@@ -1,7 +1,9 @@
 import { Crown, Flame, Info, Medal, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { totalStars, type Progress } from '../game/progress';
+import { characterNoun } from '../game/skins';
 import { useEscape } from '../hooks/useEscape';
+import { useSkin } from '../hooks/useSkin';
 import { formatNumber } from '../lib/format';
 import { GoosePortrait } from './GoosePortrait';
 
@@ -49,7 +51,12 @@ interface RankRow {
 
 export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
   useEscape(onClose);
+  const { pack } = useSkin();
   const [tab, setTab] = useState<'province' | 'friends'>('province');
+  const noun = characterNoun(pack);
+  const unit = pack === 'panpan' ? '只盼盼' : '只鹅';
+  const leaderName = pack === 'panpan' ? '盼盼小队长' : '鹅村小队长';
+  const friendWord = pack === 'panpan' ? '盼友' : '鹅友';
 
   const provinceRows = useMemo<RankRow[]>(() => {
     return PROVINCE_BASE.map(([name, base]) => ({
@@ -66,14 +73,14 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
       ...FRIEND_BASE,
       {
         id: 'me',
-        name: '鹅村小队长',
+        name: leaderName,
         count: progress.totalCaught,
         gooseId: 'snow',
         self: true,
         title: stars > 0 ? `${stars} 星队长` : '刚刚启程',
       },
     ].sort((a, b) => b.count - a.count);
-  }, [progress]);
+  }, [progress, leaderName]);
 
   const rows = tab === 'province' ? provinceRows : friendRows;
   const top = rows.slice(0, 3);
@@ -83,7 +90,12 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
   const ownRank = provinceRows.findIndex((row) => row.self) + 1;
 
   return (
-    <div className="overlay ranking-overlay" role="dialog" aria-modal="true" aria-label="大鹅排行榜">
+    <div
+      className="overlay ranking-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${noun}排行榜`}
+    >
       <div className="ranking-board">
         <div className="clipboard-clip" aria-hidden="true">
           <span />
@@ -118,8 +130,8 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
           <p className="ranking-note">
             <Info size={13} />
             {tab === 'province'
-              ? `每通关一次，为家乡贡献 1 只鹅 · 你已贡献 ${progress.totalCaught} 只`
-              : `和鹅友们比比谁抓得多 · 本地趣味榜单`}
+              ? `每通关一次，为家乡贡献 1 ${unit} · 你已贡献 ${progress.totalCaught} ${unit}`
+              : `和${friendWord}们比比谁抓得多 · 本地趣味榜单`}
           </p>
 
           <div className="podium" aria-label="前三名">
@@ -149,7 +161,7 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
                   </span>
                   <strong>{row.name}</strong>
                   <span className="podium-count">
-                    <b>{formatNumber(row.count)}</b> 只
+                    <b>{formatNumber(row.count)}</b> {unit}
                   </span>
                   <span className="podium-base" />
                 </div>
@@ -184,7 +196,7 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
                     </span>
                   </span>
                   <span className="rank-count">
-                    {formatNumber(row.count)} <small>只</small>
+                    {formatNumber(row.count)} <small>{unit}</small>
                   </span>
                 </div>
               );
@@ -198,7 +210,7 @@ export function RankingOverlay({ progress, onClose }: RankingOverlayProps) {
               </span>
               <p>
                 你的家乡 <b>{ownProvince.name}</b> 当前排名 <b>第 {ownRank} 名</b>
-                <small>再抓几只鹅，帮家乡冲榜！</small>
+                <small>再抓几只{noun}，帮家乡冲榜！</small>
               </p>
             </div>
           )}

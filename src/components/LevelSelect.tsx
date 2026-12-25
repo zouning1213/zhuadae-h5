@@ -1,5 +1,4 @@
 import { ArrowLeft, Lock, Play, Star } from 'lucide-react';
-import { GOOSE_BY_ID } from '../game/geese';
 import { itemSrc } from '../game/items';
 import { LEVELS, SCENES, sceneLevels } from '../game/levels';
 import {
@@ -12,6 +11,8 @@ import {
   totalStars,
   type Progress,
 } from '../game/progress';
+import { getCharacter } from '../game/skins';
+import { useSkin } from '../hooks/useSkin';
 import { formatTime } from '../lib/format';
 import { GoosePortrait } from './GoosePortrait';
 
@@ -22,6 +23,7 @@ interface LevelSelectProps {
 }
 
 export function LevelSelect({ progress, onBack, onPick }: LevelSelectProps) {
+  const { pack } = useSkin();
   const stars = totalStars(progress);
   const maxStars = LEVELS.length * 3;
   const recommended = nextRecommendedLevel(progress);
@@ -57,7 +59,7 @@ export function LevelSelect({ progress, onBack, onPick }: LevelSelectProps) {
           const [first, second] = sceneLevels(scene.index);
           const sceneStars = starsForScene(progress, scene.index);
           const allLocked = !isLevelUnlocked(progress, first);
-          const rewardGoose = GOOSE_BY_ID[scene.rewardGoose];
+          const rewardCharacter = getCharacter(scene.rewardGoose, pack);
           const rewardUnlocked = isGooseUnlocked(progress, scene.rewardGoose);
           return (
             <article
@@ -96,7 +98,7 @@ export function LevelSelect({ progress, onBack, onPick }: LevelSelectProps) {
                         locked={!rewardUnlocked}
                         className="scene-reward-goose"
                       />
-                      {rewardUnlocked ? '已解锁' : '限定'} · {rewardGoose?.name}
+                      {rewardUnlocked ? '已点亮' : '限定'} · {rewardCharacter.name}
                     </span>
                   </div>
                 </div>

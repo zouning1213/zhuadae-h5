@@ -1,5 +1,12 @@
 import { GEESE } from './geese';
 import { LEVELS, LEVEL_BY_ID, type LevelConfig } from './levels';
+import {
+  DEFAULT_ACTIVE_SKIN,
+  DEFAULT_SKIN_PACK,
+  PANPAN_LOOKS,
+  isSkinPack,
+  type SkinPack,
+} from './skins';
 import type { WinResult } from './types';
 
 export interface LevelRecord {
@@ -21,6 +28,10 @@ export interface Progress {
   province: string;
   tutorialSeen: boolean;
   lastPlayed: string | null;
+  /** Active character art pack (盼盼限定 by default; classic geese optional). */
+  skinPack: SkinPack;
+  /** Collectible character used as the home / pause display look. */
+  activeSkinId: string;
 }
 
 export const PROVINCES = [
@@ -53,6 +64,8 @@ export const DEFAULT_PROGRESS: Progress = {
   province: '广东',
   tutorialSeen: false,
   lastPlayed: null,
+  skinPack: DEFAULT_SKIN_PACK,
+  activeSkinId: DEFAULT_ACTIVE_SKIN,
 };
 
 export function totalStars(progress: Progress): number {
@@ -95,6 +108,11 @@ export function isGooseUnlocked(progress: Progress, gooseId: string): boolean {
 
 export function collectedGeese(progress: Progress): string[] {
   return GEESE.filter((goose) => isGooseUnlocked(progress, goose.id)).map((goose) => goose.id);
+}
+
+/** The display look currently chosen for the home stage (falls back to the starter look). */
+export function activeSkinFor(progress: Progress): string {
+  return isGooseUnlocked(progress, progress.activeSkinId) ? progress.activeSkinId : DEFAULT_ACTIVE_SKIN;
 }
 
 export function nextRecommendedLevel(progress: Progress): LevelConfig {
@@ -162,5 +180,10 @@ export function normalizeProgress(raw: unknown): Progress {
     province: PROVINCES.includes(String(value.province)) ? String(value.province) : DEFAULT_PROGRESS.province,
     tutorialSeen: value.tutorialSeen === true,
     lastPlayed: typeof value.lastPlayed === 'string' && LEVEL_BY_ID[value.lastPlayed] ? value.lastPlayed : null,
+    skinPack: isSkinPack(value.skinPack) ? value.skinPack : DEFAULT_SKIN_PACK,
+    activeSkinId:
+      typeof value.activeSkinId === 'string' && PANPAN_LOOKS[value.activeSkinId]
+        ? value.activeSkinId
+        : DEFAULT_ACTIVE_SKIN,
   };
 }

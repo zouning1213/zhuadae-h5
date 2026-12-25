@@ -1,13 +1,10 @@
 import { Lock, X } from 'lucide-react';
 import { useState } from 'react';
-import { GEESE, GOOSE_BY_ID, type GooseDef } from '../game/geese';
-import { SCENES } from '../game/levels';
-import {
-  collectedGeese,
-  totalStars,
-  type Progress,
-} from '../game/progress';
+import { GEESE } from '../game/geese';
+import { collectedGeese, type Progress } from '../game/progress';
+import { characterUnlockHint, getCharacter } from '../game/skins';
 import { useEscape } from '../hooks/useEscape';
+import { useSkin } from '../hooks/useSkin';
 import { GoosePortrait } from './GoosePortrait';
 
 interface CollectionOverlayProps {
@@ -15,26 +12,22 @@ interface CollectionOverlayProps {
   onClose: () => void;
 }
 
-function unlockHint(goose: GooseDef, progress: Progress): string {
-  const unlock = goose.unlock;
-  if (unlock.kind === 'starter') return '初始伙伴';
-  if (unlock.kind === 'scene') {
-    const scene = SCENES.find((item) => item.index === unlock.sceneIndex);
-    return `通关${scene?.name ?? '场景'}第 2 关`;
-  }
-  const needed = unlock.stars;
-  return `集齐 ${needed} 颗星（${Math.min(totalStars(progress), needed)}/${needed}）`;
-}
-
 export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps) {
   useEscape(onClose);
+  const { pack } = useSkin();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const unlocked = collectedGeese(progress);
   const unlockedSet = new Set(unlocked);
-  const selected = selectedId ? GOOSE_BY_ID[selectedId] : null;
+  const selected = selectedId ? getCharacter(selectedId, pack) : null;
+  const collectionTitle = pack === 'panpan' ? '盼盼图鉴' : '大鹅图鉴';
 
   return (
-    <div className="overlay collection-overlay" role="dialog" aria-modal="true" aria-label="大鹅收集册">
+    <div
+      className="overlay collection-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${collectionTitle}收集册`}
+    >
       <div className="clipboard">
         <div className="clipboard-clip" aria-hidden="true">
           <span />
@@ -47,7 +40,7 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
         <div className="clipboard-paper">
           <div className="collection-stats">
             <span className="collection-stats-title">
-              已收集 <b>{unlocked.length}</b>/{GEESE.length}
+              已点亮 <b>{unlocked.length}</b>/{GEESE.length}
             </span>
             <div className="collection-progress" aria-hidden="true">
               <span style={{ width: `${(unlocked.length / GEESE.length) * 100}%` }} />
@@ -56,8 +49,10 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
 
           <div className="stamp-grid">
             {GEESE.map((goose) => {
+              const character = getCharacter(goose.id, pack);
               const isUnlocked = unlockedSet.has(goose.id);
               const isSelected = selectedId === goose.id;
+              const hint = characterUnlockHint(goose.id, pack, progress);
               return (
                 <button
                   key={goose.id}
@@ -65,14 +60,15 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
                   className={`stamp-card ${isUnlocked ? 'is-unlocked' : 'is-locked'} ${
                     isSelected ? 'is-selected' : ''
                   }`}
-                  style={{ ['--goose-accent' as string]: goose.accent }}
+                  style={{
+                    ['--goose-accent' as string]: character.accent,
+                    ['--goose-accent2' as string]: character.accent2,
+                  }}
                   onClick={() => isUnlocked && setSelectedId(goose.id)}
                   aria-label={
-                    isUnlocked
-                      ? `${goose.name}，${goose.tagline}`
-                      : `未解锁：${unlockHint(goose, progress)}`
+                    isUnlocked ? `${character.name}，${character.tagline}` : `未解锁：${hint}`
                   }
-                  title={isUnlocked ? goose.tagline : unlockHint(goose, progress)}
+                  title={isUnlocked ? character.tagline : hint}
                   data-goose={goose.id}
                 >
                   <span className="stamp-inner">
@@ -85,8 +81,8 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
                         </span>
                       )}
                     </span>
-                    <strong>{isUnlocked ? goose.name : '？？？'}</strong>
-                    <small>{isUnlocked ? goose.rarity : unlockHint(goose, progress)}</small>
+                    <strong>{isUnlocked ? character.name : '？？？'}</strong>
+                    <small>{isUnlocked ? character.rarity : hint}</small>
                   </span>
                 </button>
               );
@@ -102,6 +98,10 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
                   {selected.tagline}
                 </p>
               </>
+            ) : pack === 'panpan' ? (
+              <p>
+                通关限定关卡点亮场景造型，攒星星还能解锁星耀款。集齐全部 {GEESE.length} 款盼盼造型，点亮整套换肤衣橱！
+              </p>
             ) : (
               <p>
                 通关限定关卡收集场景大鹅，攒星星还能解锁隐藏款。集齐全部 {GEESE.length} 只，成为真正的鹅王！
@@ -109,6 +109,7 @@ export function CollectionOverlay({ progress, onClose }: CollectionOverlayProps)
             )}
           </div>
         </div>
+
       </div>
     </div>
   );

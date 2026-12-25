@@ -1,9 +1,9 @@
 {
-  "name": "zhuadae-h5",
+  "name": "zhua-panpan-h5",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "抓大鹅 H5 — 原创 3D 风格堆叠三消休闲游戏",
+  "description": "抓盼盼 H5 — 支持盼盼限定换肤的 3D 风格堆叠三消休闲游戏",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc --noEmit && vite build && node scripts/inject-precache.mjs",
@@ -19,6 +19,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",

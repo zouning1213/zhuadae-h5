@@ -86,6 +86,12 @@ async function captureMobile() {
   await page.locator('.sheet-close').click();
   await page.waitForTimeout(250);
 
+  await page.locator('.round-icon-skin').click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT, 'm06b-skins.png') });
+  await page.locator('.skin-panel .sheet-close').click();
+  await page.waitForTimeout(300);
+
   await page.locator('.btn-play').click();
   await page.waitForTimeout(600);
   await page.screenshot({ path: path.join(OUT, 'm07-tutorial.png') });
@@ -124,6 +130,11 @@ async function captureDesktop() {
   await page.goto(BASE);
   await settle(page);
   await page.screenshot({ path: path.join(OUT, 'd01-home.png') });
+  await page.locator('.round-icon-skin').click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(OUT, 'd01b-skins.png') });
+  await page.locator('.skin-panel .sheet-close').click();
+  await page.waitForTimeout(300);
   await page.locator('.btn-play').click();
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(OUT, 'd02-tutorial.png') });

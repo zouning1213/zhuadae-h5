@@ -8,15 +8,20 @@ import { LevelSelect } from './components/LevelSelect';
 import { Logo } from './components/Logo';
 import { RankingOverlay } from './components/RankingOverlay';
 import { SettingsOverlay } from './components/SettingsOverlay';
+import { SkinOverlay } from './components/SkinOverlay';
 import { itemSrc } from './game/items';
 import { LEVELS, LEVEL_BY_ID } from './game/levels';
 import {
+  activeSkinFor,
   applyWin,
+  isGooseUnlocked,
   nextRecommendedLevel,
   normalizeProgress,
   type Progress,
 } from './game/progress';
+import type { SkinPack } from './game/skins';
 import type { WinResult } from './game/types';
+import { SkinContext } from './hooks/useSkin';
 import { audio } from './lib/audio';
 import { loadProgress, saveProgress } from './lib/storage';
 
@@ -25,7 +30,7 @@ type Screen =
   | { name: 'levels' }
   | { name: 'game'; levelId: string; attempt: number };
 
-type Overlay = 'collection' | 'ranking' | 'settings' | 'help' | null;
+type Overlay = 'collection' | 'ranking' | 'settings' | 'help' | 'skins' | null;
 
 type SettingsPatch = Partial<
   Pick<Progress, 'sound' | 'music' | 'haptics' | 'reduceMotion' | 'province'>
@@ -143,6 +148,25 @@ export default function App() {
     if (enabled) audio.unlock();
   }, [commitProgress]);
 
+  const handleSelectPack = useCallback(
+    (pack: SkinPack) => {
+      commitProgress((current) =>
+        current.skinPack === pack ? current : { ...current, skinPack: pack },
+      );
+    },
+    [commitProgress],
+  );
+
+  const handleSelectActiveSkin = useCallback(
+    (skinId: string) => {
+      if (!isGooseUnlocked(progressRef.current, skinId)) return;
+      commitProgress((current) =>
+        current.activeSkinId === skinId ? current : { ...current, activeSkinId: skinId },
+      );
+    },
+    [commitProgress],
+  );
+
   const handleReset = useCallback(() => {
     const current = progressRef.current;
     const fresh = normalizeProgress(null);
@@ -164,21 +188,23 @@ export default function App() {
 
   const gameLevel =
     screen.name === 'game' ? (LEVEL_BY_ID[screen.levelId] ?? LEVELS[0]) : null;
+  const activeLookId = activeSkinFor(progress);
 
   return (
-    <div className="app-stage">
+    <SkinContext.Provider value={{ pack: progress.skinPack, activeSkinId: activeLookId }}>
+      <div className="app-stage">
       <aside className="desk-panel desk-left" aria-hidden="true">
         <div className="desk-logo-wrap">
           <Logo compact className="desk-logo" />
         </div>
-        <p className="desk-eyebrow">3D 堆叠三消 · H5 欢乐版</p>
+        <p className="desk-eyebrow">3D 堆叠三消 · 盼盼换肤 H5</p>
         <h1 className="desk-headline">
           三个一样的，
           <br />
           <span>通通消掉！</span>
         </h1>
         <p className="desk-lead">
-          点物品进卡槽，凑齐三个自动消除。清空整盘，把限定大鹅抱回鹅村。
+          点物品进卡槽，凑齐三个自动消除。清空整盘，点亮十二款盼盼限定造型。
         </p>
         <ul className="desk-features">
           <li>
@@ -198,8 +224,8 @@ export default function App() {
           <li>
             <span className="desk-feature-num">03</span>
             <div>
-              <b>六大主题，十二只大鹅</b>
-              <small>从田园果盘到夜市大排档，通关收集限定款与隐藏款。</small>
+              <b>十二款盼盼造型，随心换肤</b>
+              <small>六款场景限定、五款星星成就与初始看板，一键切换看板与经典大鹅皮肤。</small>
             </div>
           </li>
         </ul>
@@ -224,6 +250,7 @@ export default function App() {
             onOpenRanking={() => setOverlay('ranking')}
             onOpenHelp={() => setOverlay('help')}
             onOpenSettings={() => setOverlay('settings')}
+            onOpenSkins={() => setOverlay('skins')}
             onToggleSound={handleToggleSound}
           />
         )}
@@ -263,9 +290,18 @@ export default function App() {
             onUpdate={handleUpdateSettings}
             onReset={handleReset}
             onOpenHelp={() => setOverlay('help')}
+            onOpenSkins={() => setOverlay('skins')}
           />
         )}
         {overlay === 'help' && <HelpOverlay onClose={() => setOverlay(null)} />}
+        {overlay === 'skins' && (
+          <SkinOverlay
+            progress={progress}
+            onClose={() => setOverlay(null)}
+            onSelectPack={handleSelectPack}
+            onSelectActive={handleSelectActiveSkin}
+          />
+        )}
       </main>
 
       <aside className="desk-panel desk-right" aria-hidden="true">
@@ -277,11 +313,11 @@ export default function App() {
           <img className="desk-item desk-item-grape" src={itemSrc('grapes')} alt="" />
           <img className="desk-item desk-item-peach" src={itemSrc('peach')} alt="" />
           <span className="desk-goose">
-            <GoosePortrait gooseId="guoguo" />
+            <GoosePortrait gooseId={activeLookId} />
           </span>
         </div>
         <div className="desk-tip-card">
-          <span className="desk-tip-tag">抓鹅小贴士</span>
+          <span className="desk-tip-tag">抓盼盼小贴士</span>
           <h2>拿不准？先长按看看</h2>
           <p>
             按住任意物品约半秒，它会放大并浮到最上层，看清轮廓再松手。被压住的物品要先拿走上面的才会变亮。
@@ -292,6 +328,7 @@ export default function App() {
           </div>
         </div>
       </aside>
-    </div>
+      </div>
+    </SkinContext.Provider>
   );
 }

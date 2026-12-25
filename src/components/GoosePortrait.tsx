@@ -1,5 +1,8 @@
 import { assetUrl } from '../game/items';
 import { GOOSE_BY_ID, type AccessoryKind } from '../game/geese';
+import { getCharacter } from '../game/skins';
+import { useSkin } from '../hooks/useSkin';
+import { PanpanPortrait } from './PanpanPortrait';
 
 interface GoosePortraitProps {
   gooseId: string;
@@ -204,12 +207,26 @@ function Accessory({ kind }: { kind: AccessoryKind }) {
 }
 
 export function GoosePortrait({ gooseId, className = '', locked = false, alt }: GoosePortraitProps) {
-  const goose = GOOSE_BY_ID[gooseId] ?? GOOSE_BY_ID.snow;
+  const { pack } = useSkin();
+  const character = getCharacter(gooseId, pack);
+  if (pack === 'panpan') {
+    return (
+      <PanpanPortrait
+        character={character}
+        className={className}
+        locked={locked}
+        alt={alt}
+      />
+    );
+  }
+  const goose = GOOSE_BY_ID[character.id] ?? GOOSE_BY_ID.snow;
   const src = assetUrl(`assets/geese/${goose.id}.png`);
   return (
     <span
       className={`goose-portrait ${locked ? 'is-locked' : ''} ${className}`}
       style={{ ['--goose-accent' as string]: goose.accent }}
+      data-pack="classic"
+      data-skin={goose.id}
       role={locked ? undefined : 'img'}
       aria-label={locked ? undefined : (alt ?? goose.name)}
       aria-hidden={locked ? true : undefined}

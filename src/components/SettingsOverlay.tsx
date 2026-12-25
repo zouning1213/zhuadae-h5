@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Home,
   Music2,
+  Palette,
   RotateCcw,
   Smartphone,
   Volume2,
@@ -12,7 +13,9 @@ import {
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { PROVINCES, type Progress } from '../game/progress';
+import { characterNoun } from '../game/skins';
 import { useEscape } from '../hooks/useEscape';
+import { useSkin } from '../hooks/useSkin';
 
 type SettingsPatch = Partial<
   Pick<Progress, 'sound' | 'music' | 'haptics' | 'reduceMotion' | 'province'>
@@ -24,6 +27,7 @@ interface SettingsOverlayProps {
   onUpdate: (patch: SettingsPatch) => void;
   onReset: () => void;
   onOpenHelp: () => void;
+  onOpenSkins: () => void;
 }
 
 interface ToggleRowProps {
@@ -63,9 +67,12 @@ export function SettingsOverlay({
   onUpdate,
   onReset,
   onOpenHelp,
+  onOpenSkins,
 }: SettingsOverlayProps) {
   useEscape(onClose);
   const [confirmReset, setConfirmReset] = useState(false);
+  const { pack } = useSkin();
+  const noun = characterNoun(pack);
 
   return (
     <div className="overlay sheet-overlay" role="dialog" aria-modal="true" aria-label="设置">
@@ -95,7 +102,7 @@ export function SettingsOverlay({
               icon={<Music2 size={19} />}
               iconClass="setting-icon-pink"
               title="背景音乐"
-              description="轻快悠扬的鹅村小调"
+              description="轻快悠扬的盼盼小调"
               checked={progress.music}
               onChange={(next) => onUpdate({ music: next })}
             />
@@ -125,7 +132,7 @@ export function SettingsOverlay({
               </span>
               <span className="setting-copy">
                 <strong>为家乡加油</strong>
-                <small>每次通关都会为这里贡献 1 只鹅</small>
+                <small>每次通关都会为这里贡献 1 只{noun}</small>
               </span>
               <select
                 value={progress.province}
@@ -143,6 +150,16 @@ export function SettingsOverlay({
 
           <section className="settings-group">
             <h3>帮助与数据</h3>
+            <button type="button" className="setting-link-row" onClick={onOpenSkins}>
+              <span className="setting-icon setting-icon-pink">
+                <Palette size={19} />
+              </span>
+              <span className="setting-copy">
+                <strong>换肤衣橱</strong>
+                <small>切换盼盼限定 / 经典大鹅皮肤包，更换看板造型</small>
+              </span>
+              <ChevronRight size={18} />
+            </button>
             <button type="button" className="setting-link-row" onClick={onOpenHelp}>
               <span className="setting-icon setting-icon-purple">
                 <BookOpen size={19} />
@@ -165,7 +182,7 @@ export function SettingsOverlay({
                 </span>
                 <span className="setting-copy">
                   <strong>重置游戏进度</strong>
-                  <small>清空关卡星星、收集图鉴与抓鹅记录</small>
+                  <small>清空关卡星星、收集图鉴与抓{noun}记录</small>
                 </span>
                 <ChevronRight size={18} />
               </button>
@@ -173,7 +190,7 @@ export function SettingsOverlay({
               <div className="reset-confirm" role="alert">
                 <p>
                   确定要清空全部进度吗？
-                  <small>关卡记录和已收集的大鹅都会被重置，且无法恢复。</small>
+                  <small>关卡记录和已收集的{noun}造型都会被重置，且无法恢复。</small>
                 </p>
                 <div className="reset-actions">
                   <button type="button" className="btn-soft" onClick={() => setConfirmReset(false)}>
@@ -196,10 +213,10 @@ export function SettingsOverlay({
 
           <footer className="settings-foot">
             <p>
-              <b>抓大鹅 H5</b> · 欢乐消除版 v1.0
+              <b>抓盼盼 H5</b> · 欢乐消除版 v1.1
             </p>
             <p>
-              3D 食材与大白鹅素材基于 Microsoft Fluent Emoji（MIT）原创改编，其余界面、玩法与音效均为本 H5 本地实现。
+              盼盼限定造型基于用户提供的照片经裁切、校色与贴纸化二创；经典大鹅与食材素材基于 Microsoft Fluent Emoji（MIT）改编，其余界面、玩法与音效均为本 H5 本地实现。
             </p>
           </footer>
         </div>

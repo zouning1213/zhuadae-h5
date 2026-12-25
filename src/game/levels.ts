@@ -88,7 +88,7 @@ export const SCENES: SceneConfig[] = [
     index: 3,
     name: '下午茶篇',
     chapter: '第 3 章',
-    tagline: '甜甜的午后，鹅也要加餐',
+    tagline: '甜甜的午后，给心情加点糖',
     rewardGoose: 'chacha',
     accent: '#f06b9f',
     accentDeep: '#bb306e',

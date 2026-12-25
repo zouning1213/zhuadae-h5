@@ -553,16 +553,16 @@ ul {
 }
 
 .logo-char-a {
-  transform: rotate(-6deg) translateY(0.035em);
+  transform: rotate(-5deg) translateY(0.035em);
 }
 
 .logo-char-b {
   z-index: 2;
-  transform: rotate(2.4deg) translateY(-0.035em) scale(1.055);
+  transform: rotate(1.5deg) translateY(-0.03em) scale(1.03);
 }
 
 .logo-char-c {
-  transform: rotate(-3deg) translateY(0.05em);
+  transform: rotate(3.6deg) translateY(0.045em);
 }
 
 .logo-layer {

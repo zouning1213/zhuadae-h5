@@ -49,6 +49,30 @@ for (const vp of viewports) {
     };
   });
   await page.screenshot({ path: path.join(OUT, `responsive-home-${vp.name}.png`) });
+  await page.locator('.round-icon-skin').click();
+  await page.waitForTimeout(400);
+  const skin = await page.evaluate(() => {
+    const r = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), bottom: Math.round(b.bottom), right: Math.round(b.right) };
+    };
+    const body = document.querySelector('.skin-body');
+    const panel = document.querySelector('.skin-panel');
+    return {
+      panel: r('.skin-panel'),
+      packs: r('.skin-packs'),
+      showcase: r('.skin-showcase'),
+      grid: r('.skin-grid'),
+      note: r('.skin-note'),
+      bodyScroll: body ? [body.scrollHeight, body.clientHeight, body.scrollWidth, body.clientWidth] : null,
+      panelOverflowX: panel ? panel.scrollWidth > panel.clientWidth + 1 : null,
+    };
+  });
+  await page.screenshot({ path: path.join(OUT, `responsive-skins-${vp.name}.png`) });
+  await page.locator('.skin-panel .sheet-close').click();
+  await page.waitForTimeout(300);
   await page.locator('.btn-play').click();
   await page.waitForTimeout(350);
   if (await page.locator('.help-cta').count()) {
@@ -73,7 +97,7 @@ for (const vp of viewports) {
     };
   });
   await page.screenshot({ path: path.join(OUT, `responsive-game-${vp.name}.png`) });
-  console.log(vp.name, JSON.stringify({ home, game, errors }));
+  console.log(vp.name, JSON.stringify({ home, skin, game, errors }));
   await context.close();
 }
 await browser.close();

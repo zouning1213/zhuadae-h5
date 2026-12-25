@@ -28,7 +28,6 @@ import {
   itemArtScale,
 } from '../game/board';
 import { createGameState, gameReducer, isLive } from '../game/engine';
-import { GOOSE_BY_ID } from '../game/geese';
 import { itemName, itemSrc } from '../game/items';
 import {
   getNextLevelId,
@@ -37,6 +36,7 @@ import {
   type LevelConfig,
 } from '../game/levels';
 import { isGooseUnlocked, type Progress } from '../game/progress';
+import { characterNoun, getCharacter } from '../game/skins';
 import type {
   BoardItem,
   GameEvent,
@@ -44,6 +44,7 @@ import type {
   PropName,
   WinResult,
 } from '../game/types';
+import { useSkin } from '../hooks/useSkin';
 import { audio } from '../lib/audio';
 import { formatTime } from '../lib/format';
 import { HelpOverlay } from './HelpOverlay';
@@ -87,6 +88,8 @@ export function GameScreen({
   onOpenSettings,
 }: GameScreenProps) {
   const scene = sceneOfLevel(level);
+  const { pack } = useSkin();
+  const noun = characterNoun(pack);
   const [initialTutorial] = useState(() => level.id === '1-1' && !progress.tutorialSeen);
   const [tutorialOpen, setTutorialOpen] = useState(initialTutorial);
   const [state, dispatch] = useReducer(
@@ -153,7 +156,7 @@ export function GameScreen({
   const nextLevelId = getNextLevelId(level.id);
   const nextLevel = nextLevelId ? LEVEL_BY_ID[nextLevelId] : null;
   const rewardUnlocked = isGooseUnlocked(progress, scene.rewardGoose);
-  const rewardGooseName = GOOSE_BY_ID[scene.rewardGoose]?.name ?? '限定大鹅';
+  const rewardName = getCharacter(scene.rewardGoose, pack).name;
   const peekItem = peekUid ? itemMap.get(peekUid) : null;
   const timerUrgent = state.timeLeft <= 15 && state.status === 'playing';
   const trayTight = state.tray.length >= 6;
@@ -468,7 +471,7 @@ export function GameScreen({
       case 'revive':
         audio.play('revive');
         haptic(22);
-        showToast('复活成功！继续抓鹅吧');
+        showToast(`复活成功！继续抓${noun}吧`);
         break;
       case 'win':
         audio.play('win');
@@ -874,8 +877,8 @@ export function GameScreen({
           <span className="progress-percent">{progressPct}%</span>
           <span
             className={`progress-reward ${rewardUnlocked ? 'is-unlocked' : ''}`}
-            title={`通关奖励：${rewardGooseName}`}
-            aria-label={`通关奖励 ${rewardGooseName}`}
+            title={`通关奖励：${rewardName}`}
+            aria-label={`通关奖励 ${rewardName}`}
           >
             <GoosePortrait gooseId={scene.rewardGoose} locked={!rewardUnlocked} />
           </span>
