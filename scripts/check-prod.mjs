@@ -73,6 +73,15 @@ try {
   });
   console.log('PANPAN_PRECACHED', panpanCached.length, '/12');
   if (panpanCached.length !== 12) throw new Error('Panpan WebP portraits were not all precached');
+  const tilesCached = await page.evaluate(async () => {
+    const names = await caches.keys();
+    const cache = names.length ? await caches.open(names[0]) : null;
+    const keys = cache ? (await cache.keys()).map((request) => request.url) : [];
+    const fruits = ['red_apple', 'banana', 'strawberry', 'tangerine', 'grapes', 'peach', 'watermelon', 'pineapple', 'mango', 'lemon', 'kiwi_fruit', 'cherries'];
+    return fruits.filter((type) => keys.some((url) => url.endsWith(`/assets/tiles/${type}.webp`)));
+  });
+  console.log('TILE_PRECACHED', tilesCached.length, '/12');
+  if (tilesCached.length !== 12) throw new Error('Orchard photo tile faces were not all precached');
   await page.screenshot({ path: path.join(OUT, 'prod-home.png') });
 
   // Manifest sanity from the browser.

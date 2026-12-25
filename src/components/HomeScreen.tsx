@@ -13,7 +13,6 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { itemSrc } from '../game/items';
 import { LEVELS, sceneOfLevel } from '../game/levels';
 import {
   activeSkinFor,
@@ -26,6 +25,7 @@ import {
   type Progress,
 } from '../game/progress';
 import { characterNoun, getCharacter } from '../game/skins';
+import { tileFaceSrc } from '../game/tiles';
 import { useSkin } from '../hooks/useSkin';
 import { GoosePortrait } from './GoosePortrait';
 import { HomeScenery } from './HomeScenery';
@@ -57,7 +57,7 @@ const HERO_ITEMS: HeroItem[] = [
   { type: 'cherries', left: '77%', top: '6%', width: '22%', rot: '18deg', z: 2 },
   { type: 'peach', left: '34%', top: '2%', width: '28%', rot: '6deg', z: 3 },
   { type: 'red_apple', left: '5%', top: '30%', width: '28%', rot: '-14deg', z: 4 },
-  { type: 'doughnut', left: '63%', top: '24%', width: '27%', rot: '16deg', z: 4 },
+  { type: 'lemon', left: '63%', top: '24%', width: '27%', rot: '16deg', z: 4 },
   { type: 'pineapple', left: '27%', top: '27%', width: '33%', rot: '-13deg', z: 5 },
   { type: 'tangerine', left: '48%', top: '28%', width: '27%', rot: '8deg', z: 6 },
   { type: 'strawberry', left: '68%', top: '44%', width: '26%', rot: '15deg', z: 7 },
@@ -148,10 +148,10 @@ export function HomeScreen({
         <section className="home-stage">
           <div className="hero-sun-disc" aria-hidden="true" />
           <span className="hero-float hero-float-a" aria-hidden="true">
-            <img src={itemSrc('strawberry')} alt="" draggable={false} />
+            <img src={tileFaceSrc('strawberry', pack, 'orchard')} alt="" draggable={false} />
           </span>
           <span className="hero-float hero-float-b" aria-hidden="true">
-            <img src={itemSrc('doughnut')} alt="" draggable={false} />
+            <img src={tileFaceSrc('kiwi_fruit', pack, 'orchard')} alt="" draggable={false} />
           </span>
 
           <div
@@ -184,7 +184,7 @@ export function HomeScreen({
                 {HERO_ITEMS.map((item) => (
                   <img
                     key={item.type}
-                    src={itemSrc(item.type)}
+                    src={tileFaceSrc(item.type, pack, 'orchard')}
                     alt=""
                     draggable={false}
                     style={{

@@ -35,7 +35,9 @@ export function HelpOverlay({ onClose, tutorial = false }: HelpOverlayProps) {
       icon: <Sparkles size={21} />,
       tone: 'pink',
       title: '三个相同，自动消除',
-      text: '卡槽里凑齐 3 个一模一样的物品就会立刻消除，相同的会自动挨在一起。',
+      text: isPanpan
+        ? '卡槽里凑齐 3 个一模一样的物品就会立刻消除，相同的会自动挨在一起。果园篇的 12 种水果已换成盼盼照片牌，凑齐 3 张相同照片同样消除。'
+        : '卡槽里凑齐 3 个一模一样的物品就会立刻消除，相同的会自动挨在一起。',
     },
     {
       icon: <Trophy size={21} />,

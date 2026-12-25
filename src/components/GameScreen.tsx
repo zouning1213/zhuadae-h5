@@ -25,10 +25,9 @@ import {
   calculateStars,
   computeBlocked,
   findItemAt,
-  itemArtScale,
 } from '../game/board';
 import { createGameState, gameReducer, isLive } from '../game/engine';
-import { itemName, itemSrc } from '../game/items';
+import { itemSrc } from '../game/items';
 import {
   getNextLevelId,
   LEVEL_BY_ID,
@@ -37,6 +36,7 @@ import {
 } from '../game/levels';
 import { isGooseUnlocked, type Progress } from '../game/progress';
 import { characterNoun, getCharacter } from '../game/skins';
+import { tileFaceName, tileFaceScale, tileFaceSrc } from '../game/tiles';
 import type {
   BoardItem,
   GameEvent,
@@ -90,6 +90,9 @@ export function GameScreen({
   const scene = sceneOfLevel(level);
   const { pack } = useSkin();
   const noun = characterNoun(pack);
+  const tileSrc = (type: string) => tileFaceSrc(type, pack, scene.id);
+  const tileName = (type: string) => tileFaceName(type, pack, scene.id);
+  const tileScale = (type: string) => tileFaceScale(type, pack, scene.id);
   const [initialTutorial] = useState(() => level.id === '1-1' && !progress.tutorialSeen);
   const [tutorialOpen, setTutorialOpen] = useState(initialTutorial);
   const [state, dispatch] = useReducer(
@@ -341,7 +344,7 @@ export function GameScreen({
       const ghost = document.createElement('div');
       ghost.className = 'fx-ghost';
       const img = document.createElement('img');
-      img.src = itemSrc(event.itemType);
+      img.src = tileSrc(event.itemType);
       img.alt = '';
       ghost.appendChild(img);
       const centerX = rect.left - layerRect.left + rect.width / 2;
@@ -525,7 +528,7 @@ export function GameScreen({
     clone.style.width = `${size}px`;
     clone.style.height = `${size}px`;
     const img = document.createElement('img');
-    img.src = itemSrc(type);
+    img.src = tileSrc(type);
     img.alt = '';
     img.style.transform = `rotate(${rot}deg)`;
     clone.appendChild(img);
@@ -740,7 +743,7 @@ export function GameScreen({
     setHintUids(choice.uids);
     audio.play('star');
     haptic(10);
-    showToast(`点亮了 ${choice.needed} 个「${itemName(choice.type)}」，点它们就能消除！`);
+    showToast(`点亮了 ${choice.needed} 个「${tileName(choice.type)}」，点它们就能消除！`);
     hintTimerRef.current = window.setTimeout(() => {
       setHintUids([]);
       hintTimerRef.current = null;
@@ -937,14 +940,14 @@ export function GameScreen({
                       width: `${item.size / 10}%`,
                       zIndex: isPeek ? 100000 : isHint ? 99990 : Math.round(item.z),
                       ['--rot' as string]: `${item.rot}deg`,
-                      ['--art-scale' as string]: itemArtScale(item.type),
+                      ['--art-scale' as string]: tileScale(item.type),
                     }}
                     data-testid="board-item"
                     data-uid={item.uid}
                     data-type={item.type}
                     data-blocked={isBlocked ? 'true' : 'false'}
                     data-z={item.z}
-                    aria-label={`${itemName(item.type)}${isBlocked ? '，被压住了' : ''}`}
+                    aria-label={`${tileName(item.type)}${isBlocked ? '，被压住了' : ''}`}
                     aria-disabled={isBlocked}
                     tabIndex={isBlocked || !gameInteractive ? -1 : 0}
                     onClick={(event) => event.stopPropagation()}
@@ -956,7 +959,7 @@ export function GameScreen({
                     }}
                   >
                     <img
-                      src={itemSrc(item.type)}
+                      src={tileSrc(item.type)}
                       alt=""
                       draggable={false}
                       onDragStart={(event) => event.preventDefault()}
@@ -971,7 +974,7 @@ export function GameScreen({
           {peekItem && (
             <div className="peek-tag" role="status">
               <Lightbulb size={13} fill="currentColor" />
-              透视中 · {itemName(peekItem.type)}
+              透视中 · {tileName(peekItem.type)}
             </div>
           )}
         </div>
@@ -1005,16 +1008,16 @@ export function GameScreen({
                   type="button"
                   className="holding-item"
                   onClick={() => handleReturnHeld(uid)}
-                  aria-label={`把${itemName(held.type)}放回卡槽`}
+                  aria-label={`把${tileName(held.type)}放回卡槽`}
                   data-testid="holding-item"
                   data-uid={uid}
                   data-type={held.type}
                 >
                   <img
-                    src={itemSrc(held.type)}
+                    src={tileSrc(held.type)}
                     alt=""
                     draggable={false}
-                    style={{ transform: `scale(${itemArtScale(held.type)})` }}
+                    style={{ transform: `scale(${tileScale(held.type)})` }}
                   />
                 </button>
               );
@@ -1103,10 +1106,10 @@ export function GameScreen({
                       data-uid={item.uid}
                     >
                       <img
-                        src={itemSrc(item.type)}
-                        alt={itemName(item.type)}
+                        src={tileSrc(item.type)}
+                        alt={tileName(item.type)}
                         draggable={false}
-                        style={{ transform: `scale(${itemArtScale(item.type)})` }}
+                        style={{ transform: `scale(${tileScale(item.type)})` }}
                       />
                     </div>
                   )}
