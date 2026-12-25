@@ -458,9 +458,20 @@
   border-radius: 50%;
   background: transparent;
   outline: none;
-  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--s, 1));
+  transform: translate(-50%, -50%) scale(var(--s, 1));
   transform-origin: 50% 50%;
   transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.18s ease, opacity 0.18s ease;
+  will-change: transform;
+}
+
+.board-item-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 50%;
+  transition: transform 0.18s ease;
   will-change: transform;
 }
 
@@ -474,6 +485,41 @@
   transform-origin: 50% 54%;
   filter: drop-shadow(0 6px 5px rgba(66, 36, 10, 0.28));
   transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.board-item-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  z-index: 3;
+  max-width: 118%;
+  padding: 2px 6px 2.5px;
+  overflow: hidden;
+  color: #4c220c;
+  background: linear-gradient(180deg, #fffdf4 0%, #ffeab8 100%);
+  border: 1.5px solid #fffdf5;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(111, 63, 24, 0.5), 0 4px 8px rgba(48, 25, 8, 0.25);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-size: clamp(8px, 2.25vw, 9.8px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.board-item.is-blocked .board-item-tag {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.board-item.is-hint .board-item-tag {
+  color: #5b2c00;
+  background: linear-gradient(180deg, #fffde9 0%, #ffe278 100%);
+  box-shadow: 0 0 0 2px rgba(255, 238, 107, 0.65), 0 3px 8px rgba(84, 46, 9, 0.28);
 }
 
 .board-item.is-blocked img {
@@ -846,7 +892,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1.16;
   border-radius: 10px;
   background: linear-gradient(180deg, #e7dfd2 0%, #f7f2e9 100%);
   box-shadow: inset 0 2px 4px rgba(85, 60, 35, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
@@ -873,20 +919,47 @@
 .tray-item {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 112%;
-  height: 112%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 2px 1px 2px;
   pointer-events: none;
   animation: trayPop 0.24s cubic-bezier(0.2, 1.25, 0.4, 1) both;
 }
 
 .tray-item img {
   display: block;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 3px 2px rgba(72, 39, 13, 0.24));
+}
+
+.tray-tag {
+  flex: none;
+  display: block;
+  max-width: 100%;
+  margin-top: -1px;
+  padding: 1px 4px 1.5px;
+  overflow: hidden;
+  color: #4b2410;
+  background: linear-gradient(180deg, #fffdf5, #ffe9b6);
+  border: 1px solid #fffdf7;
+  border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(117, 69, 27, 0.4);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-size: clamp(7px, 2.05vw, 8.6px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 /* ───────────────────────── In-game FX, flying items, toast ───────────────────────── */

@@ -28,7 +28,7 @@ import {
   itemArtScale,
 } from '../game/board';
 import { createGameState, gameReducer, isLive } from '../game/engine';
-import { itemName, itemSrc } from '../game/items';
+import { itemName, itemShortName, itemSrc } from '../game/items';
 import {
   getNextLevelId,
   LEVEL_BY_ID,
@@ -955,12 +955,17 @@ export function GameScreen({
                       }
                     }}
                   >
-                    <img
-                      src={itemSrc(item.type)}
-                      alt=""
-                      draggable={false}
-                      onDragStart={(event) => event.preventDefault()}
-                    />
+                    <span className="board-item-art">
+                      <img
+                        src={itemSrc(item.type)}
+                        alt=""
+                        draggable={false}
+                        onDragStart={(event) => event.preventDefault()}
+                      />
+                    </span>
+                    <span className="board-item-tag" aria-hidden="true">
+                      {itemShortName(item.type)}
+                    </span>
                   </button>
                 );
               })}
@@ -1108,6 +1113,9 @@ export function GameScreen({
                         draggable={false}
                         style={{ transform: `scale(${itemArtScale(item.type)})` }}
                       />
+                      <span className="tray-tag" aria-hidden="true">
+                        {itemShortName(item.type)}
+                      </span>
                     </div>
                   )}
                 </div>

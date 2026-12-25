@@ -25,7 +25,9 @@ const fullSeed = {
 
 // Read dish names from the real item catalogue so this test cannot drift from the app.
 const itemsSource = fs.readFileSync(path.resolve('src/game/items.ts'), 'utf8');
-const DISH_NAMES = Object.fromEntries([...itemsSource.matchAll(/^\s+([a-z_]+): \{ id: '\1', name: '([^']+)', scale:/gm)].map((m) => [m[1], m[2]]));
+const ITEM_ROWS = [...itemsSource.matchAll(/^\s+([a-z_]+): \{ id: '\1', name: '([^']+)', short: '([^']+)', scale:/gm)];
+const DISH_NAMES = Object.fromEntries(ITEM_ROWS.map((m) => [m[1], m[2]]));
+const SHORT_NAMES = Object.fromEntries(ITEM_ROWS.map((m) => [m[1], m[3]]));
 const OLD_FRUIT = ['红苹果', '香蕉', '草莓', '砂糖橘', '葡萄', '水蜜桃', '西瓜', '菠萝', '芒果', '柠檬', '猕猴桃', '樱桃', '胡萝卜', '西兰花'];
 if (Object.keys(DISH_NAMES).length !== 68) throw new Error(`Could not read 68 dish names from items.ts (got ${Object.keys(DISH_NAMES).length})`);
 
@@ -82,11 +84,24 @@ async function readBoard(page) {
       return {
         uid: el.dataset.uid,
         type: el.dataset.type,
+        blocked: el.dataset.blocked === 'true',
         src: img?.getAttribute('src') ?? '',
         loaded: Boolean(img?.complete && img.naturalWidth > 0),
         label: el.getAttribute('aria-label') ?? '',
+        tag: el.querySelector('.board-item-tag')?.textContent?.trim() ?? '',
+        tagVisible: (() => {
+          const tag = el.querySelector('.board-item-tag');
+          if (!tag) return false;
+          const style = getComputedStyle(tag);
+          return style.visibility !== 'hidden' && Number.parseFloat(style.opacity || '1') > 0.5;
+        })(),
       };
     }),
+    trayTags: [...document.querySelectorAll('.tray-item')].map((el) => ({
+      type: el.dataset.type,
+      tag: el.querySelector('.tray-tag')?.textContent?.trim() ?? '',
+      imgVisible: Boolean(el.querySelector('img')?.complete && el.querySelector('img').naturalWidth > 0),
+    })),
     toast: document.querySelector('.game-toast')?.textContent?.trim() ?? null,
   }));
 }
@@ -115,12 +130,16 @@ try {
     types: types.length,
     allSvg: state.board.every((item) => item.src.includes('/assets/bbq/') && item.src.endsWith(`/assets/bbq/${item.type}.svg`)),
     loaded: state.board.every((item) => item.loaded),
+    allTagged: state.board.every((item) => item.tag === SHORT_NAMES[item.type] && item.tag.length >= 2 && item.tag.length <= 4),
+    visibleTagsOnlyOnTop: state.board.every((item) => item.tagVisible === !item.blocked),
     sampleLabel: state.board.find((item) => item.type === 'red_apple')?.label,
   }));
   if (state.level !== '1-1' || state.board.length !== 27 || types.length !== 9) throw new Error('1-1 did not have 27 tiles / 9 unique dishes');
   if (!state.board.every((item) => item.src.includes('/assets/bbq/') && item.src.endsWith(`/assets/bbq/${item.type}.svg`) && item.loaded)) throw new Error('1-1 board is not fully using original dish SVG art');
+  if (!state.board.every((item) => item.tagVisible === !item.blocked)) throw new Error('Dish labels should be shown only on selectable top tiles');
   for (const item of state.board) {
     if (!item.label.startsWith(DISH_NAMES[item.type])) throw new Error(`Aria label mismatch for ${item.type}: ${item.label}`);
+    if (item.tag !== SHORT_NAMES[item.type]) throw new Error(`Board tag mismatch for ${item.type}: ${item.tag}`);
   }
   await fresh.page.locator('[data-testid="prop-hint"]').click();
   await fresh.page.waitForTimeout(330);
@@ -137,9 +156,21 @@ try {
     await fresh.page.keyboard.press('Enter');
     await fresh.page.waitForTimeout(330);
     state = await readBoard(fresh.page);
-    const tray = await fresh.page.evaluate(() => [...document.querySelectorAll('.tray-item')].map((el) => el.querySelector('img')?.getAttribute('src') ?? ''));
-    console.log('TRAY_ART', JSON.stringify({ count: tray.length, allTheme: tray.every((src) => src.includes('/assets/bbq/') && src.endsWith('.svg')) }));
-    if (!tray.length || !tray.every((src) => src.includes('/assets/bbq/') && src.endsWith('.svg'))) throw new Error('Tray did not render themed dish art');
+    const tray = await fresh.page.evaluate(() => [...document.querySelectorAll('.tray-item')].map((el) => ({
+      type: el.dataset.type,
+      src: el.querySelector('img')?.getAttribute('src') ?? '',
+      tag: el.querySelector('.tray-tag')?.textContent?.trim() ?? '',
+      tagVisible: (() => {
+        const tag = el.querySelector('.tray-tag');
+        if (!tag) return false;
+        const box = tag.getBoundingClientRect();
+        return box.width > 8 && box.height > 7;
+      })(),
+      imgVisible: Boolean(el.querySelector('img')?.complete && el.querySelector('img').naturalWidth > 0),
+    })));
+    console.log('TRAY_ART', JSON.stringify({ count: tray.length, allTheme: tray.every((t) => t.src.includes('/assets/bbq/') && t.src.endsWith('.svg') && t.imgVisible), allTagged: tray.every((t) => t.tag === SHORT_NAMES[t.type] && t.tagVisible), tags: tray.map((t) => t.tag) }));
+    if (!tray.length || !tray.every((t) => t.src.includes('/assets/bbq/') && t.src.endsWith('.svg') && t.imgVisible)) throw new Error('Tray did not render themed dish art');
+    if (!tray.every((t) => t.tag === SHORT_NAMES[t.type] && t.tagVisible)) throw new Error('Tray dish labels are missing or not visible');
     await fresh.page.screenshot({ path: path.join(OUT, 'dishes-board-1-1-tray.png') });
   }
   await fresh.context.close();
@@ -154,7 +185,7 @@ try {
     const uniq = [...new Set(state.board.map((item) => item.type))];
     const ok = state.level === levelId && state.board.length === 36 && uniq.length === 12 &&
       state.board.every((item) => item.src.includes('/assets/bbq/') && item.src.endsWith(`/assets/bbq/${item.type}.svg`) && item.loaded &&
-        item.label.startsWith(DISH_NAMES[item.type]));
+        item.label.startsWith(DISH_NAMES[item.type]) && item.tag === SHORT_NAMES[item.type] && item.tagVisible === !item.blocked);
     console.log('THEME_BOARD', JSON.stringify({ level: levelId, items: state.board.length, unique: uniq.length, name: DISH_NAMES[uniq[0]], ok }));
     if (!ok) throw new Error(`Level ${levelId} board is not fully themed or has wrong labels`);
     if (levelId === '6-2') await full.page.screenshot({ path: path.join(OUT, 'dishes-board-6-2.png') });
@@ -164,6 +195,31 @@ try {
     console.log('THEME_HINT', JSON.stringify({ level: levelId, toast: state.toast }));
     if (!state.toast || !Object.values(DISH_NAMES).some((name) => state.toast.includes(name))) throw new Error(`Level ${levelId} hint toast missing dish name`);
   }
+  // Reproduce the "the tray all looks like the same prawn" complaint: collect five
+  // different big-prawn-family dishes into the tray and check every slot's label.
+  await full.page.goto(BASE, { waitUntil: 'networkidle' });
+  await full.page.waitForTimeout(300);
+  await openLevel(full.page, '1-2');
+  const preferred = ['lemon', 'peach', 'cherries', 'mango', 'pineapple', 'banana'];
+  const taken = [];
+  for (let step = 0; step < 8; step += 1) {
+    state = await readBoard(full.page);
+    const free = state.board.filter((item) => !item.blocked && !taken.includes(item.type));
+    if (free.length === 0) break;
+    const next = preferred.map((type) => free.find((item) => item.type === type)).find(Boolean) ?? free[0];
+    taken.push(next.type);
+    await full.page.locator(`.board-item[data-uid="${next.uid}"]`).focus();
+    await full.page.keyboard.press('Enter');
+    await full.page.waitForTimeout(380);
+    if (taken.length >= 5) break;
+  }
+  state = await readBoard(full.page);
+  const trayTags = state.trayTags.map((t) => t.tag);
+  console.log('LABELLED_TRAY', JSON.stringify({ picked: taken, tags: trayTags }));
+  if (state.trayTags.length !== 5 || new Set(trayTags).size !== 5) throw new Error(`Expected five distinct labelled dishes in tray, got ${JSON.stringify(trayTags)}`);
+  if (!state.trayTags.every((t) => t.imgVisible && t.tag === SHORT_NAMES[t.type])) throw new Error('Tray dish labels do not match the items');
+  await full.page.waitForTimeout(350);
+  await full.page.screenshot({ path: path.join(OUT, 'labels-tray-prawn.png') });
   // Level select previews should also show dish art for all six chapters.
   await full.page.goto(BASE, { waitUntil: 'networkidle' });
   await full.page.waitForTimeout(300);

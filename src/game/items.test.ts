@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ITEM_DEFS, itemName, itemSrc } from './items';
+import { ITEM_DEFS, itemName, itemShortName, itemSrc } from './items';
 
 const ART_DIR = join(process.cwd(), 'public', 'assets', 'bbq');
 
@@ -41,5 +41,23 @@ describe('original BBQ and braised-prawn dish artwork', () => {
     expect(ITEM_DEFS.strawberry.name).toBe('孜然羊肉串');
     expect(ITEM_DEFS.pizza.name).toBe('油焖大虾');
     expect(ITEM_DEFS.shrimp.name).toBe('虾滑');
+  });
+
+  it('gives every item a unique short tag of at most four characters', () => {
+    const entries = Object.entries(ITEM_DEFS);
+    expect(entries).toHaveLength(68);
+    const shorts = entries.map(([, def]) => def.short);
+    expect(new Set(shorts).size).toBe(68);
+    for (const [id, def] of entries) {
+      expect(def.short.length).toBeGreaterThanOrEqual(2);
+      expect(def.short.length).toBeLessThanOrEqual(4);
+      expect(itemShortName(id)).toBe(def.short);
+    }
+    expect(itemShortName('red_apple')).toBe('蜜汁翅');
+    expect(itemShortName('banana')).toBe('红焖虾');
+    expect(itemShortName('pizza')).toBe('油焖大虾');
+    expect(itemShortName('shrimp')).toBe('虾滑');
+    // Within any chapter's 12 dishes the labels are distinct as well.
+    expect(new Set(['蜜汁翅', '红焖虾', '羊肉串', '烤茄子', '五花肉串', '香辣虾', '奥尔良翅', '开背虾', '黄金虾球', '椒盐虾', '牛肉串', '十三香虾']).size).toBe(12);
   });
 });
