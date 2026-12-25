@@ -19,13 +19,14 @@
 
 更多截图见 [`docs/screenshots/`](docs/screenshots/)：`01-home.png`（首页）、`02-levels.png`（选关）、`04-ranking.png`（排行榜）、`05-game.png`（高清 3D 水果实机）、`06-desktop.png`（桌面端）、`07-win.png`（通关解锁）、`08-lose.png`（失败与复活）、`09-peek.png`（长按透视）、`10-night-market.png` / `11-dessert.png`（主题关卡）；`12-skins.png`（12 款全点亮）、`13-skin-studio.png`（切换看板）、`14-home-guoguo.png`（樱桃盼盼看板）、`15-pause-gold.png`（黄金盼盼暂停页）、`16-skin-fresh.png`（新号未解锁）、`17-home-classic.png`（经典鹅村皮肤）。
 
-## 本次更新（v1.3.0）：恢复水果牌面，68 款 3D 素材高清重制
+## 本次更新（v1.3.1）：恢复水果牌面，68 款 3D 素材高清重制
 
 - 已按反馈**撤回 v1.2.0 的果园篇照片牌面**：果园篇 1-1 / 1-2 恢复为 3D 水果牌，提示与无障碍名称恢复为「红苹果」「砂糖橘」等水果名；首页展示盘、浮动水果、选关缩略图与桌面侧栏也全部恢复为 3D 水果。照片牌面的代码、素材、测试和截图已从当前版本移除，**当前版本不再引用那份 PDF 的素材**；换肤衣橱里的盼盼角色造型继续保留，不影响换肤。
 - **68 种 3D 水果与食材全部高清重制**：新增 `public/assets/items-hd/*.webp`（68 张 512×512 透明 WebP，合计约 1.9 MB）；`itemSrc()` 已统一切到高清版，棋盘、卡槽、暂存栏、透视/提示、首页、选关缩略图、桌面侧栏全部生效，六个主题一并受益。
 - 重制流程（[`scripts/make_items_hd.py`](scripts/make_items_hd.py)）：裁掉原始透明留白 → 预乘 Alpha 的 Lanczos 2× 放大（避免黑边/白边）→ 轻微提升色彩、对比度与亮度 → 对 RGB 做 Unsharp Mask 细节锐化、单独轻修 Alpha 轮廓 → 视觉尺寸归一化到 512×512 盒内最长边 482px → 保存 WebP 93。
 - 原始 256px Microsoft Fluent Emoji 3D PNG 仍保留在 `public/assets/items/`，作为可追溯的素材源和 MIT 许可凭据；高清版是同一批素材的处理衍生，不引入新的第三方图片。对比和复现：`python scripts/make_items_hd.py`（需要 Pillow）。
 - 重制后的水果轮廓更锐利、色彩更通透，视觉尺寸比原来统一放大约 8%，在 2×/3× 手机屏上更清楚；格子命中、遮挡、发牌与三消规则不变。
+- v1.3.1 更新机制：已受 Service Worker 控制的旧页面在检测到新版本接管后会**自动重载一次**，避免旧 HTML/JS 继续请求已移除的旧素材而出现「图片全没了」的混合缓存状态；首次访问不受影响。如浏览器仍显示旧版，普通刷新一次或关闭页面重进即可。
 
 ## 换肤衣橱与盼盼照片造型
 
