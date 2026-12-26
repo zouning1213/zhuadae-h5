@@ -77,10 +77,10 @@ try {
     const names = await caches.keys();
     const cache = names.length ? await caches.open(names[0]) : null;
     const keys = cache ? (await cache.keys()).map((request) => request.url) : [];
-    return keys.filter((url) => url.includes('/assets/bbq/') && url.endsWith('.svg')).length;
+    return keys.filter((url) => url.includes('/assets/food/') && url.endsWith('.webp')).length;
   });
-  console.log('BBQ_ART_PRECACHED', artCached, '/68');
-  if (artCached !== 68) throw new Error('BBQ / braised-prawn SVG artworks were not all precached');
+  console.log('PHOTO_DISHES_PRECACHED', artCached, '/68');
+  if (artCached !== 68) throw new Error('Real dish photo WebP tiles were not all precached');
   await page.screenshot({ path: path.join(OUT, 'prod-home.png') });
 
   // Manifest sanity from the browser.
@@ -139,7 +139,7 @@ try {
       boardItems: items.length,
       loaded: items.length - broken.length,
       broken: broken.map((img) => img.src.split('/').pop()),
-      allThemeArt: items.every((img) => img.src.includes('/assets/bbq/') && img.src.endsWith('.svg')),
+      allThemeArt: items.every((img) => img.src.includes('/assets/food/') && img.src.endsWith('.webp')),
       status: document.querySelector('.game-screen')?.dataset.status,
     };
   });

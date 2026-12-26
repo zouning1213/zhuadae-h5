@@ -1,9 +1,9 @@
 {
   "name": "zhua-panpan-h5",
   "private": true,
-  "version": "1.6.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "抓盼盼 H5 — 烧烤 × 油焖大虾精绘牌面带菜名标签与盼盼限定换肤的堆叠三消休闲游戏",
+  "description": "抓盼盼 H5 — 68 道真实美食照片牌面（带菜名标签）与盼盼限定换肤的堆叠三消休闲游戏",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc --noEmit && vite build && node scripts/inject-precache.mjs",

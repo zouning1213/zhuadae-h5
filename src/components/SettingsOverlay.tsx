@@ -213,10 +213,14 @@ export function SettingsOverlay({
 
           <footer className="settings-foot">
             <p>
-              <b>抓盼盼 H5</b> · 欢乐消除版 v1.1
+              <b>抓盼盼 H5</b> · 欢乐消除版 v2.0
             </p>
             <p>
-              盼盼限定造型基于用户提供的照片经裁切、校色与贴纸化二创；经典大鹅与食材素材基于 Microsoft Fluent Emoji（MIT）改编，其余界面、玩法与音效均为本 H5 本地实现。
+              菜品照片来自{' '}
+              <a href="https://www.themealdb.com" target="_blank" rel="noreferrer">
+                TheMealDB
+              </a>
+              （themealdb.com），经圆形裁切与贴纸化处理；经典大鹅基于 Microsoft Fluent Emoji（MIT）改编；盼盼限定造型基于用户提供的照片二创，其余界面、玩法与音效均为本 H5 本地实现。
             </p>
           </footer>
         </div>

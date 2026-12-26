@@ -323,6 +323,14 @@
   font-weight: 900;
 }
 
+.settings-foot a {
+  color: #9b4a0d;
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
 .settings-foot p + p {
   margin-top: 3px;
   font-size: 9px;
